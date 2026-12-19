@@ -1,4 +1,4 @@
-
+using AumoDesktop.Features.About;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -19,5 +19,13 @@ public sealed partial class RibbonSettingsPanel : UserControl
         {
             CommandInvoked?.Invoke(this, button.CommandId);
         }
+    }
+
+    private async void OnCommandInvoked(object? sender, string commandId)
+    {
+        if (commandId != "about") return;
+
+        var dialog = new AboutDialog { XamlRoot = Content.XamlRoot };
+        await dialog.ShowAsync();
     }
 }
