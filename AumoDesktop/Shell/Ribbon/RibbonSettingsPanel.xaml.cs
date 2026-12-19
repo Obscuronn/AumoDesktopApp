@@ -23,7 +23,10 @@ public sealed partial class RibbonSettingsPanel : UserControl
 
     private async void OnCommandInvoked(object? sender, string commandId)
     {
-        if (commandId != "about") return;
+        if (commandId != "about")
+        {
+            return;
+        }
 
         var dialog = new AboutDialog { XamlRoot = Content.XamlRoot };
         await dialog.ShowAsync();

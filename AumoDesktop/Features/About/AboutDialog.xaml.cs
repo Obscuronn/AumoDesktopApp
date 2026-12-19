@@ -21,7 +21,11 @@ public sealed partial class AboutDialog : ContentDialog
 
     private async Task RefreshVersionInfoAsync()
     {
-        if (_isChecking) return;
+        if (_isChecking)
+        {
+            return;
+        }
+
         SetCheckingState(true, "Memuat informasi versi aplikasi...", false);
 
         try

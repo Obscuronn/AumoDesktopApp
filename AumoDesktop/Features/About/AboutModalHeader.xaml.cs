@@ -29,7 +29,9 @@ public sealed partial class AboutModalHeader : UserControl
     private static void OnVersionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is AboutModalHeader control)
+        {
             control.UpdateVersionLabel(e.NewValue as string ?? string.Empty);
+        }
     }
 
     private void UpdateVersionLabel(string rawVersion)

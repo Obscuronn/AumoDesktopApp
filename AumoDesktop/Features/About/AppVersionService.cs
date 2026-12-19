@@ -13,7 +13,9 @@ public sealed class AppVersionService
         {
             var v = Package.Current.Id.Version;
             if (v.Major > 0 || v.Minor > 0 || v.Build > 0)
+            {
                 return $"{v.Major}.{v.Minor}.{v.Build}";
+            }
         }
         catch
         {
