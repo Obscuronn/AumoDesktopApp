@@ -37,7 +37,10 @@ public sealed partial class AboutModalHeader : UserControl
     private void UpdateVersionLabel(string rawVersion)
     {
         var clean = rawVersion.TrimStart('v', 'V');
-        VersionTextBlock.Text = $"Versi Desktop {clean}";
+        if (FindName("VersionTextBlock") is TextBlock versionTextBlock)
+        {
+            versionTextBlock.Text = $"Versi Desktop {clean}";
+        }
     }
 
     private void OnCloseClick(object sender, RoutedEventArgs e)

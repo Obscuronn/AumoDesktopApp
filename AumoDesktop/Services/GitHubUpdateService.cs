@@ -10,6 +10,13 @@ using System.Threading.Tasks;
 
 namespace AumoDesktop.Services;
 
+public sealed record UpdateCheckResult(
+    bool HasUpdate,
+    bool IsError,
+    string CurrentVersion,
+    string Message,
+    UpdateInfo? Update);
+
 public class GitHubUpdateService
 {
     private const string RepoOwner = "Obscuronn";
