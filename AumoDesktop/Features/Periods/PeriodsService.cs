@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Features.Periods.Models;
@@ -24,11 +25,6 @@ public interface IPeriodsService
 public sealed class PeriodsService : IPeriodsService
 {
     private const string SourceContext = "PeriodsService";
-
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true
-    };
 
     private readonly ApiService _apiService;
 
@@ -59,7 +55,7 @@ public sealed class PeriodsService : IPeriodsService
 
             if (root.ValueKind == JsonValueKind.Array)
             {
-                var list = root.Deserialize<List<PeriodItem>>(JsonOptions) ?? new List<PeriodItem>();
+                var list = root.Deserialize(PeriodsJsonContext.Default.ListPeriodItem) ?? new List<PeriodItem>();
                 AppLogger.Info(SourceContext, $"GetPeriodsAsync sukses (array): jumlah={list.Count}.");
                 return new GetPeriodsResponse { Periods = list };
             }
@@ -68,12 +64,12 @@ public sealed class PeriodsService : IPeriodsService
                 root.TryGetProperty("items", out var itemsProp) &&
                 itemsProp.ValueKind == JsonValueKind.Array)
             {
-                var list = itemsProp.Deserialize<List<PeriodItem>>(JsonOptions) ?? new List<PeriodItem>();
+                var list = itemsProp.Deserialize(PeriodsJsonContext.Default.ListPeriodItem) ?? new List<PeriodItem>();
                 AppLogger.Info(SourceContext, $"GetPeriodsAsync sukses (items): jumlah={list.Count}.");
                 return new GetPeriodsResponse { Periods = list };
             }
 
-            var parsed = root.Deserialize<GetPeriodsResponse>(JsonOptions) ?? new GetPeriodsResponse();
+            var parsed = root.Deserialize(PeriodsJsonContext.Default.GetPeriodsResponse) ?? new GetPeriodsResponse();
             AppLogger.Info(SourceContext, $"GetPeriodsAsync sukses (object): jumlah={parsed.Periods.Count}.");
             return parsed;
         }
@@ -234,4 +230,11 @@ public sealed class PeriodsService : IPeriodsService
             throw;
         }
     }
+}
+
+[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(List<PeriodItem>))]
+[JsonSerializable(typeof(GetPeriodsResponse))]
+internal partial class PeriodsJsonContext : JsonSerializerContext
+{
 }

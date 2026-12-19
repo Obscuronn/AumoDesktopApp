@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Features.Shared.Http;
@@ -180,13 +181,17 @@ public class ApiService : IApiService
     public Task<ApiResponse<TResponse>> PostAsync<TRequest, TResponse>(string endpoint, TRequest payload, CancellationToken ct = default)
     {
         var path = ApiEndpointHelper.Normalize(endpoint);
-        return _executor.SendAsync<TResponse>("POST", path, () => _httpClient.PostAsJsonAsync(path, payload, _jsonOptions, ct), isIdempotent: false, ct);
+        var jsonTypeInfo = AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
+            ?? throw new InvalidOperationException($"No JSON metadata is registered for {typeof(TRequest).FullName}.");
+        return _executor.SendAsync<TResponse>("POST", path, () => _httpClient.PostAsJsonAsync(path, payload, jsonTypeInfo, ct), isIdempotent: false, ct);
     }
 
     public Task<ApiResponse<bool>> PostAsync<TRequest>(string endpoint, TRequest payload, CancellationToken ct = default)
     {
         var path = ApiEndpointHelper.Normalize(endpoint);
-        return _executor.SendAsync<bool>("POST", path, () => _httpClient.PostAsJsonAsync(path, payload, _jsonOptions, ct), isIdempotent: false, ct);
+        var jsonTypeInfo = AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
+            ?? throw new InvalidOperationException($"No JSON metadata is registered for {typeof(TRequest).FullName}.");
+        return _executor.SendAsync<bool>("POST", path, () => _httpClient.PostAsJsonAsync(path, payload, jsonTypeInfo, ct), isIdempotent: false, ct);
     }
 
     public Task<ApiResponse<TResponse>> PostEmptyAsync<TResponse>(string endpoint, CancellationToken ct = default)
@@ -210,25 +215,33 @@ public class ApiService : IApiService
     public Task<ApiResponse<TResponse>> PutAsync<TRequest, TResponse>(string endpoint, TRequest payload, CancellationToken ct = default)
     {
         var path = ApiEndpointHelper.Normalize(endpoint);
-        return _executor.SendAsync<TResponse>("PUT", path, () => _httpClient.PutAsJsonAsync(path, payload, _jsonOptions, ct), isIdempotent: true, ct);
+        var jsonTypeInfo = AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
+            ?? throw new InvalidOperationException($"No JSON metadata is registered for {typeof(TRequest).FullName}.");
+        return _executor.SendAsync<TResponse>("PUT", path, () => _httpClient.PutAsJsonAsync(path, payload, jsonTypeInfo, ct), isIdempotent: true, ct);
     }
 
     public Task<ApiResponse<bool>> PutAsync<TRequest>(string endpoint, TRequest payload, CancellationToken ct = default)
     {
         var path = ApiEndpointHelper.Normalize(endpoint);
-        return _executor.SendAsync<bool>("PUT", path, () => _httpClient.PutAsJsonAsync(path, payload, _jsonOptions, ct), isIdempotent: true, ct);
+        var jsonTypeInfo = AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
+            ?? throw new InvalidOperationException($"No JSON metadata is registered for {typeof(TRequest).FullName}.");
+        return _executor.SendAsync<bool>("PUT", path, () => _httpClient.PutAsJsonAsync(path, payload, jsonTypeInfo, ct), isIdempotent: true, ct);
     }
 
     public Task<ApiResponse<TResponse>> PatchAsync<TRequest, TResponse>(string endpoint, TRequest payload, CancellationToken ct = default)
     {
         var path = ApiEndpointHelper.Normalize(endpoint);
-        return _executor.SendAsync<TResponse>("PATCH", path, () => _httpClient.PatchAsJsonAsync(path, payload, _jsonOptions, ct), isIdempotent: false, ct);
+        var jsonTypeInfo = AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
+            ?? throw new InvalidOperationException($"No JSON metadata is registered for {typeof(TRequest).FullName}.");
+        return _executor.SendAsync<TResponse>("PATCH", path, () => _httpClient.PatchAsJsonAsync(path, payload, jsonTypeInfo, ct), isIdempotent: false, ct);
     }
 
     public Task<ApiResponse<bool>> PatchAsync<TRequest>(string endpoint, TRequest payload, CancellationToken ct = default)
     {
         var path = ApiEndpointHelper.Normalize(endpoint);
-        return _executor.SendAsync<bool>("PATCH", path, () => _httpClient.PatchAsJsonAsync(path, payload, _jsonOptions, ct), isIdempotent: false, ct);
+        var jsonTypeInfo = AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
+            ?? throw new InvalidOperationException($"No JSON metadata is registered for {typeof(TRequest).FullName}.");
+        return _executor.SendAsync<bool>("PATCH", path, () => _httpClient.PatchAsJsonAsync(path, payload, jsonTypeInfo, ct), isIdempotent: false, ct);
     }
 
     public Task<ApiResponse<bool>> DeleteAsync(string endpoint, CancellationToken ct = default)

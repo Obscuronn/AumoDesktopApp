@@ -2,6 +2,7 @@ using System;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Services;
@@ -61,7 +62,8 @@ internal sealed class ApiResponseParser
 
             try
             {
-                T? data = JsonSerializer.Deserialize<T>(rawSuccess, _jsonOptions);
+                JsonTypeInfo<T> typeInfo = (JsonTypeInfo<T>)_jsonOptions.GetTypeInfo(typeof(T));
+                T? data = JsonSerializer.Deserialize(rawSuccess, typeInfo);
                 return new ApiResponse<T>
                 {
                     IsSuccess = true,

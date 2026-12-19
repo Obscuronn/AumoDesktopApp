@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using AumoDesktop.Features.Auth.Models;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
@@ -31,10 +32,9 @@ public static class AuthHelpers
         {
             try
             {
-                var parsed = JsonSerializer.Deserialize<AuthResponse>(response.ErrorMessage, new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+                var parsed = JsonSerializer.Deserialize(
+                    response.ErrorMessage,
+                    AuthJsonSerializerContext.Default.AuthResponse);
 
                 if (parsed?.Errors is { Count: > 0 })
                 {
@@ -78,4 +78,10 @@ public static class AuthHelpers
     }
 
     public static bool HasHomeRoute() => RegisteredRoutes.ContainsKey("/home");
+}
+
+[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(AuthResponse))]
+internal partial class AuthJsonSerializerContext : JsonSerializerContext
+{
 }
