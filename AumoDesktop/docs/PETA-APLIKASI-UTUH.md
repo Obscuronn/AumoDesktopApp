@@ -1,6 +1,6 @@
 # Peta Menuju Aplikasi Utuh — AumoDesktop
 
-Dasar: repo `rdmmoonlight/AumoDesktop` (commit `683af43`) dibandingkan dengan backend `rdmmoonlight/aumo-finance` → `backend/AumoBackend`.
+Dasar: repo `Obscuronn/AumoDesktop` (commit `683af43`) dibandingkan dengan backend `Obscuronn/aumo-finance` → `backend/AumoBackend`.
 Cakupan: sambungan ke backend, komponen bersama (`Features/Shared`), dan kelengkapan halaman.
 
 ## Berkas Panduan

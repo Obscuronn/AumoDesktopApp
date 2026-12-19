@@ -9,6 +9,7 @@ using AumoDesktop.Features.Reports.Worksheet;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using AumoDesktop.Shell.Ribbon;
+using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop;
 
@@ -123,7 +124,7 @@ public sealed partial class MainWindow
     // Perintah COA hanya berlaku saat halaman Chart Of Accounts sedang tampil
     private async Task RunCoaCommandAsync(string statusText, Func<ChartOfAccountsPage, Task> action)
     {
-        if (RootFrame.Content is not ChartOfAccountsPage page)
+        if (Content is not Frame frame || frame.Content is not ChartOfAccountsPage page)
         {
             return;
         }
@@ -134,7 +135,7 @@ public sealed partial class MainWindow
 
     private async Task RefreshPeriodsAsync()
     {
-        if (RootFrame.Content is PeriodsPage periodsPage)
+        if (Content is Frame { Content: PeriodsPage periodsPage })
         {
             SetStatus("● Memuat ulang daftar periode...");
             await periodsPage.ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
@@ -145,7 +146,7 @@ public sealed partial class MainWindow
     private async Task NewAsync()
     {
         // Di halaman Periods, tombol "Baru" membuka dialog Buka Periode Baru
-        if (RootFrame.Content is PeriodsPage periodsPage && Content?.XamlRoot != null)
+        if (Content is Frame { Content: PeriodsPage periodsPage } && Content.XamlRoot != null)
         {
             SetStatus("● Membuka form periode baru...");
 
@@ -173,7 +174,7 @@ public sealed partial class MainWindow
 
         if (isOnline)
         {
-            if (RootFrame.Content is PeriodsPage periodsPage)
+            if (Content is Frame { Content: PeriodsPage periodsPage })
             {
                 await periodsPage.ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
             }

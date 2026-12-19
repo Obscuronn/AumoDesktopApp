@@ -12,7 +12,7 @@ namespace AumoDesktop.Services;
 
 public class GitHubUpdateService
 {
-    private const string RepoOwner = "rdmmoonlight";
+    private const string RepoOwner = "Obscuronn";
     private const string RepoName = "AumoDesktopApp";
     private const string SourceContext = "GitHubUpdateService";
 

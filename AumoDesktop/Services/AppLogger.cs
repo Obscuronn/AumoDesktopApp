@@ -205,7 +205,7 @@ public static class AppLogger
         }
     }
 
-    private static ILogger CreateFileLogger(string logFilePath)
+    private static Serilog.Core.Logger CreateFileLogger(string logFilePath)
     {
         return new LoggerConfiguration()
             .MinimumLevel.Debug()

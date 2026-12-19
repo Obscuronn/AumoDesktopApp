@@ -11,23 +11,23 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0"
-                    Orientation="Horizontal">
+                        Orientation="Horizontal">
                 <local:RibbonButton Glyph="&#xE7E8;"
-                        Label="Keluar"
-                        CommandId="logout"
-                        Click="OnButtonClick"/>
+                                    Label="Keluar"
+                                    CommandId="logout"
+                                    Click="OnButtonClick"/>
             </StackPanel>
             <TextBlock Grid.Row="1"
-                    Text="Akun"
-                    FontSize="11"
-                    HorizontalAlignment="Center"
+                       Text="Akun"
+                       FontSize="11"
+                       HorizontalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
         </Grid>
 
         <Rectangle Width="1"
-                Height="64"
-                Margin="4,0"
-                VerticalAlignment="Center"
+                   Height="64"
+                   Margin="4,0"
+                   VerticalAlignment="Center"
                    Fill="{ThemeResource DividerStrokeColorDefaultBrush}"/>
 
         <Grid Padding="4,0">
@@ -36,20 +36,24 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0"
-                    Orientation="Horizontal">
+                        Orientation="Horizontal">
                 <local:RibbonButton Glyph="&#xE895;"
-                        Label="Cek Update"
-                        CommandId="checkupdate"
-                        Click="OnButtonClick"/>
+                                    Label="Cek Update"
+                                    CommandId="checkupdate"
+                                    Click="OnButtonClick"/>
                 <local:RibbonButton Glyph="&#xE713;"
-                        Label="Preferensi"
-                        CommandId="comingsoon"
-                        Click="OnButtonClick"/>
+                                    Label="Preferensi"
+                                    CommandId="comingsoon"
+                                    Click="OnButtonClick"/>
+                <local:RibbonButton Glyph="&#xE946;"
+                                    Label="About"
+                                    CommandId="comingsoon"
+                                    Click="OnButtonClick"/>
             </StackPanel>
             <TextBlock Grid.Row="1"
-                    Text="Aplikasi"
-                    FontSize="11"
-                    HorizontalAlignment="Center"
+                       Text="Aplikasi"
+                       FontSize="11"
+                       HorizontalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
         </Grid>
     </StackPanel>
