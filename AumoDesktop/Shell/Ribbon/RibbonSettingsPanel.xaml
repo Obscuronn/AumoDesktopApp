@@ -47,7 +47,7 @@
                                     Click="OnButtonClick"/>
                 <local:RibbonButton Glyph="&#xE946;"
                                     Label="About"
-                                    CommandId="comingsoon"
+                                    CommandId="about"
                                     Click="OnButtonClick"/>
             </StackPanel>
             <TextBlock Grid.Row="1"
