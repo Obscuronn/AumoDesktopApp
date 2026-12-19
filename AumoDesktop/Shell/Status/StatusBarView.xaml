@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid
+        Height="28"
         Padding="12,0"
         Background="{ThemeResource SubtleFillColorSecondaryBrush}"
         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
@@ -13,19 +14,78 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock
-            x:Name="StatusText"
+        <!-- Kiri: Status Aplikasi -->
+        <StackPanel
             Grid.Column="0"
-            VerticalAlignment="Center"
-            FontSize="12"
-            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-            Text="● Siap"/>
+            Orientation="Horizontal"
+            Spacing="6"
+            VerticalAlignment="Center">
+            <Ellipse
+                Width="6"
+                Height="6"
+                Fill="{ThemeResource SystemFillColorSuccessBrush}"/>
+            <TextBlock
+                x:Name="StatusText"
+                FontSize="12"
+                TextTrimming="CharacterEllipsis"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Siap"/>
+        </StackPanel>
 
-        <TextBlock
+        <!-- Kanan: Pill Backend (Ikon + Warna + Rute) & Mode -->
+        <StackPanel
             Grid.Column="1"
-            VerticalAlignment="Center"
-            FontSize="12"
-            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-            Text="Mode Hemat RAM"/>
+            Orientation="Horizontal"
+            Spacing="10"
+            VerticalAlignment="Center">
+
+            <Border
+                x:Name="BackendStatusPill"
+                Padding="8,2"
+                CornerRadius="10"
+                Background="{ThemeResource SubtleFillColorTertiaryBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                ToolTipService.ToolTip="Endpoint backend aktif">
+                <StackPanel
+                    Orientation="Horizontal"
+                    Spacing="6"
+                    VerticalAlignment="Center">
+                    <FontIcon
+                        x:Name="BackendStatusIcon"
+                        FontSize="12"
+                        Glyph="&#xE753;"
+                        Foreground="#10B981"/>
+                    <Ellipse
+                        x:Name="BackendStatusDot"
+                        Width="6"
+                        Height="6"
+                        Fill="#10B981"/>
+                    <TextBlock
+                        x:Name="BackendStatusText"
+                        FontSize="11"
+                        FontWeight="Medium"
+                        Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                        Text="API"/>
+                    <TextBlock
+                        x:Name="BackendRouteText"
+                        MaxWidth="220"
+                        FontSize="11"
+                        TextTrimming="CharacterEllipsis"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="/"/>
+                </StackPanel>
+            </Border>
+
+            <Border
+                Width="1"
+                Height="12"
+                Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+            <TextBlock
+                FontSize="12"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Mode Hemat RAM"/>
+        </StackPanel>
     </Grid>
 </UserControl>

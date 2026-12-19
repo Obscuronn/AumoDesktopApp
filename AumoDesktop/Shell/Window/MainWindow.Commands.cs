@@ -7,7 +7,6 @@ using AumoDesktop.Features.Reports.FinancialStatements.Views;
 using AumoDesktop.Features.Reports.TrialBalances.Views;
 using AumoDesktop.Features.Reports.Worksheet;
 using AumoDesktop.Services;
-using AumoDesktop.Services.Api;
 using AumoDesktop.Shell.Ribbon;
 using Microsoft.UI.Xaml.Controls;
 
@@ -168,23 +167,18 @@ public sealed partial class MainWindow
 
     private async Task SyncAsync()
     {
-        SetStatus($"● Menghubungi server {ApiConfig.BaseUrl} (mohon tunggu)...");
+        SetStatus("● Menyinkronkan data...");
 
-        bool isOnline = await _api.CheckServerHealthAsync("api/v1/health");
-
-        if (isOnline)
+        if (Content is Frame { Content: PeriodsPage periodsPage })
         {
-            if (Content is Frame { Content: PeriodsPage periodsPage })
-            {
-                await periodsPage.ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
-            }
-
-            SetStatus($"● Terhubung ke Server ({ApiConfig.BaseUrl}) | Versi: v{GitHubUpdateService.GetCurrentVersionString()}");
+            await periodsPage.ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
         }
-        else
+        else if (Content is Frame { Content: ChartOfAccountsPage coaPage })
         {
-            SetStatus("● Server tidak merespons atau masih dalam proses bangun (cold start).");
+            await coaPage.RefreshAsync();
         }
+
+        SetStatus($"● Sinkronisasi selesai | Versi: v{GitHubUpdateService.GetCurrentVersionString()}");
     }
 
     private async Task SaveAsync()
