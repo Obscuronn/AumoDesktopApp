@@ -19,7 +19,6 @@
             x:Name="RibbonHost"
             Grid.Row="0"
             CommandInvoked="OnRibbonCommand"
-            MenuRequested="OnMenuRequested"
             TabChanged="OnRibbonTabChanged"
             Visibility="Collapsed"/>
 

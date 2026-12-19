@@ -47,11 +47,6 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void OnMenuRequested(object? sender, EventArgs e)
-    {
-        MainNavigation.IsPaneOpen = !MainNavigation.IsPaneOpen;
-    }
-
     private void MainWindow_Closed(object sender, WindowEventArgs args)
     {
         AppLogger.Info("MainWindow ditutup, melakukan flush log.", LogContext);
