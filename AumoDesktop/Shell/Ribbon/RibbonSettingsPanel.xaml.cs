@@ -11,6 +11,7 @@ public sealed partial class RibbonSettingsPanel : UserControl
     public RibbonSettingsPanel()
     {
         InitializeComponent();
+        CommandInvoked += OnCommandInvoked;
     }
 
     private void OnButtonClick(object sender, RoutedEventArgs e)
@@ -28,7 +29,7 @@ public sealed partial class RibbonSettingsPanel : UserControl
             return;
         }
 
-        var dialog = new AboutDialog { XamlRoot = Content.XamlRoot };
+        var dialog = new AboutDialog { XamlRoot = XamlRoot };
         await dialog.ShowAsync();
     }
 }
