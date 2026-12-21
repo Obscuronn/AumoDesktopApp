@@ -7,6 +7,7 @@ using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Status;
+using StatusBarView = AumoDesktop.Shell.Status.StatusBarView;
 using AumoDesktop.Shell.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
@@ -22,7 +23,7 @@ namespace AumoDesktop;
 public sealed partial class MainWindow : Window
 {
     private const string LogContext = "MainWindow";
-    private static readonly ILogger Log = Serilog.Log.ForContext(typeof(MainWindow));
+    private static readonly ILogger Log = Serilog.Log.ForContext<MainWindow>();
 
     private bool _hasCheckedUpdate;
     private bool _isHandlingSessionExpired;

@@ -6,10 +6,10 @@
 
     <NavigationView
         x:Name="RootNavigationView"
-        Header="This is Header Text"
+        Header="Beranda"
         PaneDisplayMode="Left"
-        SelectionChanged="NavigationView_SelectionChanged9"
-        IsSettingsVisible="False">
+        IsSettingsVisible="False"
+        SelectionChanged="NavigationView_SelectionChanged9">
         <NavigationView.MenuItems>
             <NavigationViewItem Content="Browse"
                                 Tag="SamplePage1"

@@ -35,7 +35,11 @@ public sealed partial class MainWindow
 
         if (hasError)
         {
-            _loginPage.ViewModel.ErrorMessage = errorMessage;
+            if (_loginPage.ViewModel is not null && errorMessage is not null)
+            {
+                _loginPage.ViewModel.ErrorMessage = errorMessage;
+            }
+
             Log.Warning("[{Context}] Login gagal/ditampilkan dengan pesan: {ErrorMessage}", LogContext, errorMessage);
         }
 
@@ -61,7 +65,7 @@ public sealed partial class MainWindow
             _loginPage = null;
         }
 
-        MainNavigation.Content = null;
+        MainNavigation.ClearFrame();
         RibbonHost.Visibility = Visibility.Visible;
         MainNavigation.Visibility = Visibility.Visible;
 

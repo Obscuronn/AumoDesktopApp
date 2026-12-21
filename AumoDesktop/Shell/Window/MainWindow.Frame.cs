@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Serilog;
 
 namespace AumoDesktop;
 
@@ -39,10 +40,26 @@ public sealed partial class MainWindow
 
     private void ShowHome()
     {
-        if (RootFrame is { } rootFrame && rootFrame.Content is not MainPage)
+        if (MainNavigation is null)
         {
-            rootFrame.Content = new MainPage();
+            Log.Warning("[{Context}] ShowHome gagal: MainNavigation null.", LogContext);
+            return;
         }
+
+        if (MainNavigation.Content is MainPage)
+        {
+            Log.Debug("[{Context}] ShowHome dilewati: MainPage sudah aktif.", LogContext);
+            return;
+        }
+
+        // Jika RibbonNavigationView punya NavigateFrame(typeof(MainPage), ...), pakai jalur itu
+        // agar konsisten dengan NavigateWorkspace.
+        bool navigated = NavigateWorkspace(typeof(MainPage));
+        Log.Information(
+            "[{Context}] ShowHome navigasi ke MainPage (navigated={Navigated}, rootFrameContent={RootContentType}).",
+            LogContext,
+            navigated,
+            RootFrame?.Content?.GetType().Name ?? "null");
     }
 
     private void ShowPeriods()
