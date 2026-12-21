@@ -7,11 +7,11 @@ using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Status;
-using StatusBarView = AumoDesktop.Shell.Status.StatusBarView;
 using AumoDesktop.Shell.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Serilog;
+using StatusBarView = AumoDesktop.Shell.Status.StatusBarView;
 
 namespace AumoDesktop;
 
