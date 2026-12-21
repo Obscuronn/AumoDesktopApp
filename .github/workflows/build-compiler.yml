@@ -1,7 +1,10 @@
 name: Build AumoDesktop (.NET 10 WinUI 3 Compile Only)
 
 on:
-  workflow_dispatch:
+  pull_request:
+    branches: main
+  push:
+    branches: main
 
 jobs:
   build:
