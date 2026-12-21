@@ -24,7 +24,7 @@
             Visibility="Collapsed"/>
 
         <!-- 2. WORKSPACE UTAMA + NAVIGATIONVIEW -->
-        <navigation:RibbonNavigationView
+        <navigation:NavigationView
             x:Name="MainNavigation"
             Grid.Row="1"
             CommandInvoked="OnRibbonCommand"

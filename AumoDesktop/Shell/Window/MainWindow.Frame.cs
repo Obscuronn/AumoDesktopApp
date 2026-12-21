@@ -52,7 +52,7 @@ public sealed partial class MainWindow
             return;
         }
 
-        // Jika RibbonNavigationView punya NavigateFrame(typeof(MainPage), ...), pakai jalur itu
+        // Jika NavigationView punya NavigateFrame(typeof(MainPage), ...), pakai jalur itu
         // agar konsisten dengan NavigateWorkspace.
         bool navigated = NavigateWorkspace(typeof(MainPage));
         Log.Information(

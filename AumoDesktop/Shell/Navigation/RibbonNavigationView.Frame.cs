@@ -4,7 +4,7 @@ using Serilog;
 
 namespace AumoDesktop.Shell.Navigation;
 
-public sealed partial class RibbonNavigationView
+public sealed partial class NavigationView
 {
     /// <summary>Menavigasi ContentFrame ke tipe halaman yang diberikan.</summary>
     public bool NavigateFrame(Type pageType, object? parameter = null)
@@ -33,10 +33,16 @@ public sealed partial class RibbonNavigationView
         }
     }
 
-    /// <summary>Mengosongkan halaman aktif tanpa merusak visual tree RibbonNavigationView.</summary>
+    /// <summary>Mengosongkan halaman aktif tanpa merusak visual tree NavigationView.</summary>
     public void ClearFrame()
     {
         ContentFrame.Content = null;
         Log.Debug("[{Context}] ContentFrame dikosongkan.", LogContext);
     }
+
+    /// <summary>Membuka atau menutup panel navigasi overlay di atas konten.</summary>
+    public void SetPaneOpen(bool isOpen) => RootNavigationView.IsPaneOpen = isOpen;
+
+    /// <summary>Membalik status buka/tutup panel navigasi overlay.</summary>
+    public void TogglePane() => RootNavigationView.IsPaneOpen = !RootNavigationView.IsPaneOpen;
 }

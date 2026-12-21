@@ -6,9 +6,9 @@ using Serilog;
 namespace AumoDesktop.Shell.Navigation;
 
 /// <summary>Shell navigasi utama yang membungkus NavigationView, Frame, dan RibbonView.</summary>
-public sealed partial class RibbonNavigationView : UserControl
+public sealed partial class NavigationView : UserControl
 {
-    private const string LogContext = "RibbonNavigationView";
+    private const string LogContext = "NavigationView";
     private bool _isReady;
 
     /// <summary>Dipicu saat tombol ribbon diklik; nilainya id dari RibbonCommand.</summary>
@@ -20,7 +20,7 @@ public sealed partial class RibbonNavigationView : UserControl
     /// <summary>Dipicu saat item pada RootNavigationView dipilih; nilainya Tag tujuan.</summary>
     public event EventHandler<string>? NavigationRequested;
 
-    public RibbonNavigationView()
+    public NavigationView()
     {
         InitializeComponent();
         RibbonBar.CommandInvoked += OnRibbonCommandInvoked;

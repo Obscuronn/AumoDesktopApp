@@ -68,7 +68,7 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    /// <summary>Menavigasi area konten di dalam MainNavigation (RibbonNavigationView).</summary>
+    /// <summary>Menavigasi area konten di dalam MainNavigation (NavigationView).</summary>
     internal bool NavigateWorkspace(Type pageType, object? parameter = null)
     {
         var navVisibility = MainNavigation.Visibility;
