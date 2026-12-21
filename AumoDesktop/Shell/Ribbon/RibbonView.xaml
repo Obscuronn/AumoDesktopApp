@@ -4,110 +4,68 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:AumoDesktop.Shell.Ribbon">
 
-        <NavigationView
-                x:Name="nvSample9"
-                Header="This is Header Text"
-                PaneDisplayMode="Left"
-                SelectionChanged="NavigationView_SelectionChanged9"
-                IsSettingsVisible="False">
-                <NavigationView.MenuItems>
-                        <NavigationViewItem Content="Browse"
-                                        Tag="SamplePage1"
-                                        Icon="Library"/>
-                        <NavigationViewItem Content="Track an Order"
-                                        Tag="SamplePage2"
-                                        Icon="Map"/>
-                        <NavigationViewItem Content="Order History"
-                                        Tag="SamplePage3"
-                                        Icon="Tag"/>
-                </NavigationView.MenuItems>
-                <NavigationView.FooterMenuItems>
-                        <NavigationViewItem Content="Account"
-                                        Tag="SamplePage4"
-                                        Icon="Contact"/>
-                        <NavigationViewItem Content="Your Cart"
-                                        Tag="SamplePage5"
-                                        Icon="Shop"/>
-                        <NavigationViewItem Content="Help"
-                                        Tag="SamplePage5"
-                                        Icon="Help"/>
-                </NavigationView.FooterMenuItems>
+        <StackPanel
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="0,0,0,1">
 
-                <Grid>
-                        <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
+                <!-- Baris tab -->
+                <Grid Padding="8,4,8,0">
+                        <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                        <!-- Ribbon tetap di atas area konten NavigationView -->
-                        <StackPanel
-                                Grid.Row="0"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="0,0,0,1">
+                        <SelectorBar
+                                x:Name="RibbonTabs"
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                SelectionChanged="RibbonTabs_SelectionChanged">
+                                <SelectorBarItem x:Name="HomeTab"
+                                                 Text="Beranda"
+                                                 Tag="home"
+                                                 IsSelected="True"/>
+                                <SelectorBarItem Text="Periods"
+                                                 Tag="periods"/>
+                                <SelectorBarItem Text="Chart Of Accounts"
+                                                 Tag="coa"/>
+                                <SelectorBarItem Text="Laporan"
+                                                 Tag="report"/>
+                                <SelectorBarItem Text="Pengaturan"
+                                                 Tag="settings"/>
+                        </SelectorBar>
 
-                                <!-- Baris tab -->
-                                <Grid Padding="8,4,8,0">
-                                        <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-
-                                        <SelectorBar
-                                                x:Name="RibbonTabs"
-                                                Grid.Column="0"
-                                                VerticalAlignment="Center"
-                                                SelectionChanged="RibbonTabs_SelectionChanged">
-                                                <SelectorBarItem x:Name="HomeTab"
-                                                                 Text="Beranda"
-                                                                 Tag="home"
-                                                                 IsSelected="True"/>
-                                                <SelectorBarItem Text="Periods"
-                                                                 Tag="periods"/>
-                                                <SelectorBarItem Text="Chart Of Accounts"
-                                                                 Tag="coa"/>
-                                                <SelectorBarItem Text="Laporan"
-                                                                 Tag="report"/>
-                                                <SelectorBarItem Text="Pengaturan"
-                                                                 Tag="settings"/>
-                                        </SelectorBar>
-
-                                        <Button
-                                                Grid.Column="1"
-                                                VerticalAlignment="Center"
-                                                Background="Transparent"
-                                                BorderThickness="0"
-                                                Click="OnLogoutClick"
-                                                Content="Keluar"/>
-                                </Grid>
-
-                                <!-- Isi ribbon: grup tombol sesuai tab aktif -->
-                                <Border
-                                        Height="96"
-                                        Padding="8,4"
-                                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                                        BorderThickness="0,1,0,0">
-                                        <Grid>
-                                                <local:RibbonHomePanel x:Name="RibbonHome"
-                                                                       CommandInvoked="OnPanelCommand"/>
-                                                <local:RibbonPeriodsPanel x:Name="RibbonPeriods"
-                                                                          Visibility="Collapsed"
-                                                                          CommandInvoked="OnPanelCommand"/>
-                                                <local:RibbonCoaPanel x:Name="RibbonCoa"
-                                                                      Visibility="Collapsed"
-                                                                      CommandInvoked="OnPanelCommand"/>
-                                                <local:RibbonReportsPanel x:Name="RibbonReport"
-                                                                          Visibility="Collapsed"
-                                                                          CommandInvoked="OnPanelCommand"/>
-                                                <local:RibbonSettingsPanel x:Name="RibbonSettings"
-                                                                           Visibility="Collapsed"
-                                                                           CommandInvoked="OnPanelCommand"/>
-                                        </Grid>
-                                </Border>
-                        </StackPanel>
-
-                        <Frame x:Name="contentFrame9"
-                                        Grid.Row="1"/>
+                        <Button
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Click="OnLogoutClick"
+                                Content="Keluar"/>
                 </Grid>
-        </NavigationView>
+
+                <!-- Isi ribbon: grup tombol sesuai tab aktif -->
+                <Border
+                        Height="96"
+                        Padding="8,4"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,1,0,0">
+                        <Grid>
+                                <local:RibbonHomePanel x:Name="RibbonHome"
+                                                       CommandInvoked="OnPanelCommand"/>
+                                <local:RibbonPeriodsPanel x:Name="RibbonPeriods"
+                                                          Visibility="Collapsed"
+                                                          CommandInvoked="OnPanelCommand"/>
+                                <local:RibbonCoaPanel x:Name="RibbonCoa"
+                                                      Visibility="Collapsed"
+                                                      CommandInvoked="OnPanelCommand"/>
+                                <local:RibbonReportsPanel x:Name="RibbonReport"
+                                                          Visibility="Collapsed"
+                                                          CommandInvoked="OnPanelCommand"/>
+                                <local:RibbonSettingsPanel x:Name="RibbonSettings"
+                                                           Visibility="Collapsed"
+                                                           CommandInvoked="OnPanelCommand"/>
+                        </Grid>
+                </Border>
+        </StackPanel>
 </UserControl>

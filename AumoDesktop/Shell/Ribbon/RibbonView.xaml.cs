@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop.Shell.Ribbon;
 
-/// <summary>Ribbon utama: baris tab + panel tombol per tab + navigasi NavigationView.</summary>
+/// <summary>Ribbon utama: baris tab + panel tombol per tab.</summary>
 public sealed partial class RibbonView : UserControl
 {
     private readonly bool _isReady;
@@ -14,9 +14,6 @@ public sealed partial class RibbonView : UserControl
 
     /// <summary>Dipicu setelah tab berganti dan panel tombol sudah disesuaikan.</summary>
     public event EventHandler<RibbonTabChangedEventArgs>? TabChanged;
-
-    /// <summary>Dipicu saat item pada nvSample9 dipilih; nilainya Tag halaman tujuan.</summary>
-    public event EventHandler<string>? NavigationRequested;
 
     public RibbonView()
     {
@@ -29,12 +26,6 @@ public sealed partial class RibbonView : UserControl
     {
         RibbonTabs.SelectedItem = HomeTab;
         ShowPanel("home");
-    }
-
-    /// <summary>Menavigasi Frame internal nvSample9 ke tipe halaman yang diberikan.</summary>
-    public bool NavigateFrame(Type pageType, object? parameter = null)
-    {
-        return contentFrame9.Navigate(pageType, parameter);
     }
 
     private void ShowPanel(string? tag)
@@ -64,29 +55,9 @@ public sealed partial class RibbonView : UserControl
         TabChanged?.Invoke(this, new RibbonTabChangedEventArgs(tag, selected.Text));
     }
 
-    private void NavigationView_SelectionChanged9(
-        NavigationView sender,
-        NavigationViewSelectionChangedEventArgs args)
-    {
-        if (!_isReady)
-        {
-            return;
-        }
-
-        if (args.SelectedItem is NavigationViewItem item && item.Tag is string tag)
-        {
-            nvSample9.Header = item.Content?.ToString() ?? string.Empty;
-            NavigationRequested?.Invoke(this, tag);
-        }
-    }
-
-    private void OnLogoutClick(object sender, RoutedEventArgs e)
-    {
+    private void OnLogoutClick(object sender, RoutedEventArgs e) =>
         CommandInvoked?.Invoke(this, RibbonCommand.Logout);
-    }
 
-    private void OnPanelCommand(object? sender, string command)
-    {
+    private void OnPanelCommand(object? sender, string command) =>
         CommandInvoked?.Invoke(this, command);
-    }
 }
