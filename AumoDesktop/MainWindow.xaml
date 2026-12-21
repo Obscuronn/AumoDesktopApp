@@ -28,7 +28,6 @@
             x:Name="MainNavigation"
             Grid.Row="1"
             CommandInvoked="OnRibbonCommand"
-            NavigationRequested="OnNavigationRequested"
             TabChanged="OnRibbonTabChanged"/>
 
         <!-- 3. STATUS BAR -->
