@@ -13,9 +13,6 @@ namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
-    private NavigationView MainNavigation =>
-        (Content as FrameworkElement)?.FindName(nameof(MainNavigation)) as NavigationView
-        ?? throw new InvalidOperationException("MainNavigation was not found in the window content.");
 
     private void ShowLogin(string? errorMessage = null)
     {
