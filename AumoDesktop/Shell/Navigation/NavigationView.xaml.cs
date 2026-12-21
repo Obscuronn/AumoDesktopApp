@@ -37,7 +37,7 @@ public sealed partial class NavigationView : UserControl
     }
 
     private void NavigationView_SelectionChanged9(
-    NavigationView sender,
+    Microsoft.UI.Xaml.Controls.NavigationView sender,
     NavigationViewSelectionChangedEventArgs args)
     {
         if (!_isReady || args.IsSettingsSelected)
