@@ -29,7 +29,6 @@ public sealed partial class MainWindow
                 const string message = "Sesi berakhir, silakan masuk kembali.";
                 AppLogger.Warn("TokenStore SessionExpired terpicu; membersihkan sesi dan mengarahkan ke Login.", LogContext);
                 _auth.ClearSession();
-                SessionStorageService.ClearSession();
                 ShowLogin(message);
                 SetStatus($"● {message}");
             }

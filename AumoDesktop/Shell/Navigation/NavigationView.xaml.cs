@@ -25,11 +25,19 @@ public sealed partial class RibbonNavigationView : UserControl
     }
 
     /// <summary>Memilih tab Beranda dan menampilkan panel tombolnya.</summary>
-    public void SelectHome() => RibbonBar.SelectHome();
+    public void SelectHome()
+    {
+        if (FindName("ribbonView") is RibbonView ribbon)
+        {
+            ribbon.SelectHome();
+        }
+    }
 
     /// <summary>Menavigasi Frame internal nvSample9 ke tipe halaman yang diberikan.</summary>
-    public bool NavigateFrame(Type pageType, object? parameter = null) =>
-        contentFrame9.Navigate(pageType, parameter);
+    public bool NavigateFrame(Type pageType, object? parameter = null)
+    {
+        return FindName("contentFrame9") is Frame frame && frame.Navigate(pageType, parameter);
+    }
 
     private void NavigationView_SelectionChanged9(
         NavigationView sender,
@@ -42,7 +50,7 @@ public sealed partial class RibbonNavigationView : UserControl
 
         if (args.SelectedItem is NavigationViewItem item && item.Tag is string tag)
         {
-            nvSample9.Header = item.Content?.ToString() ?? string.Empty;
+            sender.Header = item.Content?.ToString() ?? string.Empty;
             NavigationRequested?.Invoke(this, tag);
         }
     }

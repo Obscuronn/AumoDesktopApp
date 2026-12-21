@@ -24,7 +24,12 @@ public sealed partial class RibbonView : UserControl
     /// <summary>Memilih tab Beranda dan menampilkan panel tombolnya.</summary>
     public void SelectHome()
     {
-        RibbonTabs.SelectedItem = HomeTab;
+        if (FindName("RibbonTabs") is SelectorBar tabs &&
+            FindName("HomeTab") is SelectorBarItem homeTab)
+        {
+            tabs.SelectedItem = homeTab;
+        }
+
         ShowPanel("home");
     }
 

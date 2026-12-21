@@ -4,12 +4,19 @@ using AumoDesktop.Features.Auth.Services;
 using AumoDesktop.Features.Auth.Views;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Navigation;
+using AumoDesktop.Shell.Ribbon;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
+    private NavigationView MainNavigation =>
+        (Content as FrameworkElement)?.FindName(nameof(MainNavigation)) as NavigationView
+        ?? throw new InvalidOperationException("MainNavigation was not found in the window content.");
+
     private void ShowLogin(string? errorMessage = null)
     {
         MainNavigation.IsPaneOpen = false;
@@ -29,7 +36,7 @@ public sealed partial class MainWindow
             _loginPage.ViewModel.ErrorMessage = errorMessage;
         }
 
-        RootFrame.Content = _loginPage;
+        MainNavigation.Content = _loginPage;
 
         string statusText = string.IsNullOrWhiteSpace(errorMessage)
             ? $"● Silakan masuk | Server: {ApiConfig.BaseUrl}"
