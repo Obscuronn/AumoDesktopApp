@@ -4,19 +4,16 @@ using AumoDesktop.Features.Auth.Services;
 using AumoDesktop.Features.Auth.Views;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
-using AumoDesktop.Shell.Navigation;
-using AumoDesktop.Shell.Ribbon;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
-
     private void ShowLogin(string? errorMessage = null)
     {
         RibbonHost.Visibility = Visibility.Collapsed;
+        MainNavigation.Visibility = Visibility.Visible;
         _periodsPage = null;
 
         if (_loginPage is not null)
@@ -47,9 +44,18 @@ public sealed partial class MainWindow
 
     private void EnterApp()
     {
+        if (_loginPage is not null)
+        {
+            _loginPage.LoginSucceeded -= OnLoginSucceeded;
+            _loginPage = null;
+        }
+
+        MainNavigation.Content = null;
         RibbonHost.Visibility = Visibility.Visible;
-        RibbonHost.SelectHome();
+        MainNavigation.Visibility = Visibility.Visible;
+
         ShowHome();
+        RibbonHost.SelectHome();
         SetStatus($"● Siap | Versi: v{GitHubUpdateService.GetCurrentVersionString()} | Server: {ApiConfig.BaseUrl}");
     }
 
