@@ -7,15 +7,9 @@
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <NavigationView
             x:Name="RootNavigationView"
-            Header="Beranda"
-            PaneDisplayMode="LeftMinimal"
-            IsPaneOpen="False"
-            IsPaneToggleButtonVisible="True"
-            IsBackButtonVisible="Collapsed"
+            PaneDisplayMode="Left"
             IsSettingsVisible="False"
-            CompactModeThresholdWidth="0"
-            ExpandedModeThresholdWidth="99999"
-            OpenPaneLength="260"
+            IsBackButtonVisible="Collapsed"
             SelectionChanged="NavigationView_SelectionChanged9">
 
             <NavigationView.MenuItems>
@@ -49,13 +43,10 @@
                 </Grid.RowDefinitions>
 
                 <ribbon:RibbonView x:Name="RibbonBar"
-                                   Grid.Row="0"
-                                   Canvas.ZIndex="1"/>
+                                   Grid.Row="0"/>
 
                 <Frame x:Name="ContentFrame"
-                       Grid.Row="1"
-                       Canvas.ZIndex="0"
-                       IsNavigationStackEnabled="True"/>
+                       Grid.Row="1"/>
             </Grid>
         </NavigationView>
     </Grid>

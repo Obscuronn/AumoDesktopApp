@@ -37,8 +37,8 @@ public sealed partial class NavigationView : UserControl
     }
 
     private void NavigationView_SelectionChanged9(
-        NavigationView sender,
-        NavigationViewSelectionChangedEventArgs args)
+    NavigationView sender,
+    NavigationViewSelectionChangedEventArgs args)
     {
         if (!_isReady || args.IsSettingsSelected)
         {
@@ -50,7 +50,6 @@ public sealed partial class NavigationView : UserControl
             !string.IsNullOrWhiteSpace(tag))
         {
             sender.Header = item.Content?.ToString() ?? string.Empty;
-            Log.Debug("[{Context}] NavigationRequested: {Tag}", LogContext, tag);
             NavigationRequested?.Invoke(this, tag);
         }
     }
