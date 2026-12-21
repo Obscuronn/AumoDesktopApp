@@ -16,7 +16,6 @@ public sealed partial class MainWindow
 
     private void ShowLogin(string? errorMessage = null)
     {
-        MainNavigation.IsPaneOpen = false;
         RibbonHost.Visibility = Visibility.Collapsed;
         _periodsPage = null;
 
