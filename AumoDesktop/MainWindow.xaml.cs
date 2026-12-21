@@ -5,6 +5,7 @@ using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Status;
 using AumoDesktop.Shell.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
@@ -111,9 +112,10 @@ public sealed partial class MainWindow : Window
 
     private void SetStatus(string text)
     {
-        if (AppStatusBar is not null)
+        if (Content is FrameworkElement rootElement &&
+            rootElement.FindName(nameof(StatusBarView)) is StatusBarView statusBarView)
         {
-            AppStatusBar.SetStatus(text);
+            statusBarView.SetStatus(text);
         }
     }
 }

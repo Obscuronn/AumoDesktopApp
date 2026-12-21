@@ -2,18 +2,24 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDesktop.Services;
 
 namespace AumoDesktop.Services.Api;
 
 internal sealed class ApiExecutor
 {
     private readonly ApiResponseParser _parser;
+    private readonly Func<CancellationToken, Task>? _beforeSendAsync;
+    private readonly Action? _onTransientFailure;
 
-    public ApiExecutor(ApiResponseParser parser)
+    public ApiExecutor(
+        ApiResponseParser parser,
+        Func<CancellationToken, Task>? beforeSendAsync = null,
+        Action? onTransientFailure = null)
     {
         ArgumentNullException.ThrowIfNull(parser);
         _parser = parser;
+        _beforeSendAsync = beforeSendAsync;
+        _onTransientFailure = onTransientFailure;
     }
 
     public async Task<ApiResponse<T>> SendAsync<T>(
@@ -24,20 +30,23 @@ internal sealed class ApiExecutor
         CancellationToken ct)
     {
         int maxAttempts = ApiRetryPolicy.MaxAttempts(isIdempotent);
+        bool skipGate = ApiExecutionHelper.IsHealthEndpoint(path);
 
         for (int attempt = 1; attempt <= maxAttempts; attempt++)
         {
             try
             {
+                if (!skipGate && _beforeSendAsync is not null)
+                {
+                    await _beforeSendAsync(ct);
+                }
+
                 using var response = await httpCall();
 
                 if (attempt < maxAttempts && ApiRetryPolicy.IsTransientStatus(response.StatusCode))
                 {
-                    AppLogger.Warn(
-                        "ApiService",
-                        $"Transient HTTP {(int)response.StatusCode} pada {method} {path} (percobaan {attempt}/{maxAttempts}), mencoba ulang...");
-
-                    await Task.Delay(ApiRetryPolicy.GetDelay(attempt), ct);
+                    await ApiExecutionHelper.HandleTransientStatusAsync(
+                        method, path, response.StatusCode, attempt, maxAttempts, skipGate, _onTransientFailure, ct);
                     continue;
                 }
 
@@ -45,11 +54,8 @@ internal sealed class ApiExecutor
             }
             catch (Exception ex) when (attempt < maxAttempts && ApiRetryPolicy.IsTransientException(ex, ct))
             {
-                AppLogger.Warn(
-                    "ApiService",
-                    $"Transient error pada {method} {path} (percobaan {attempt}/{maxAttempts}): {ex.Message}");
-
-                await Task.Delay(ApiRetryPolicy.GetDelay(attempt), ct);
+                await ApiExecutionHelper.HandleTransientExceptionAsync(
+                    method, path, ex, attempt, maxAttempts, skipGate, _onTransientFailure, ct);
             }
             catch (Exception ex)
             {
@@ -57,14 +63,6 @@ internal sealed class ApiExecutor
             }
         }
 
-        const string exhaustedMsg = "Gagal memproses permintaan setelah beberapa kali percobaan.";
-        AppLogger.Error("ApiService", $"{method} {path}: {exhaustedMsg}");
-
-        return new ApiResponse<T>
-        {
-            IsSuccess = false,
-            StatusCode = 0,
-            ErrorMessage = exhaustedMsg
-        };
+        return ApiExecutionHelper.CreateExhaustedResponse<T>(method, path);
     }
 }

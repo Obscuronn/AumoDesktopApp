@@ -3,7 +3,6 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
-using System.Threading.Tasks;
 using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services;
 
@@ -42,26 +41,6 @@ public partial class ApiService : IApiService
         else
         {
             TokenStore.Instance.Set(token);
-        }
-    }
-
-    public async Task<bool> CheckServerHealthAsync(string healthEndpoint = "health", CancellationToken ct = default)
-    {
-        var normalized = ApiEndpointHelper.Normalize(healthEndpoint);
-        try
-        {
-            using var response = await _httpClient.GetAsync(normalized, ct);
-            if (!response.IsSuccessStatusCode)
-            {
-                var code = (int)response.StatusCode;
-                AppLogger.Warn("ApiService", $"Health check GET {normalized} gagal: HTTP {code} ({MapStatusMessage(code)})");
-            }
-            return response.IsSuccessStatusCode;
-        }
-        catch (Exception ex)
-        {
-            AppLogger.Warn("ApiService", $"Health check GET {normalized} exception ({MapStatusMessage(0)}): {ex.Message}");
-            return false;
         }
     }
 
