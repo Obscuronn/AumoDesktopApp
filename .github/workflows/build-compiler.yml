@@ -1,0 +1,95 @@
+name: Build AumoDesktop (.NET 10 WinUI 3 Compile Only)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile Scripts Only (${{ matrix.configuration }} | win-x64)
+    runs-on: windows-latest
+
+    strategy:
+      matrix:
+        configuration: [Release]
+
+    env:
+      Project_Path: AumoDesktop/AumoDesktop.csproj
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup MSVC Build Tools (untuk Native AOT)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Inject Google Client ID from GitHub Env
+        shell: pwsh
+        env:
+          GOOGLE_CLIENT_ID_SECRET: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_ID_VAR: ${{ vars.GOOGLE_CLIENT_ID }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $clientId = $env:GOOGLE_CLIENT_ID_SECRET
+          if ([string]::IsNullOrWhiteSpace($clientId)) {
+            $clientId = $env:GOOGLE_CLIENT_ID_VAR
+          }
+          if ([string]::IsNullOrWhiteSpace($clientId)) {
+            throw "GOOGLE_CLIENT_ID belum diisi. Isi di Settings > Secrets and variables > Actions, nama GOOGLE_CLIENT_ID."
+          }
+
+          $projectDir = Split-Path $env:Project_Path -Parent
+          if ([string]::IsNullOrWhiteSpace($projectDir)) {
+            $projectDir = "."
+          }
+          $path = Join-Path $projectDir "appsettings.json"
+
+          if (Test-Path $path) {
+            $raw = Get-Content $path -Raw
+            if ($raw -match "__GOOGLE_CLIENT_ID__") {
+              $raw = $raw -replace "__GOOGLE_CLIENT_ID__", $clientId
+              Set-Content $path $raw -Encoding UTF8
+            } else {
+              $json = $raw | ConvertFrom-Json
+              if (-not $json.Google) {
+                $json | Add-Member -MemberType NoteProperty -Name Google -Value ([pscustomobject]@{})
+              }
+              $json.Google.ClientId = $clientId
+              $json | ConvertTo-Json -Depth 10 | Set-Content $path -Encoding UTF8
+            }
+          } else {
+            $json = [pscustomobject]@{
+              Google = [pscustomobject]@{
+                ClientId = $clientId
+              }
+            }
+            $json | ConvertTo-Json -Depth 10 | Set-Content $path -Encoding UTF8
+          }
+
+          Write-Host "appsettings.json berhasil di-inject Google Client ID."
+
+      - name: Restore & Compile Scripts Only
+        working-directory: AumoDesktop
+        shell: pwsh
+        env:
+          Configuration: ${{ matrix.configuration }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          dotnet restore "AumoDesktop.csproj" -r win-x64
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+          dotnet build "AumoDesktop.csproj" `
+            --no-restore `
+            -c $env:Configuration `
+            -r win-x64 `
+            -p:Platform=x64
+
+          if ($LASTEXITCODE -ne 0) { exit 1 }
