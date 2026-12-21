@@ -183,7 +183,7 @@ public class GitHubUpdateService
                 Process.Start(new ProcessStartInfo
                 {
                     FileName = installerPath,
-                    Arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS",
+                    Arguments = "/VERYSILENT /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS",
                     UseShellExecute = true,
                     Verb = "runas"
                 });

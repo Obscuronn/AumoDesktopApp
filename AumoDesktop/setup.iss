@@ -34,8 +34,8 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 
 ; Dukungan Auto-Update Silent (menutup & membuka ulang aplikasi otomatis saat update)
 CloseApplications=yes
-CloseApplicationsFilter=*.exe
-RestartApplications=yes
+CloseApplicationsFilter={#MyAppExeName}
+RestartApplications=no
 
 ; Kompresi (Gunakan normal/fast jika ukuran single-file sudah terkompresi oleh .NET)
 Compression=lzma2/normal
@@ -72,7 +72,7 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 Filename: "certutil.exe"; Parameters: "-addstore -f ""Root"" ""{tmp}\codesign.cer"""; StatusMsg: "Memasang sertifikat keamanan aplikasi..."; Flags: runhidden waituntilterminated
 
 ; 2. Jalankan aplikasi setelah selesai install (baik instalasi normal maupun silent update)
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait runasoriginaluser
 
 [UninstallRun]
 ; Cabut sertifikat berdasarkan Thumbprint saat aplikasi di-uninstall
