@@ -5,7 +5,7 @@ public static class RibbonCommand
 {
     public const string New = "new";
     public const string Save = "save";
-    public const string Ping = "ping";
+    public const string Sync = "sync";
     public const string CheckUpdate = "checkupdate";
     public const string RefreshPeriods = "periods.refresh";
     public const string AddCoa = "coa.add";
