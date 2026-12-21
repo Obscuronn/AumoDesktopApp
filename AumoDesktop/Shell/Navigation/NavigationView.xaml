@@ -8,7 +8,7 @@
         <NavigationView
             x:Name="RootNavigationView"
             Header="Beranda"
-            PaneDisplayMode="Overlay"
+            PaneDisplayMode="LeftMinimal"
             IsPaneOpen="False"
             IsPaneToggleButtonVisible="True"
             IsBackButtonVisible="Collapsed"
