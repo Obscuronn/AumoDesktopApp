@@ -9,16 +9,21 @@
     Title="AumoDesktop">
 
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="28"/>
         </Grid.RowDefinitions>
 
-        <!-- 1. HEADER: RIBBON (tersembunyi sebelum login) -->
+        <!-- 1. HEADER: RIBBON (digeser ke kanan navigasi) -->
         <ribbon:RibbonView
             x:Name="RibbonHost"
             Grid.Row="0"
+            Grid.Column="1"
             CommandInvoked="OnRibbonCommand"
             TabChanged="OnRibbonTabChanged"
             Visibility="Collapsed"/>
@@ -26,12 +31,16 @@
         <!-- 2. WORKSPACE UTAMA + NAVIGATIONVIEW -->
         <navigation:NavigationView
             x:Name="MainNavigation"
-            Grid.Row="1"
-            CommandInvoked="OnRibbonCommand"
-            TabChanged="OnRibbonTabChanged"/>
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Grid.Column="0"/>
 
         <!-- 3. STATUS BAR -->
-        <status:StatusBarView x:Name="AppStatusBar"
-                              Grid.Row="2"/>
+        <status:StatusBarView
+            x:Name="AppStatusBar"
+            Grid.Row="1"
+            Grid.RowSpan="2"
+            Grid.Column="1"
+            VerticalAlignment="Bottom"/>
     </Grid>
 </Window>

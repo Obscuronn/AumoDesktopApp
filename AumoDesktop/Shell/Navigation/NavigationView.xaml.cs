@@ -1,21 +1,14 @@
 using System;
-using AumoDesktop.Shell.Ribbon;
 using Microsoft.UI.Xaml.Controls;
 using Serilog;
 
 namespace AumoDesktop.Shell.Navigation;
 
-/// <summary>Shell navigasi utama yang membungkus NavigationView, Frame, dan RibbonView.</summary>
+/// <summary>Shell navigasi utama yang membungkus NavigationView dan Frame.</summary>
 public sealed partial class NavigationView : UserControl
 {
     private const string LogContext = "NavigationView";
     private bool _isReady;
-
-    /// <summary>Dipicu saat tombol ribbon diklik; nilainya id dari RibbonCommand.</summary>
-    public event EventHandler<string>? CommandInvoked;
-
-    /// <summary>Dipicu setelah tab ribbon berganti dan panel tombol sudah disesuaikan.</summary>
-    public event EventHandler<RibbonTabChangedEventArgs>? TabChanged;
 
     /// <summary>Dipicu saat item pada RootNavigationView dipilih; nilainya Tag tujuan.</summary>
     public event EventHandler<string>? NavigationRequested;
@@ -23,22 +16,13 @@ public sealed partial class NavigationView : UserControl
     public NavigationView()
     {
         InitializeComponent();
-        RibbonBar.CommandInvoked += OnRibbonCommandInvoked;
-        RibbonBar.TabChanged += OnRibbonTabChanged;
         _isReady = true;
-        Log.Debug("[{Context}] Initialized with RibbonBar and ContentFrame.", LogContext);
-    }
-
-    /// <summary>Memilih tab Beranda dan menampilkan panel tombolnya.</summary>
-    public void SelectHome()
-    {
-        Log.Debug("[{Context}] SelectHome -> RibbonBar.SelectHome()", LogContext);
-        RibbonBar.SelectHome();
+        Log.Debug("[{Context}] Initialized with ContentFrame.", LogContext);
     }
 
     private void NavigationView_SelectionChanged9(
-    Microsoft.UI.Xaml.Controls.NavigationView sender,
-    NavigationViewSelectionChangedEventArgs args)
+        Microsoft.UI.Xaml.Controls.NavigationView sender,
+        NavigationViewSelectionChangedEventArgs args)
     {
         if (!_isReady || args.IsSettingsSelected)
         {
@@ -53,13 +37,4 @@ public sealed partial class NavigationView : UserControl
             NavigationRequested?.Invoke(this, tag);
         }
     }
-
-    private void OnRibbonCommandInvoked(object? sender, string command)
-    {
-        Log.Debug("[{Context}] CommandInvoked: {Command}", LogContext, command);
-        CommandInvoked?.Invoke(this, command);
-    }
-
-    private void OnRibbonTabChanged(object? sender, RibbonTabChangedEventArgs e) =>
-        TabChanged?.Invoke(this, e);
 }
