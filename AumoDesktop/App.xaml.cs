@@ -99,15 +99,15 @@ public partial class App : Application
         while (current is not null)
         {
             string prefix = depth == 0 ? "RootException" : $"InnerException[{depth}]";
-            sb.AppendLine($"  {prefix}: {current.GetType().FullName} (HResult: 0x{current.HResult:X8})");
-            sb.AppendLine($"    Message: {current.Message}");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"  {prefix}: {current.GetType().FullName} (HResult: 0x{current.HResult:X8})");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"    Message: {current.Message}");
 
             if (!string.IsNullOrWhiteSpace(current.StackTrace))
             {
                 sb.AppendLine("    StackTrace:");
                 foreach (var line in current.StackTrace.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries))
                 {
-                    sb.AppendLine($"      {line.Trim()}");
+                    sb.AppendLine(CultureInfo.InvariantCulture, $"      {line.Trim()}");
                 }
             }
 

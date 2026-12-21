@@ -5,6 +5,7 @@ using AumoDesktop.Features.Auth.Views;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using Microsoft.UI.Xaml;
+using Serilog;
 
 namespace AumoDesktop;
 
@@ -12,6 +13,14 @@ public sealed partial class MainWindow
 {
     private void ShowLogin(string? errorMessage = null)
     {
+        bool hasError = !string.IsNullOrWhiteSpace(errorMessage);
+        Log.Information(
+            "[{Context}] ShowLogin dipanggil (hasError={HasError}, ribbon={RibbonVisibility}, nav={NavVisibility})",
+            LogContext,
+            hasError,
+            Visibility.Collapsed,
+            Visibility.Visible);
+
         RibbonHost.Visibility = Visibility.Collapsed;
         MainNavigation.Visibility = Visibility.Visible;
         _periodsPage = null;
@@ -24,21 +33,23 @@ public sealed partial class MainWindow
         _loginPage = new LoginPage();
         _loginPage.LoginSucceeded += OnLoginSucceeded;
 
-        if (!string.IsNullOrWhiteSpace(errorMessage))
+        if (hasError)
         {
             _loginPage.ViewModel.ErrorMessage = errorMessage;
+            Log.Warning("[{Context}] Login gagal/ditampilkan dengan pesan: {ErrorMessage}", LogContext, errorMessage);
         }
 
         MainNavigation.Content = _loginPage;
 
-        string statusText = string.IsNullOrWhiteSpace(errorMessage)
-            ? $"● Silakan masuk | Server: {ApiConfig.BaseUrl}"
-            : $"● {errorMessage} | Server: {ApiConfig.BaseUrl}";
+        string statusText = hasError
+            ? $"● {errorMessage} | Server: {ApiConfig.BaseUrl}"
+            : $"● Silakan masuk | Server: {ApiConfig.BaseUrl}";
         SetStatus(statusText);
     }
 
     private void OnLoginSucceeded(object? sender, EventArgs e)
     {
+        Log.Information("[{Context}] OnLoginSucceeded diterima, masuk ke aplikasi.", LogContext);
         EnterApp();
     }
 
@@ -54,22 +65,33 @@ public sealed partial class MainWindow
         RibbonHost.Visibility = Visibility.Visible;
         MainNavigation.Visibility = Visibility.Visible;
 
+        Log.Information(
+            "[{Context}] EnterApp menampilkan workspace (ribbon={RibbonVisibility}, nav={NavVisibility})",
+            LogContext,
+            RibbonHost.Visibility,
+            MainNavigation.Visibility);
+
         ShowHome();
         RibbonHost.SelectHome();
-        SetStatus($"● Siap | Versi: v{GitHubUpdateService.GetCurrentVersionString()} | Server: {ApiConfig.BaseUrl}");
+
+        string version = GitHubUpdateService.GetCurrentVersionString();
+        SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
     }
 
     private async Task LogoutAsync()
     {
+        Log.Information("[{Context}] LogoutAsync dimulai.", LogContext);
         SetStatus("● Keluar dari akun...");
 
         try
         {
             await _auth.LogoutAsync();
+            Log.Information("[{Context}] Logout server berhasil.", LogContext);
         }
-        catch
+        catch (Exception ex)
         {
             // Sesi lokal tetap dibersihkan walau server tidak merespons
+            Log.Warning(ex, "[{Context}] Logout server gagal, bersihkan sesi lokal.", LogContext);
             _auth.ClearSession();
             SessionStorageService.ClearSession();
         }
