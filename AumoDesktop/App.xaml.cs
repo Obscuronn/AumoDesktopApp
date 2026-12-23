@@ -33,9 +33,6 @@ public partial class App : Application
         var mainWindow = new MainWindow();
         _window = mainWindow;
 
-        var frame = new Frame();
-        RootFrame = frame;
-        mainWindow.Content = frame;
 
         SetTheme(GetSavedTheme());
         frame.Navigate(typeof(MainPage));
