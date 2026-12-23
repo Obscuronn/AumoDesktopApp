@@ -2,6 +2,7 @@ using System;
 using AumoDesktop.Extensions;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Navigation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -35,7 +36,8 @@ public partial class App : Application
 
 
         SetTheme(GetSavedTheme());
-        frame.Navigate(typeof(MainPage));
+        RootFrame = mainWindow.Content as Frame;
+        RootFrame?.Navigate(typeof(MainPage));
 
         mainWindow.Activate();
 
