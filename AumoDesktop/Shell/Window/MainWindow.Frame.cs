@@ -9,7 +9,8 @@ namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
-    private Frame? WorkspaceFrame => ResolveWorkspaceFrame();
+    // Hindari getter rekursif; gunakan ResolveWorkspaceFrame() sebagai satu sumber kebenaran
+    private Frame? WorkspaceFrame => MainNavigation?.Content as Frame;
 
     private void ShowHome()
     {

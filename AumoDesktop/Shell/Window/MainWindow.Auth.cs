@@ -11,6 +11,8 @@ namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
+    private bool _isEnteringApp;
+
     private void ShowLogin(string? errorMessage = null)
     {
         bool hasError = !string.IsNullOrWhiteSpace(errorMessage);
@@ -21,6 +23,7 @@ public sealed partial class MainWindow
             Visibility.Collapsed,
             Visibility.Visible);
 
+        _isEnteringApp = false;
         RibbonHost.Visibility = Visibility.Collapsed;
         MainNavigation.Visibility = Visibility.Visible;
         _periodsPage = null;
@@ -59,27 +62,71 @@ public sealed partial class MainWindow
 
     private void EnterApp()
     {
-        if (_loginPage is not null)
+        if (_isEnteringApp)
         {
-            _loginPage.LoginSucceeded -= OnLoginSucceeded;
-            _loginPage = null;
+            Log.Debug("[{Context}] EnterApp diabaikan karena sedang berjalan.", LogContext);
+            return;
         }
 
-        MainNavigation.ClearFrame();
-        RibbonHost.Visibility = Visibility.Visible;
-        MainNavigation.Visibility = Visibility.Visible;
+        _isEnteringApp = true;
 
-        Log.Information(
-            "[{Context}] EnterApp menampilkan workspace (ribbon={RibbonVisibility}, nav={NavVisibility})",
-            LogContext,
-            RibbonHost.Visibility,
-            MainNavigation.Visibility);
+        try
+        {
+            if (_loginPage is not null)
+            {
+                _loginPage.LoginSucceeded -= OnLoginSucceeded;
+                _loginPage = null;
+            }
 
-        ShowHome();
-        RibbonHost.SelectHome();
+            MainNavigation.ClearFrame();
+            RibbonHost.Visibility = Visibility.Visible;
+            MainNavigation.Visibility = Visibility.Visible;
 
-        string version = GitHubUpdateService.GetCurrentVersionString();
-        SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
+            Log.Information(
+                "[{Context}] EnterApp menampilkan workspace (ribbon={RibbonVisibility}, nav={NavVisibility})",
+                LogContext,
+                RibbonHost.Visibility,
+                MainNavigation.Visibility);
+
+            // Jadwalkan navigasi awal setelah layout pass Visibility selesai agar tidak memblokir UI thread
+            bool enqueued = DispatcherQueue.TryEnqueue(() =>
+            {
+                try
+                {
+                    Log.Debug("[{Context}] EnterApp: menjalankan ShowHome dan SelectHome.", LogContext);
+                    ShowHome();
+                    RibbonHost.SelectHome();
+
+                    string version = GitHubUpdateService.GetCurrentVersionString();
+                    SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "[{Context}] Gagal memuat workspace awal di EnterApp.", LogContext);
+                    SetStatus($"● Gagal memuat workspace | Server: {ApiConfig.BaseUrl}");
+                }
+                finally
+                {
+                    _isEnteringApp = false;
+                }
+            });
+
+            if (!enqueued)
+            {
+                _isEnteringApp = false;
+                Log.Warning("[{Context}] DispatcherQueue.TryEnqueue gagal; menjalankan ShowHome langsung.", LogContext);
+                ShowHome();
+                RibbonHost.SelectHome();
+
+                string version = GitHubUpdateService.GetCurrentVersionString();
+                SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
+            }
+        }
+        catch
+        {
+            _isEnteringApp = false;
+            throw;
+        }
     }
 
     private async Task LogoutAsync()
