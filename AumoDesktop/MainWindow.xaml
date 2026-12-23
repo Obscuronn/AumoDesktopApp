@@ -19,7 +19,15 @@
             <RowDefinition Height="28"/>
         </Grid.RowDefinitions>
 
-        <!-- 1. HEADER: RIBBON (digeser ke kanan navigasi) -->
+        <!-- 1. WORKSPACE UTAMA + NAVIGATIONVIEW -->
+        <navigation:AppNavigationView
+            x:Name="MainNavigation"
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"/>
+
+        <!-- 2. HEADER: RIBBON (di kanan panel navigasi) -->
         <ribbon:RibbonView
             x:Name="RibbonHost"
             Grid.Row="0"
@@ -28,19 +36,11 @@
             TabChanged="OnRibbonTabChanged"
             Visibility="Collapsed"/>
 
-        <!-- 2. WORKSPACE UTAMA + NAVIGATIONVIEW -->
-        <navigation:NavigationView
-            x:Name="MainNavigation"
-            Grid.Row="0"
-            Grid.RowSpan="2"
-            Grid.Column="0"/>
-
         <!-- 3. STATUS BAR -->
         <status:StatusBarView
             x:Name="AppStatusBar"
-            Grid.Row="1"
-            Grid.RowSpan="2"
-            Grid.Column="1"
-            VerticalAlignment="Bottom"/>
+            Grid.Row="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"/>
     </Grid>
 </Window>

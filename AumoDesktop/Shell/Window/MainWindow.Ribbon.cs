@@ -2,12 +2,15 @@ using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using AumoDesktop.Shell.Ribbon;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
+    private Frame? RootFrame => (Content as FrameworkElement)?.FindName("RootFrame") as Frame;
+
     private async Task ShowReportPageAsync<TPage>(string statusTitle, Func<TPage, Task> loadAction)
         where TPage : Page
     {

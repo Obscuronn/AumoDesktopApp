@@ -1,5 +1,6 @@
 using System;
 using AumoDesktop.Extensions;
+using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
