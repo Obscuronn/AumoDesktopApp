@@ -85,8 +85,5 @@ public sealed partial class JournalEntryFooterControl : UserControl, INotifyProp
     }
 
     // Nanti bisa diganti memanggil JournalEntryHelpers.FormatCurrency() setelah helpers.ts dikonversi
-    private static string FormatCurrency(decimal amount)
-    {
-        return amount.ToString("C0", IdCulture);
-    }
+    private static string FormatCurrency(decimal amount) => amount.ToString("C0", IdCulture);
 }

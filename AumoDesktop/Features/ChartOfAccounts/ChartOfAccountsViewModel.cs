@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AumoDesktop.Features.ChartOfAccounts;
 
-public sealed partial class ChartOfAccountsViewModel : ObservableObject
+public sealed partial class ChartOfAccountsViewModel : ObservableObject, IDisposable
 {
     private readonly IChartOfAccountsService _chartOfAccountsService;
     private CancellationTokenSource? _loadCts;
@@ -184,12 +184,9 @@ public sealed partial class ChartOfAccountsViewModel : ObservableObject
         ErrorMessage = string.Empty;
     }
 
-    private void UpdateSubtitle(string? selectedPeriodName)
-    {
-        SubtitleText = string.IsNullOrWhiteSpace(selectedPeriodName)
+    private void UpdateSubtitle(string? selectedPeriodName) => SubtitleText = string.IsNullOrWhiteSpace(selectedPeriodName)
             ? BaseSubtitle
             : $"{BaseSubtitle} Periode saldo: {selectedPeriodName}.";
-    }
 
     private void ShowError(string message)
     {
@@ -197,8 +194,7 @@ public sealed partial class ChartOfAccountsViewModel : ObservableObject
         IsErrorOpen = true;
     }
 
-    private static string ExtractMessage(Exception ex, string fallback)
-    {
-        return !string.IsNullOrWhiteSpace(ex.Message) ? ex.Message : fallback;
-    }
+    private static string ExtractMessage(Exception ex, string fallback) => !string.IsNullOrWhiteSpace(ex.Message) ? ex.Message : fallback;
+
+    public void Dispose() => throw new NotImplementedException();
 }

@@ -205,9 +205,7 @@ public static class AppLogger
         }
     }
 
-    private static Serilog.Core.Logger CreateFileLogger(string logFilePath)
-    {
-        return new LoggerConfiguration()
+    private static Serilog.Core.Logger CreateFileLogger(string logFilePath) => new LoggerConfiguration()
             .MinimumLevel.Debug()
             .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
             .MinimumLevel.Override("System", LogEventLevel.Warning)
@@ -222,7 +220,6 @@ public static class AppLogger
                 encoding: Encoding.UTF8,
                 outputTemplate: "{NewLine}[{Timestamp:yyyy-MM-dd HH:mm:ss}] {Level:u4}/{SourceContext}: {Message:lj}{NewLine}{Exception}")
             .CreateLogger();
-    }
 
     private static void CleanupExpiredLogFiles(string directory, int maxAgeDays)
     {

@@ -205,10 +205,7 @@ public sealed partial class JournalLinesTableControl : UserControl
         }
     }
 
-    private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        RefreshRowNumbers();
-    }
+    private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => RefreshRowNumbers();
 
     private void RefreshRowNumbers()
     {

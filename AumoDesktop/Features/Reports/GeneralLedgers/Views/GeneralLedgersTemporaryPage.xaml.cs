@@ -11,7 +11,7 @@ using Microsoft.UI.Xaml.Navigation;
 
 namespace AumoDesktop.Features.Reports.GeneralLedgers.Views;
 
-public sealed partial class GeneralLedgersTemporaryPage : Page
+public sealed partial class GeneralLedgersTemporaryPage : Page, IDisposable
 {
     private readonly IGeneralLedgersService _generalLedgersService;
     private CancellationTokenSource? _loadCts;
@@ -172,10 +172,7 @@ public sealed partial class GeneralLedgersTemporaryPage : Page
         UpdateRefreshButtonState();
     }
 
-    private void UpdateRefreshButtonState()
-    {
-        RefreshButton.IsEnabled = !_isLoading && !_isRefreshing;
-    }
+    private void UpdateRefreshButtonState() => RefreshButton.IsEnabled = !_isLoading && !_isRefreshing;
 
     private void HideAllContentStates()
     {
@@ -184,4 +181,6 @@ public sealed partial class GeneralLedgersTemporaryPage : Page
         EmptyOrNoPeriodControl.Visibility = Visibility.Collapsed;
         MainContentPanel.Visibility = Visibility.Collapsed;
     }
+
+    public void Dispose() => throw new NotImplementedException();
 }

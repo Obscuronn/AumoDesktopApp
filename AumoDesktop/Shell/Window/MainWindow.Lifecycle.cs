@@ -13,8 +13,7 @@ public sealed partial class MainWindow
         AppLogger.FlushAndClose();
     }
 
-    private void TokenStore_SessionExpired(object? sender, EventArgs e)
-    {
+    private void TokenStore_SessionExpired(object? sender, EventArgs e) =>
         // Pemanggilan HTTP sering berjalan di background thread; pastikan manipulasi UI masuk ke UI thread
         DispatcherQueue.TryEnqueue(() =>
         {
@@ -37,7 +36,6 @@ public sealed partial class MainWindow
                 _isHandlingSessionExpired = false;
             }
         });
-    }
 
     private async void RootElement_Loaded(object sender, RoutedEventArgs e)
     {

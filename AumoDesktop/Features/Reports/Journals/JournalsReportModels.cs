@@ -19,10 +19,7 @@ public static class JournalFormatter
     /// <summary>
     /// formatNumber: new Intl.NumberFormat("id-ID").format(Math.abs(n))
     /// </summary>
-    public static string FormatNumber(decimal n)
-    {
-        return Math.Abs(n).ToString("N0", IdCulture);
-    }
+    public static string FormatNumber(decimal n) => Math.Abs(n).ToString("N0", IdCulture);
 
     /// <summary>
     /// formatNumberWithParen: format angka tanpa desimal, negatif dibungkus tanda kurung (1.000)
@@ -46,10 +43,7 @@ public static class JournalFormatter
         return dt.ToString("dd MMM yyyy", IdCulture);
     }
 
-    public static string FormatDateDisplay(DateTime? dt)
-    {
-        return dt.HasValue ? dt.Value.ToString("dd MMM yyyy", IdCulture) : "-";
-    }
+    public static string FormatDateDisplay(DateTime? dt) => dt.HasValue ? dt.Value.ToString("dd MMM yyyy", IdCulture) : "-";
 
     /// <summary>
     /// formatDateTimeDisplay: "dd MMM yyyy, HH:mm" (id-ID) atau null jika kosong

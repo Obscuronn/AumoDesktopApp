@@ -23,8 +23,5 @@ public sealed partial class PostClosingTrialBalancePage : Page
         await ViewModel.LoadAsync();
     }
 
-    private void NavigateToPeriodsButton_Click(object sender, RoutedEventArgs e)
-    {
-        Frame?.Navigate(typeof(PeriodsPage));
-    }
+    private void NavigateToPeriodsButton_Click(object sender, RoutedEventArgs e) => Frame?.Navigate(typeof(PeriodsPage));
 }

@@ -63,10 +63,7 @@ public sealed partial class AccountFormDialog : ContentDialog
         UpdateReferencePlaceholder();
     }
 
-    private AccountTypeOption? GetSelectedTypeOption()
-    {
-        return TypeComboBox.SelectedItem as AccountTypeOption;
-    }
+    private AccountTypeOption? GetSelectedTypeOption() => TypeComboBox.SelectedItem as AccountTypeOption;
 
     private void UpdateReferencePlaceholder()
     {

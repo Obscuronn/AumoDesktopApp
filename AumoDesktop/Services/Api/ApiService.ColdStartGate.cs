@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace AumoDesktop.Services.Api;
 
-public partial class ApiService
+public partial class ApiService : IDisposable
 {
     private readonly SemaphoreSlim _coldStartGate = new(1, 1);
     private DateTimeOffset _lastReadyAt = DateTimeOffset.MinValue;
@@ -61,4 +61,6 @@ public partial class ApiService
 
     public void InvalidateBackendReadyCache()
         => _lastReadyAt = DateTimeOffset.MinValue;
+
+    public void Dispose() => throw new NotImplementedException();
 }

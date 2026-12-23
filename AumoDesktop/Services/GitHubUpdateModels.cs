@@ -36,11 +36,3 @@ internal sealed class GitHubAsset
     [JsonPropertyName("browser_download_url")]
     public string BrowserDownloadUrl { get; set; } = string.Empty;
 }
-
-[JsonSerializable(typeof(GitHubRelease[]))]
-[JsonSerializable(typeof(GitHubRelease))]
-[JsonSerializable(typeof(GitHubAsset[]))]
-[JsonSerializable(typeof(GitHubAsset))]
-internal partial class GitHubUpdateJsonContext : JsonSerializerContext
-{
-}

@@ -31,10 +31,7 @@ public sealed partial class RegisterPage : Page
         }
     }
 
-    private void OnGoogleRegisterSucceeded(object? sender, EventArgs e)
-    {
-        ViewModel.NotifyRegisterSuccess();
-    }
+    private void OnGoogleRegisterSucceeded(object? sender, EventArgs e) => ViewModel.NotifyRegisterSuccess();
 
     private void OnAuthSuccess(object? sender, EventArgs e)
     {

@@ -112,19 +112,13 @@ public sealed partial class JournalEntryPage : Page, INotifyPropertyChanged
         }
     }
 
-    private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        OnPropertyChanged(nameof(HasLines));
-    }
+    private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => OnPropertyChanged(nameof(HasLines));
 
     #endregion
 
     #region Event Handlers (Pengganti handleCancel, handleSaveDraft, handlePost)
 
-    private void JournalLinesTable_LineUpdated(object? sender, JournalLineUpdatedEventArgs e)
-    {
-        ViewModel.UpdateLine(e.Index, e.Field, e.Value);
-    }
+    private void JournalLinesTable_LineUpdated(object? sender, JournalLineUpdatedEventArgs e) => ViewModel.UpdateLine(e.Index, e.Field, e.Value);
 
     private void FormActions_CancelClicked(object sender, RoutedEventArgs e)
     {
@@ -134,10 +128,7 @@ public sealed partial class JournalEntryPage : Page, INotifyPropertyChanged
         }
     }
 
-    private async void FormActions_SubmitClicked(object sender, RoutedEventArgs e)
-    {
-        await HandleSaveDraftAsync();
-    }
+    private async void FormActions_SubmitClicked(object sender, RoutedEventArgs e) => await HandleSaveDraftAsync();
 
     private async void FormActions_DeleteClicked(object sender, RoutedEventArgs e)
     {
@@ -283,10 +274,7 @@ public sealed partial class JournalEntryPage : Page, INotifyPropertyChanged
         return true;
     }
 
-    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
+    private void OnPropertyChanged([CallerMemberName] string? propertyName = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     #endregion
 }

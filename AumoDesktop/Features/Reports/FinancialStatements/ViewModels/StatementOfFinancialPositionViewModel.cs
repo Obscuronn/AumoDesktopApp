@@ -9,7 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AumoDesktop.Features.Reports.FinancialStatements.ViewModels;
 
-public sealed partial class StatementOfFinancialPositionViewModel : ObservableObject
+public sealed partial class StatementOfFinancialPositionViewModel : ObservableObject, IDisposable
 {
     private readonly IFinancialStatementsApiService _apiService;
     private CancellationTokenSource? _loadCts;
@@ -22,10 +22,7 @@ public sealed partial class StatementOfFinancialPositionViewModel : ObservableOb
     [ObservableProperty]
     public partial bool IsPostClosing { get; set; }
 
-    partial void OnIsPostClosingChanged(bool value)
-    {
-        _ = LoadAsync();
-    }
+    partial void OnIsPostClosingChanged(bool value) => _ = LoadAsync();
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowErrorState))]
@@ -96,4 +93,6 @@ public sealed partial class StatementOfFinancialPositionViewModel : ObservableOb
             IsLoading = false;
         }
     }
+
+    public void Dispose() => throw new NotImplementedException();
 }

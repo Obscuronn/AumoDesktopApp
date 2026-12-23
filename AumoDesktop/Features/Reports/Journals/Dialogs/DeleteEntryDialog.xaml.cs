@@ -64,10 +64,7 @@ public sealed partial class DeleteEntryDialog : ContentDialog
         }
     }
 
-    private void UpdateTransactionNumber(string number)
-    {
-        _transactionNumberRun.Text = $"\"{number}\"";
-    }
+    private void UpdateTransactionNumber(string number) => _transactionNumberRun.Text = $"\"{number}\"";
 
     private async void OnPrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
     {

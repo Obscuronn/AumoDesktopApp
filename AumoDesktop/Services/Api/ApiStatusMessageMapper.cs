@@ -8,21 +8,18 @@ internal static class ApiStatusMessageMapper
 {
     private const string DefaultRateLimitMessage = "Terlalu banyak permintaan, tunggu sebentar.";
 
-    public static string Map(int statusCode, string? responseBody = null, string? fallbackMessage = null)
+    public static string Map(int statusCode, string? responseBody = null, string? fallbackMessage = null) => statusCode switch
     {
-        return statusCode switch
-        {
-            0 => "Server tidak dapat dihubungi",
-            401 => "Sesi berakhir (ditangani handler)",
-            403 => "Akses ditolak",
-            404 => "Data tidak ditemukan",
-            429 => BuildRateLimitMessage(responseBody),
-            >= 500 and <= 599 => "Server bermasalah",
-            _ => string.IsNullOrWhiteSpace(fallbackMessage)
-                ? $"Permintaan gagal (HTTP {statusCode})"
-                : fallbackMessage
-        };
-    }
+        0 => "Server tidak dapat dihubungi",
+        401 => "Sesi berakhir (ditangani handler)",
+        403 => "Akses ditolak",
+        404 => "Data tidak ditemukan",
+        429 => BuildRateLimitMessage(responseBody),
+        >= 500 and <= 599 => "Server bermasalah",
+        _ => string.IsNullOrWhiteSpace(fallbackMessage)
+            ? $"Permintaan gagal (HTTP {statusCode})"
+            : fallbackMessage
+    };
 
     private static string BuildRateLimitMessage(string? responseBody)
     {

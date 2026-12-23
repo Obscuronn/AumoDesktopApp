@@ -129,8 +129,5 @@ public sealed partial class JournalAlertsControl : UserControl, INotifyPropertyC
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     // Nanti bisa diganti memanggil JournalEntryHelpers.FormatCurrency() setelah helpers.ts dikonversi
-    private static string FormatCurrency(decimal amount)
-    {
-        return amount.ToString("C0", IdCulture);
-    }
+    private static string FormatCurrency(decimal amount) => amount.ToString("C0", IdCulture);
 }

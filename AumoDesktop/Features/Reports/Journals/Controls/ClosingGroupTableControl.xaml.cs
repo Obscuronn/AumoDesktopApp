@@ -131,10 +131,7 @@ public sealed partial class ClosingGroupTableControl : UserControl, INotifyPrope
         }
     }
 
-    private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        NotifySummaryChanged();
-    }
+    private void Lines_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => NotifySummaryChanged();
 
     private void NotifySummaryChanged()
     {

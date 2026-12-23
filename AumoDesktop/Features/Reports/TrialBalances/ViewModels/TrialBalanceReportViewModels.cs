@@ -11,7 +11,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AumoDesktop.Features.Reports.TrialBalances.ViewModels;
 
-public abstract partial class TrialBalanceReportViewModelBase : ObservableObject
+public abstract partial class TrialBalanceReportViewModelBase : ObservableObject, IDisposable
 {
     private readonly ITrialBalancesApiService _apiService;
     private readonly TrialBalanceType _reportType;
@@ -137,6 +137,8 @@ public abstract partial class TrialBalanceReportViewModelBase : ObservableObject
             return $"Periode {periodLabel}belum ditutup (closed), sehingga Post-Closing Trial Balance belum dibuat. Laporan ini baru tersedia setelah periode ditutup melalui halaman Periods.";
         }
     }
+
+    public void Dispose() => throw new NotImplementedException();
 }
 
 public sealed partial class UnadjustedTrialBalanceViewModel : TrialBalanceReportViewModelBase

@@ -23,8 +23,5 @@ public sealed partial class AdjustedTrialBalancePage : Page
         await ViewModel.LoadAsync();
     }
 
-    private void NoPeriodCard_NavigateToPeriodsClicked(object sender, RoutedEventArgs e)
-    {
-        Frame?.Navigate(typeof(PeriodsPage));
-    }
+    private void NoPeriodCard_NavigateToPeriodsClicked(object sender, RoutedEventArgs e) => Frame?.Navigate(typeof(PeriodsPage));
 }

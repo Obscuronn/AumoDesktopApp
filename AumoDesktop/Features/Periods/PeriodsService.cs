@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Features.Periods.Models;
@@ -230,11 +229,4 @@ public sealed class PeriodsService : IPeriodsService
             throw;
         }
     }
-}
-
-[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
-[JsonSerializable(typeof(List<PeriodItem>))]
-[JsonSerializable(typeof(GetPeriodsResponse))]
-internal partial class PeriodsJsonContext : JsonSerializerContext
-{
 }

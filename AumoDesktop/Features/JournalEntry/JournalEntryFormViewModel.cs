@@ -174,16 +174,13 @@ public partial class JournalEntryFormViewModel : ObservableObject
     public bool IsBalanced => TotalDebit > 0m && TotalDebit == TotalCredit;
 
     [RelayCommand]
-    public void AddLine()
+    public void AddLine() => Lines.Add(new JournalLineRowItem
     {
-        Lines.Add(new JournalLineRowItem
-        {
-            AccountId = string.Empty,
-            Debit = 0m,
-            Credit = 0m,
-            Description = string.Empty
-        });
-    }
+        AccountId = string.Empty,
+        Debit = 0m,
+        Credit = 0m,
+        Description = string.Empty
+    });
 
     [RelayCommand]
     public void RemoveLine(int index)

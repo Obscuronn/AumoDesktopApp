@@ -108,10 +108,7 @@ public sealed partial class TrialBalancesTableControl : UserControl, INotifyProp
         }
     }
 
-    private void Rows_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        NotifyRowsChanged();
-    }
+    private void Rows_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => NotifyRowsChanged();
 
     private void NotifyRowsChanged()
     {

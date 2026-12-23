@@ -55,8 +55,7 @@ public partial class PeriodsPageViewModel : ObservableObject
         _PeriodsService = PeriodsService;
     }
 
-    private void UpdateActivePeriod(int? selectedPeriodId = null)
-    {
+    private void UpdateActivePeriod(int? selectedPeriodId = null) =>
         // Periode aktif: cocokkan dengan SelectedPeriodId dari server, lalu flag IsSelected, atau periode terbuka pertama
         ActivePeriod =
             (selectedPeriodId.HasValue
@@ -64,7 +63,6 @@ public partial class PeriodsPageViewModel : ObservableObject
                 : null) ??
             Periods.FirstOrDefault(p => p.IsSelected && !p.IsClosed) ??
             Periods.FirstOrDefault(p => !p.IsClosed);
-    }
 
     [RelayCommand]
     public async Task FetchPeriodsAsync(CancellationToken cancellationToken = default)

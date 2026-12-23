@@ -23,8 +23,5 @@ public sealed partial class StatementOfFinancialPositionPage : Page
         await ViewModel.LoadAsync();
     }
 
-    private void NoPeriodCard_ActionClicked(object sender, RoutedEventArgs e)
-    {
-        Frame?.Navigate(typeof(PeriodsPage));
-    }
+    private void NoPeriodCard_ActionClicked(object sender, RoutedEventArgs e) => Frame?.Navigate(typeof(PeriodsPage));
 }

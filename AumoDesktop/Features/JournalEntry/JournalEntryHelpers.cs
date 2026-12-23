@@ -15,10 +15,7 @@ public static class JournalEntriesHelpers
 {
     private static readonly CultureInfo IndonesianCulture = new("id-ID");
 
-    public static string FormatCurrency(decimal amount)
-    {
-        return string.Format(IndonesianCulture, "{0:C0}", amount);
-    }
+    public static string FormatCurrency(decimal amount) => string.Format(IndonesianCulture, "{0:C0}", amount);
 
     public static string FormatDate(string? dateString)
     {

@@ -2,15 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace AumoDesktop.Services;
-
-[JsonSerializable(typeof(Dictionary<string, string>))]
-[JsonSourceGenerationOptions(WriteIndented = true)]
-internal partial class AppLocalSettingsJsonContext : JsonSerializerContext
-{
-}
 
 /// <summary>
 /// Penyimpanan pengaturan lokal berbasis file JSON di %LOCALAPPDATA%\AumoDesktop\settings.json.

@@ -50,12 +50,6 @@ public class UpdateAccountRequest
     public bool IsActive { get; set; }
 }
 
-[JsonSerializable(typeof(List<Account>))]
-[JsonSerializable(typeof(ChartOfAccountsList))]
-internal partial class ChartOfAccountsJsonContext : JsonSerializerContext
-{
-}
-
 public interface IChartOfAccountsService
 {
     Task<ChartOfAccountsList> GetChartOfAccountsAsync(GetChartOfAccountsParams? parameters = null, CancellationToken cancellationToken = default);

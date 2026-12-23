@@ -89,8 +89,5 @@ public partial class LoginViewModel : ObservableObject
         }
     }
 
-    public void NotifyLoginSuccess()
-    {
-        LoginSucceeded?.Invoke(this, EventArgs.Empty);
-    }
+    public void NotifyLoginSuccess() => LoginSucceeded?.Invoke(this, EventArgs.Empty);
 }

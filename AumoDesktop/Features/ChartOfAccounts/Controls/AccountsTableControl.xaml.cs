@@ -77,10 +77,7 @@ public sealed partial class AccountsTableControl : UserControl
         }
     }
 
-    private void OnAccountsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        UpdateVisualStates();
-    }
+    private void OnAccountsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => UpdateVisualStates();
 
     private void UpdateVisualStates()
     {
@@ -183,18 +180,15 @@ public partial class StatusToBackgroundConverter : IValueConverter
 
 public partial class AccountTypeToBackgroundConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, string language)
+    public object Convert(object value, Type targetType, object parameter, string language) => (value?.ToString()) switch
     {
-        return (value?.ToString()) switch
-        {
-            "Assets" => new SolidColorBrush(Color.FromArgb(40, 0, 120, 212)),         // Biru (Primary)
-            "Liabilities" => new SolidColorBrush(Color.FromArgb(40, 196, 43, 28)),     // Merah (Destructive)
-            "Equity" => new SolidColorBrush(Color.FromArgb(40, 135, 100, 184)),        // Ungu (Secondary)
-            "OperatingIncome" or "OtherIncome" => new SolidColorBrush(Color.FromArgb(40, 16, 124, 16)), // Hijau
-            "OperatingExpenses" or "OtherExpenses" => new SolidColorBrush(Color.FromArgb(40, 202, 80, 16)), // Oranye
-            _ => new SolidColorBrush(Color.FromArgb(30, 128, 128, 128))
-        };
-    }
+        "Assets" => new SolidColorBrush(Color.FromArgb(40, 0, 120, 212)),         // Biru (Primary)
+        "Liabilities" => new SolidColorBrush(Color.FromArgb(40, 196, 43, 28)),     // Merah (Destructive)
+        "Equity" => new SolidColorBrush(Color.FromArgb(40, 135, 100, 184)),        // Ungu (Secondary)
+        "OperatingIncome" or "OtherIncome" => new SolidColorBrush(Color.FromArgb(40, 16, 124, 16)), // Hijau
+        "OperatingExpenses" or "OtherExpenses" => new SolidColorBrush(Color.FromArgb(40, 202, 80, 16)), // Oranye
+        _ => new SolidColorBrush(Color.FromArgb(30, 128, 128, 128))
+    };
 
     public object ConvertBack(object value, Type targetType, object parameter, string language) =>
         throw new NotImplementedException();
@@ -202,18 +196,15 @@ public partial class AccountTypeToBackgroundConverter : IValueConverter
 
 public partial class AccountTypeToForegroundConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, string language)
+    public object Convert(object value, Type targetType, object parameter, string language) => (value?.ToString()) switch
     {
-        return (value?.ToString()) switch
-        {
-            "Assets" => new SolidColorBrush(Color.FromArgb(255, 0, 120, 212)),
-            "Liabilities" => new SolidColorBrush(Color.FromArgb(255, 196, 43, 28)),
-            "Equity" => new SolidColorBrush(Color.FromArgb(255, 135, 100, 184)),
-            "OperatingIncome" or "OtherIncome" => new SolidColorBrush(Color.FromArgb(255, 16, 124, 16)),
-            "OperatingExpenses" or "OtherExpenses" => new SolidColorBrush(Color.FromArgb(255, 202, 80, 16)),
-            _ => Application.Current.Resources["TextFillColorPrimaryBrush"] as Brush ?? new SolidColorBrush(Colors.Gray)
-        };
-    }
+        "Assets" => new SolidColorBrush(Color.FromArgb(255, 0, 120, 212)),
+        "Liabilities" => new SolidColorBrush(Color.FromArgb(255, 196, 43, 28)),
+        "Equity" => new SolidColorBrush(Color.FromArgb(255, 135, 100, 184)),
+        "OperatingIncome" or "OtherIncome" => new SolidColorBrush(Color.FromArgb(255, 16, 124, 16)),
+        "OperatingExpenses" or "OtherExpenses" => new SolidColorBrush(Color.FromArgb(255, 202, 80, 16)),
+        _ => Application.Current.Resources["TextFillColorPrimaryBrush"] as Brush ?? new SolidColorBrush(Colors.Gray)
+    };
 
     public object ConvertBack(object value, Type targetType, object parameter, string language) =>
         throw new NotImplementedException();

@@ -9,8 +9,5 @@ public partial class RegisterViewModel : ObservableObject
     // Pengganti defineEmits<{ (e: 'success'): void }>()
     public event EventHandler? RegisterSucceeded;
 
-    public void NotifyRegisterSuccess()
-    {
-        RegisterSucceeded?.Invoke(this, EventArgs.Empty);
-    }
+    public void NotifyRegisterSuccess() => RegisterSucceeded?.Invoke(this, EventArgs.Empty);
 }

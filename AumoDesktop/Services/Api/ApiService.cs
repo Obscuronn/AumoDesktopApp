@@ -44,9 +44,6 @@ public partial class ApiService : IApiService
         }
     }
 
-    private static JsonTypeInfo<TRequest> ResolveJsonTypeInfo<TRequest>()
-    {
-        return AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
+    private static JsonTypeInfo<TRequest> ResolveJsonTypeInfo<TRequest>() => AppJsonContext.Default.GetTypeInfo(typeof(TRequest)) as JsonTypeInfo<TRequest>
             ?? throw new InvalidOperationException($"No JSON metadata is registered for {typeof(TRequest).FullName}.");
-    }
 }

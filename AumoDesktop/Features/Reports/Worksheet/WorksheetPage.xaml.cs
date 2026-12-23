@@ -47,13 +47,7 @@ public sealed partial class WorksheetPage : Page
         }
     }
 
-    private void OnGoToPeriodsClick(object sender, RoutedEventArgs e)
-    {
-        NavigationRequested?.Invoke(this, "/periods");
-    }
+    private void OnGoToPeriodsClick(object sender, RoutedEventArgs e) => NavigationRequested?.Invoke(this, "/periods");
 
-    private void OnGoToIncomeStatementClick(object sender, RoutedEventArgs e)
-    {
-        NavigationRequested?.Invoke(this, "/reports/financial-statements/income-statement");
-    }
+    private void OnGoToIncomeStatementClick(object sender, RoutedEventArgs e) => NavigationRequested?.Invoke(this, "/reports/financial-statements/income-statement");
 }

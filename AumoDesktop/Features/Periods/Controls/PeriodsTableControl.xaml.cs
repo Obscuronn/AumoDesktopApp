@@ -80,10 +80,7 @@ public sealed partial class PeriodsTableControl : UserControl
         }
     }
 
-    private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        Bindings.Update();
-    }
+    private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => Bindings.Update();
 
     private void ClosePeriodMenuItem_Click(object sender, RoutedEventArgs e)
     {

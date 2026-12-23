@@ -49,10 +49,7 @@ public sealed partial class LoginPage : Page
         }
     }
 
-    private void OnGoogleLoginSucceeded(object? sender, EventArgs e)
-    {
-        ViewModel.NotifyLoginSuccess();
-    }
+    private void OnGoogleLoginSucceeded(object? sender, EventArgs e) => ViewModel.NotifyLoginSuccess();
 
     private void OnAuthSuccess(object? sender, EventArgs e)
     {

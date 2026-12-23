@@ -9,7 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AumoDesktop.Features.Reports.FinancialStatements.ViewModels;
 
-public sealed partial class StatementOfCashFlowViewModel : ObservableObject
+public sealed partial class StatementOfCashFlowViewModel : ObservableObject, IDisposable
 {
     private readonly IFinancialStatementsApiService _apiService;
     private CancellationTokenSource? _loadCts;
@@ -86,4 +86,6 @@ public sealed partial class StatementOfCashFlowViewModel : ObservableObject
             IsLoading = false;
         }
     }
+
+    public void Dispose() => throw new NotImplementedException();
 }

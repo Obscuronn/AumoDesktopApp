@@ -20,15 +20,9 @@ public sealed partial class ChartOfAccountsPage : Page
         ViewModel = viewModel;
     }
 
-    private async void Page_Loaded(object sender, RoutedEventArgs e)
-    {
-        await ViewModel.LoadAccountsCommand.ExecuteAsync(null);
-    }
+    private async void Page_Loaded(object sender, RoutedEventArgs e) => await ViewModel.LoadAccountsCommand.ExecuteAsync(null);
 
-    private async void CreateAccountButton_Click(object sender, RoutedEventArgs e)
-    {
-        await AddAccountAsync();
-    }
+    private async void CreateAccountButton_Click(object sender, RoutedEventArgs e) => await AddAccountAsync();
 
     /// <summary>Memuat ulang daftar akun (dipakai tombol ribbon).</summary>
     public Task RefreshAsync() => ViewModel.LoadAccountsCommand.ExecuteAsync(null);
@@ -54,10 +48,7 @@ public sealed partial class ChartOfAccountsPage : Page
         await ViewModel.CreateAccountAsync(dialog.Result);
     }
 
-    private async void AccountsTable_EditAccountRequested(object? sender, Account account)
-    {
-        await EditAccountAsync(account);
-    }
+    private async void AccountsTable_EditAccountRequested(object? sender, Account account) => await EditAccountAsync(account);
 
     /// <summary>Mengubah akun yang dipilih di tabel. False jika belum ada baris terpilih.</summary>
     public async Task<bool> EditSelectedAsync()
@@ -105,10 +96,7 @@ public sealed partial class ChartOfAccountsPage : Page
         await ViewModel.UpdateAccountAsync(account.Id, dialog.Result);
     }
 
-    private async void AccountsTable_DeleteAccountRequested(object? sender, Account account)
-    {
-        await DeleteAccountAsync(account);
-    }
+    private async void AccountsTable_DeleteAccountRequested(object? sender, Account account) => await DeleteAccountAsync(account);
 
     private async Task DeleteAccountAsync(Account account)
     {
@@ -128,8 +116,5 @@ public sealed partial class ChartOfAccountsPage : Page
         await ViewModel.DeleteAccountAsync(account.Id);
     }
 
-    private void ErrorInfoBar_Closed(InfoBar sender, InfoBarClosedEventArgs args)
-    {
-        ViewModel.ClearError();
-    }
+    private void ErrorInfoBar_Closed(InfoBar sender, InfoBarClosedEventArgs args) => ViewModel.ClearError();
 }

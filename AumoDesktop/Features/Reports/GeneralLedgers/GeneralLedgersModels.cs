@@ -59,10 +59,7 @@ public static class GeneralLedgerFormatter
         return date.ToString("dd MMM yyyy", IdCulture);
     }
 
-    public static string FormatDate(DateTime? date)
-    {
-        return date.HasValue ? date.Value.ToString("dd MMM yyyy", IdCulture) : "-";
-    }
+    public static string FormatDate(DateTime? date) => date.HasValue ? date.Value.ToString("dd MMM yyyy", IdCulture) : "-";
 }
 
 #endregion

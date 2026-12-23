@@ -39,10 +39,7 @@ public sealed partial class PeriodsPage : Page
         }
     }
 
-    private async void Page_Loaded(object sender, RoutedEventArgs e)
-    {
-        await ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
-    }
+    private async void Page_Loaded(object sender, RoutedEventArgs e) => await ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
 
     private async void OpenNewPeriodButton_Click(object sender, RoutedEventArgs e)
     {
@@ -58,13 +55,7 @@ public sealed partial class PeriodsPage : Page
         await dialog.ShowAsync();
     }
 
-    private async void PeriodsTable_ClosePeriodRequested(object? sender, int periodId)
-    {
-        await ViewModel.ClosePeriodCommand.ExecuteAsync(periodId);
-    }
+    private async void PeriodsTable_ClosePeriodRequested(object? sender, int periodId) => await ViewModel.ClosePeriodCommand.ExecuteAsync(periodId);
 
-    private async void PeriodsTable_SelectPeriodRequested(object? sender, int periodId)
-    {
-        await ViewModel.SelectPeriodCommand.ExecuteAsync(periodId);
-    }
+    private async void PeriodsTable_SelectPeriodRequested(object? sender, int periodId) => await ViewModel.SelectPeriodCommand.ExecuteAsync(periodId);
 }

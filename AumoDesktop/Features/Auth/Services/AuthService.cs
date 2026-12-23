@@ -178,8 +178,5 @@ public class AuthService : IAuthService
         return new AuthResponse(false, message);
     }
 
-    private void ApplyToken(string token)
-    {
-        _tokenStore.Set(token);
-    }
+    private void ApplyToken(string token) => _tokenStore.Set(token);
 }

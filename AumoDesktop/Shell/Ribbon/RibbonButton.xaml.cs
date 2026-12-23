@@ -40,8 +40,5 @@ public sealed partial class RibbonButton : UserControl
         InitializeComponent();
     }
 
-    private void OnButtonClick(object sender, RoutedEventArgs e)
-    {
-        Click?.Invoke(this, e);
-    }
+    private void OnButtonClick(object sender, RoutedEventArgs e) => Click?.Invoke(this, e);
 }

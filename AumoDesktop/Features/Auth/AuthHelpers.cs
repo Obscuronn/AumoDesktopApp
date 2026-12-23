@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using AumoDesktop.Features.Auth.Models;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
@@ -78,10 +77,4 @@ public static class AuthHelpers
     }
 
     public static bool HasHomeRoute() => RegisteredRoutes.ContainsKey("/home");
-}
-
-[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
-[JsonSerializable(typeof(AuthResponse))]
-internal partial class AuthJsonSerializerContext : JsonSerializerContext
-{
 }

@@ -9,7 +9,7 @@ using Microsoft.UI.Xaml;
 
 namespace AumoDesktop.Features.Reports.Worksheet;
 
-public partial class WorksheetPageViewModel : INotifyPropertyChanged
+public partial class WorksheetPageViewModel : INotifyPropertyChanged, IDisposable
 {
     private readonly IWorksheetService _worksheetService;
     private CancellationTokenSource? _fetchCts;
@@ -211,9 +211,7 @@ public partial class WorksheetPageViewModel : INotifyPropertyChanged
         }
     }
 
-    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
+    private void OnPropertyChanged([CallerMemberName] string? propertyName = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
+    public void Dispose() => throw new NotImplementedException();
 }
