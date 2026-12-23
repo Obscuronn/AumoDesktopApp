@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Features.Reports.TrialBalances.Helpers;
@@ -30,11 +31,6 @@ public interface ITrialBalancesApiService
 public sealed class TrialBalancesApiService : ITrialBalancesApiService
 {
     private readonly ApiService _apiService;
-
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true
-    };
 
     public TrialBalancesApiService(ApiService apiService)
     {
