@@ -4,18 +4,19 @@ using Serilog;
 
 namespace AumoDesktop.Shell.Navigation;
 
-/// <summary>Shell navigasi utama yang membungkus NavigationView dan Frame.</summary>
-public sealed partial class NavigationView : UserControl
+/// <summary>Shell navigasi utama yang membungkus AppNavigationView dan Frame.</summary>
+public sealed partial class AppNavigationView : UserControl
 {
-    private const string LogContext = "NavigationView";
+    private const string LogContext = "AppNavigationView";
     private bool _isReady;
 
     /// <summary>Dipicu saat item pada RootNavigationView dipilih; nilainya Tag tujuan.</summary>
     public event EventHandler<string>? NavigationRequested;
 
-    public NavigationView()
+    public AppNavigationView()
     {
-        InitializeComponent();
+        this.InitializeComponent();
+
         _isReady = true;
         Log.Debug("[{Context}] Initialized with ContentFrame.", LogContext);
     }

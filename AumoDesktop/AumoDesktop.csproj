@@ -40,6 +40,10 @@
     <DebugSymbols>false</DebugSymbols>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
+
+  <Target Name="CleanObjAndBin" AfterTargets="Clean">
+    <RemoveDir Directories="$(BaseIntermediateOutputPath);$(BaseOutputPath)" />
+  </Target>
     
   <ItemGroup>
     <Content Include="Assets\AppIcon.ico" CopyToPublishDirectory="Never" />
