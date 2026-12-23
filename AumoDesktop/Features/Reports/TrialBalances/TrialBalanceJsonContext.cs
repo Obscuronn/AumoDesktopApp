@@ -4,7 +4,6 @@ using AumoDesktop.Features.Reports.TrialBalances.Models;
 
 namespace AumoDesktop.Features.Reports.TrialBalances.Services;
 
-[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
 [JsonSerializable(typeof(RawTrialRow), GenerationMode = JsonSourceGenerationMode.Metadata)]
 [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
 internal partial class TrialBalanceJsonContext : JsonSerializerContext

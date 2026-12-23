@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
-using System.Text.Json.Serialization.Metadata;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Features.Reports.TrialBalances.Helpers;
@@ -30,6 +31,11 @@ public interface ITrialBalancesApiService
 
 public sealed class TrialBalancesApiService : ITrialBalancesApiService
 {
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
     private readonly ApiService _apiService;
 
     public TrialBalancesApiService(ApiService apiService)
@@ -37,6 +43,7 @@ public sealed class TrialBalancesApiService : ITrialBalancesApiService
         _apiService = apiService ?? throw new ArgumentNullException(nameof(apiService));
     }
 
+    [RequiresUnreferencedCode("JSON deserialization may require types that cannot be statically analyzed.")]
     public async Task<TrialBalanceFetchResult> GetTrialBalanceAsync(
         GetTrialBalanceParams? parameters = null,
         CancellationToken cancellationToken = default)

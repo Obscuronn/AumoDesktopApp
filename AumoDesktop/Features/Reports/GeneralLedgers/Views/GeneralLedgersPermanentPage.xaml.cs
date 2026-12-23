@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -124,6 +125,7 @@ public sealed partial class GeneralLedgersPermanentPage : Page, IDisposable
         }
     }
 
+    [RequiresUnreferencedCode("Calls System.Text.Json.JsonSerializer.Deserialize<TValue>(JsonSerializerOptions)")]
     private static List<LedgerAccountGroup> ParseAccounts(List<JsonElement>? rawAccounts)
     {
         var result = new List<LedgerAccountGroup>();
