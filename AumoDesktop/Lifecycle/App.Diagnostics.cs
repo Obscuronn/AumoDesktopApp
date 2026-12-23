@@ -25,7 +25,10 @@ public partial class App
                 : $"IsTerminating={e.IsTerminating}: {e.ExceptionObject}";
 
             AppLogger.Fatal("AppDomain.UnhandledException", report, ex);
-            if (e.IsTerminating) AppLogger.FlushAndClose();
+            if (e.IsTerminating)
+            {
+                AppLogger.FlushAndClose();
+            }
         };
 
         TaskScheduler.UnobservedTaskException += (_, e) =>
@@ -57,7 +60,11 @@ public partial class App
 
     private static void AppendStackTrace(StringBuilder sb, string? stackTrace)
     {
-        if (string.IsNullOrWhiteSpace(stackTrace)) return;
+        if (string.IsNullOrWhiteSpace(stackTrace))
+        {
+            return;
+        }
+
         sb.AppendLine("    StackTrace:");
         foreach (var line in stackTrace.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries))
         {
