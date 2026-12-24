@@ -1,34 +1,36 @@
+using System;
+using System.Threading.Tasks;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using AumoDesktop.Shell.Ribbon;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
-    private Frame? RootFrame => (Content as FrameworkElement)?.FindName("RootFrame") as Frame;
+    public Frame? CurrentFrame => Content as Frame;
+    private Frame? ActiveFrame => CurrentFrame;
 
     private async Task ShowReportPageAsync<TPage>(string statusTitle, Func<TPage, Task> loadAction)
         where TPage : Page
     {
-        if (RootFrame is not { } rootFrame)
+        if (ActiveFrame is not { } frame)
         {
             return;
         }
 
         var page = App.Current.Services.GetRequiredService<TPage>();
-        rootFrame.Content = page;
+        frame.Content = page;
         SetStatus($"● Membuka {statusTitle}...");
         await loadAction(page);
         SetStatus($"● {statusTitle} dimuat.");
     }
 
-    private void OnRibbonTabChanged(object? sender, RibbonTabChangedEventArgs e)
+    internal void OnRibbonTabChanged(object? sender, RibbonTabChangedEventArgs e)
     {
-        if (RootFrame is null)
+        if (ActiveFrame is null)
         {
             return;
         }
@@ -40,7 +42,7 @@ public sealed partial class MainWindow
 
     private void OnNavigationRequested(object? sender, string tag)
     {
-        if (RootFrame is null || string.IsNullOrWhiteSpace(tag))
+        if (ActiveFrame is null || string.IsNullOrWhiteSpace(tag))
         {
             return;
         }

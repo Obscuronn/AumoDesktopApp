@@ -5,6 +5,7 @@ using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Ribbon;
 using AumoDesktop.Shell.Status;
 using AumoDesktop.Shell.Updates;
 using Microsoft.Extensions.DependencyInjection;
@@ -47,13 +48,30 @@ public sealed partial class MainWindow : Window
 
         MainNavigation.Visibility = Visibility.Collapsed;
 
-        // Wire event dari AppNavigationView agar klik ribbon & tab masuk ke partial MainWindow
+        // Wire event dari AppNavigationView agar klik ribbon, tab, & navigasi masuk ke partial MainWindow
         MainNavigation.RibbonCommandInvoked -= OnRibbonCommand;
         MainNavigation.RibbonCommandInvoked += OnRibbonCommand;
 
-        _ribbonTabChangedHandler = (sender, args) => OnRibbonTabChanged(sender, (dynamic)args);
+        _ribbonTabChangedHandler = (sender, args) =>
+        {
+            if (args is RibbonTabChangedEventArgs tabArgs)
+            {
+                OnRibbonTabChanged(sender, tabArgs);
+            }
+            else
+            {
+                Log.Warning(
+                    "[{LogContext}] Ignored RibbonTabChanged with unexpected args type: {ArgsType}",
+                    LogContext,
+                    args?.GetType().FullName ?? "null");
+            }
+        };
+
         MainNavigation.RibbonTabChanged -= _ribbonTabChangedHandler;
         MainNavigation.RibbonTabChanged += _ribbonTabChangedHandler;
+
+        MainNavigation.NavigationRequested -= OnNavigationRequested;
+        MainNavigation.NavigationRequested += OnNavigationRequested;
 
         Log.Debug(
             "[{LogContext}] Initial visibility set: Ribbon={RibbonVisibility}, MainNavigation={NavVisibility}",
