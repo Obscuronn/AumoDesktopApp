@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
     <!-- Sementara untuk meredam noise warning non-CA; hapus bertahap saat siap hardening AOT -->
-    <NoWarn>$(NoWarn);WMC1510;WMC1506;MVVMTK0045;CsWinRT1028;IL2026;IL2046;IL3050</NoWarn>
+    <NoWarn>$(NoWarn);WMC1509;WMC1510;WMC1506;MVVMTK0045;CsWinRT1028;IL2026;IL2046;IL3050</NoWarn>
   </PropertyGroup>
 </Project>

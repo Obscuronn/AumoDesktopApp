@@ -1,22 +1,24 @@
 using System;
+using AumoDesktop.Shell.Ribbon;
 using Microsoft.UI.Xaml.Controls;
 using Serilog;
 
 namespace AumoDesktop.Shell.Navigation;
 
-/// <summary>Shell navigasi utama yang membungkus AppNavigationView dan Frame.</summary>
 public sealed partial class AppNavigationView : UserControl
 {
     private const string LogContext = "AppNavigationView";
     private bool _isReady;
 
-    /// <summary>Dipicu saat item pada RootNavigationView dipilih; nilainya Tag tujuan.</summary>
     public event EventHandler<string>? NavigationRequested;
+    public event EventHandler<object>? RibbonCommandInvoked;
+    public event EventHandler<object>? RibbonTabChanged;
+
+    public RibbonView? Ribbon => FindName("RibbonHost") as RibbonView;
 
     public AppNavigationView()
     {
-        this.InitializeComponent();
-
+        InitializeComponent();
         _isReady = true;
         Log.Debug("[{Context}] Initialized with ContentFrame.", LogContext);
     }
@@ -38,4 +40,8 @@ public sealed partial class AppNavigationView : UserControl
             NavigationRequested?.Invoke(this, tag);
         }
     }
+
+    private void OnRibbonCommand(object sender, object e) => RibbonCommandInvoked?.Invoke(this, e);
+
+    private void OnRibbonTabChanged(object sender, object e) => RibbonTabChanged?.Invoke(this, e);
 }

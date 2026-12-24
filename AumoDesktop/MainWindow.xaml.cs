@@ -5,13 +5,11 @@ using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
-using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Status;
 using AumoDesktop.Shell.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Serilog;
-using StatusBarView = AumoDesktop.Shell.Status.StatusBarView;
 
 namespace AumoDesktop;
 
@@ -41,13 +39,13 @@ public sealed partial class MainWindow : Window
         Log.Information("[{LogContext}] Initializing MainWindow", LogContext);
 
         InitializeComponent();
-        RibbonHost.Visibility = Visibility.Collapsed;
+        MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
         MainNavigation.Visibility = Visibility.Collapsed;
 
         Log.Debug(
-            "[{LogContext}] Initial visibility set: RibbonHost={RibbonVisibility}, MainNavigation={NavVisibility}",
+            "[{LogContext}] Initial visibility set: Ribbon={RibbonVisibility}, MainNavigation={NavVisibility}",
             LogContext,
-            RibbonHost.Visibility,
+            MainNavigation.Ribbon.Visibility,
             MainNavigation.Visibility);
 
         _updates = new UpdateCoordinator(SetStatus);
@@ -72,7 +70,7 @@ public sealed partial class MainWindow : Window
     internal bool NavigateWorkspace(Type pageType, object? parameter = null)
     {
         var navVisibility = MainNavigation.Visibility;
-        var ribbonVisibility = RibbonHost.Visibility;
+        var ribbonVisibility = MainNavigation.Ribbon.Visibility;
 
         try
         {
@@ -81,7 +79,7 @@ public sealed partial class MainWindow : Window
             if (!navigated)
             {
                 Log.Warning(
-                    "[{LogContext}] NavigateWorkspace returned false for {PageType} (MainNavigation={NavVisibility}, RibbonHost={RibbonVisibility})",
+                    "[{LogContext}] NavigateWorkspace returned false for {PageType} (MainNavigation={NavVisibility}, Ribbon={RibbonVisibility})",
                     LogContext,
                     pageType.FullName,
                     navVisibility,
@@ -90,7 +88,7 @@ public sealed partial class MainWindow : Window
             else
             {
                 Log.Information(
-                    "[{LogContext}] NavigateWorkspace succeeded for {PageType} (MainNavigation={NavVisibility}, RibbonHost={RibbonVisibility})",
+                    "[{LogContext}] NavigateWorkspace succeeded for {PageType} (MainNavigation={NavVisibility}, Ribbon={RibbonVisibility})",
                     LogContext,
                     pageType.FullName,
                     navVisibility,
@@ -103,7 +101,7 @@ public sealed partial class MainWindow : Window
         {
             Log.Error(
                 ex,
-                "[{LogContext}] NavigateWorkspace threw for {PageType} (MainNavigation={NavVisibility}, RibbonHost={RibbonVisibility})",
+                "[{LogContext}] NavigateWorkspace threw for {PageType} (MainNavigation={NavVisibility}, Ribbon={RibbonVisibility})",
                 LogContext,
                 pageType.FullName,
                 navVisibility,
@@ -115,13 +113,13 @@ public sealed partial class MainWindow : Window
     private void SetStatus(string text)
     {
         if (Content is FrameworkElement rootElement &&
-            rootElement.FindName(nameof(StatusBarView)) is StatusBarView statusBarView)
+            rootElement.FindName(nameof(AppStatusBar)) is StatusBarView statusBarView)
         {
             statusBarView.SetStatus(text);
         }
         else
         {
-            Log.Debug("[{LogContext}] StatusBarView not found when setting status: {StatusText}", LogContext, text);
+            Log.Debug("[{LogContext}] AppStatusBar not found when setting status: {StatusText}", LogContext, text);
         }
     }
 }

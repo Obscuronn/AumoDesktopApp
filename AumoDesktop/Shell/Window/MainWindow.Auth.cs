@@ -4,6 +4,7 @@ using AumoDesktop.Features.Auth.Services;
 using AumoDesktop.Features.Auth.Views;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Navigation;
 using Microsoft.UI.Xaml;
 using Serilog;
 
@@ -24,7 +25,7 @@ public sealed partial class MainWindow
             Visibility.Visible);
 
         _isEnteringApp = false;
-        RibbonHost.Visibility = Visibility.Collapsed;
+        MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
         MainNavigation.Visibility = Visibility.Visible;
         _periodsPage = null;
 
@@ -79,13 +80,13 @@ public sealed partial class MainWindow
             }
 
             MainNavigation.ClearFrame();
-            RibbonHost.Visibility = Visibility.Visible;
+            MainNavigation.Ribbon.Visibility = Visibility.Visible;
             MainNavigation.Visibility = Visibility.Visible;
 
             Log.Information(
                 "[{Context}] EnterApp menampilkan workspace (ribbon={RibbonVisibility}, nav={NavVisibility})",
                 LogContext,
-                RibbonHost.Visibility,
+                MainNavigation.Ribbon.Visibility,
                 MainNavigation.Visibility);
 
             // Jadwalkan navigasi awal setelah layout pass Visibility selesai agar tidak memblokir UI thread
@@ -95,7 +96,7 @@ public sealed partial class MainWindow
                 {
                     Log.Debug("[{Context}] EnterApp: menjalankan ShowHome dan SelectHome.", LogContext);
                     ShowHome();
-                    RibbonHost.SelectHome();
+                    MainNavigation.Ribbon.SelectHome();
 
                     string version = GitHubUpdateService.GetCurrentVersionString();
                     SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
@@ -116,7 +117,7 @@ public sealed partial class MainWindow
                 _isEnteringApp = false;
                 Log.Warning("[{Context}] DispatcherQueue.TryEnqueue gagal; menjalankan ShowHome langsung.", LogContext);
                 ShowHome();
-                RibbonHost.SelectHome();
+                MainNavigation.Ribbon.SelectHome();
 
                 string version = GitHubUpdateService.GetCurrentVersionString();
                 SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
