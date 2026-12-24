@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text.Json.Serialization;
 using AumoDesktop.Features.Periods.Models;
 
@@ -8,7 +8,7 @@ namespace AumoDesktop.Features.Periods.Services;
 [JsonSerializable(typeof(List<PeriodItem>))]
 [JsonSerializable(typeof(GetPeriodsResponse))]
 [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-internal partial class PeriodsJsonContext : JsonSerializerContext
+internal sealed partial class PeriodsJsonContext : JsonSerializerContext
 {
     private string GetDebuggerDisplay() => ToString() ?? string.Empty;
 }

@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text.Json.Serialization;
 
 namespace AumoDesktop.Services;
@@ -8,7 +8,7 @@ namespace AumoDesktop.Services;
 [JsonSerializable(typeof(GitHubAsset[]))]
 [JsonSerializable(typeof(GitHubAsset))]
 [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-internal partial class GitHubUpdateJsonContext : JsonSerializerContext
+internal sealed partial class GitHubUpdateJsonContext : JsonSerializerContext
 {
     private string GetDebuggerDisplay()
     {

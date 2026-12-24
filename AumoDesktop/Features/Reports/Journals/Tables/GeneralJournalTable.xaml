@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
     x:Class="AumoDesktop.Features.Reports.Journals.GeneralJournalTable"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -81,7 +81,8 @@
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                         <ToolTipService.ToolTip>
                             <ToolTip>
-                                <StackPanel Spacing="2">
+                                <StackPanel Spacing="2"
+            x:SuppressXamlTrimWarnings="True">
                                     <TextBlock Text="{x:Bind CreatedAtText}"
                                                FontSize="12"/>
                                     <TextBlock
@@ -108,7 +109,8 @@
                             BorderThickness="0"
                             Tag="{x:Bind EntryId}"
                             Click="OnEditClicked"
-                            ToolTipService.ToolTip="Edit">
+                            ToolTipService.ToolTip="Edit"
+                            x:SuppressXamlTrimWarnings="True">
                             <FontIcon Glyph="&#xE70F;"
                                       FontSize="12"/>
                         </Button>

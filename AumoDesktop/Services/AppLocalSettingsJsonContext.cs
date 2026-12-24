@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text.Json.Serialization;
 
 namespace AumoDesktop.Services;
@@ -6,7 +6,7 @@ namespace AumoDesktop.Services;
 [JsonSerializable(typeof(Dictionary<string, string>))]
 [JsonSourceGenerationOptions(WriteIndented = true)]
 [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-internal partial class AppLocalSettingsJsonContext : JsonSerializerContext
+internal sealed partial class AppLocalSettingsJsonContext : JsonSerializerContext
 {
     private string GetDebuggerDisplay()
     {
