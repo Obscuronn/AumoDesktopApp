@@ -10,8 +10,20 @@ public sealed partial class AppNavigationView
 
     private Frame? ResolveContentFrame()
     {
-        if (_contentFrame is not null)
+        if (_contentFrame is { } cached)
         {
+            return cached;
+        }
+
+        if (ContentFrame is { } generatedFrame)
+        {
+            _contentFrame = generatedFrame;
+            return _contentFrame;
+        }
+
+        if (FindName("ContentFrame") is Frame namedFrame)
+        {
+            _contentFrame = namedFrame;
             return _contentFrame;
         }
 
