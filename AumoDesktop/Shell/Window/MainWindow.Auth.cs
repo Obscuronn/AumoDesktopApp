@@ -25,8 +25,11 @@ public sealed partial class MainWindow
             Visibility.Visible);
 
         _isEnteringApp = false;
-        MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
-        MainNavigation.Visibility = Visibility.Visible;
+        if (MainNavigation?.Ribbon is not null)
+        {
+            MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
+        }
+        MainNavigation?.Visibility = Visibility.Visible;
         _periodsPage = null;
 
         if (_loginPage is not null)
@@ -47,7 +50,10 @@ public sealed partial class MainWindow
             Log.Warning("[{Context}] Login gagal/ditampilkan dengan pesan: {ErrorMessage}", LogContext, errorMessage);
         }
 
-        MainNavigation.Content = _loginPage;
+        if (_loginPage is not null && MainNavigation is not null)
+        {
+            MainNavigation.Content = _loginPage;
+        }
 
         string statusText = hasError
             ? $"● {errorMessage} | Server: {ApiConfig.BaseUrl}"
@@ -79,15 +85,21 @@ public sealed partial class MainWindow
                 _loginPage = null;
             }
 
-            MainNavigation.ClearFrame();
-            MainNavigation.Ribbon.Visibility = Visibility.Visible;
-            MainNavigation.Visibility = Visibility.Visible;
+            if (MainNavigation is not null)
+            {
+                MainNavigation.ClearFrame();
+                if (MainNavigation.Ribbon is not null)
+                {
+                    MainNavigation.Ribbon.Visibility = Visibility.Visible;
+                }
+                MainNavigation.Visibility = Visibility.Visible;
 
-            Log.Information(
-                "[{Context}] EnterApp menampilkan workspace (ribbon={RibbonVisibility}, nav={NavVisibility})",
-                LogContext,
-                MainNavigation.Ribbon.Visibility,
-                MainNavigation.Visibility);
+                Log.Information(
+                    "[{Context}] EnterApp menampilkan workspace (ribbon={RibbonVisibility}, nav={NavVisibility})",
+                    LogContext,
+                    MainNavigation.Ribbon?.Visibility,
+                    MainNavigation.Visibility);
+            }
 
             // Jadwalkan navigasi awal setelah layout pass Visibility selesai agar tidak memblokir UI thread
             bool enqueued = DispatcherQueue.TryEnqueue(() =>
@@ -96,7 +108,7 @@ public sealed partial class MainWindow
                 {
                     Log.Debug("[{Context}] EnterApp: menjalankan ShowHome dan SelectHome.", LogContext);
                     ShowHome();
-                    MainNavigation.Ribbon.SelectHome();
+                    MainNavigation?.Ribbon?.SelectHome();
 
                     string version = GitHubUpdateService.GetCurrentVersionString();
                     SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
@@ -117,7 +129,7 @@ public sealed partial class MainWindow
                 _isEnteringApp = false;
                 Log.Warning("[{Context}] DispatcherQueue.TryEnqueue gagal; menjalankan ShowHome langsung.", LogContext);
                 ShowHome();
-                MainNavigation.Ribbon.SelectHome();
+                MainNavigation?.Ribbon?.SelectHome();
 
                 string version = GitHubUpdateService.GetCurrentVersionString();
                 SetStatus($"● Siap | Versi: v{version} | Server: {ApiConfig.BaseUrl}");

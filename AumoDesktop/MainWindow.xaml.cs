@@ -25,6 +25,7 @@ public sealed partial class MainWindow : Window
 
     private bool _hasCheckedUpdate;
     private bool _isHandlingSessionExpired;
+    private readonly EventHandler<object> _ribbonTabChangedHandler;
     private readonly UpdateCoordinator _updates;
     private readonly ApiService _api = App.Current.Services.GetRequiredService<ApiService>();
     private readonly ITokenStore _tokenStore = App.Current.Services.GetRequiredService<ITokenStore>();
@@ -39,13 +40,25 @@ public sealed partial class MainWindow : Window
         Log.Information("[{LogContext}] Initializing MainWindow", LogContext);
 
         InitializeComponent();
-        MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
+        if (MainNavigation.Ribbon is not null)
+        {
+            MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
+        }
+
         MainNavigation.Visibility = Visibility.Collapsed;
+
+        // Wire event dari AppNavigationView agar klik ribbon & tab masuk ke partial MainWindow
+        MainNavigation.RibbonCommandInvoked -= OnRibbonCommand;
+        MainNavigation.RibbonCommandInvoked += OnRibbonCommand;
+
+        _ribbonTabChangedHandler = (sender, args) => OnRibbonTabChanged(sender, (dynamic)args);
+        MainNavigation.RibbonTabChanged -= _ribbonTabChangedHandler;
+        MainNavigation.RibbonTabChanged += _ribbonTabChangedHandler;
 
         Log.Debug(
             "[{LogContext}] Initial visibility set: Ribbon={RibbonVisibility}, MainNavigation={NavVisibility}",
             LogContext,
-            MainNavigation.Ribbon.Visibility,
+            MainNavigation.Ribbon?.Visibility,
             MainNavigation.Visibility);
 
         _updates = new UpdateCoordinator(SetStatus);
@@ -70,7 +83,7 @@ public sealed partial class MainWindow : Window
     internal bool NavigateWorkspace(Type pageType, object? parameter = null)
     {
         var navVisibility = MainNavigation.Visibility;
-        var ribbonVisibility = MainNavigation.Ribbon.Visibility;
+        var ribbonVisibility = MainNavigation.Ribbon?.Visibility;
 
         try
         {

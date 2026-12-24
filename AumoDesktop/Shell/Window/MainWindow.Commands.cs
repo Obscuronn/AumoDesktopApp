@@ -8,16 +8,24 @@ using AumoDesktop.Features.Reports.TrialBalances.Views;
 using AumoDesktop.Features.Reports.Worksheet;
 using AumoDesktop.Services;
 using AumoDesktop.Shell.Ribbon;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 
 namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
     // Satu pintu untuk semua tombol ribbon (lihat RibbonCommand)
-    private async void OnRibbonCommand(object? sender, string command)
+    private async void OnRibbonCommand(object? sender, object command)
     {
-        switch (command)
+        var commandKey = command as string ?? command?.ToString();
+        if (string.IsNullOrWhiteSpace(commandKey))
+        {
+            return;
+        }
+
+        switch (commandKey)
         {
             case RibbonCommand.New:
                 await NewAsync();
@@ -120,10 +128,32 @@ public sealed partial class MainWindow
         }
     }
 
+    // Ambil halaman aktif dari Frame di dalam AppNavigationView
+    private object? GetActiveWorkspacePage() => FindFrameContent(MainNavigation);
+
+    private static object? FindFrameContent(DependencyObject element)
+    {
+        if (element is Frame frame)
+        {
+            return frame.Content;
+        }
+
+        for (var index = 0; index < VisualTreeHelper.GetChildrenCount(element); index++)
+        {
+            var content = FindFrameContent(VisualTreeHelper.GetChild(element, index));
+            if (content is not null)
+            {
+                return content;
+            }
+        }
+
+        return null;
+    }
+
     // Perintah COA hanya berlaku saat halaman Chart Of Accounts sedang tampil
     private async Task RunCoaCommandAsync(string statusText, Func<ChartOfAccountsPage, Task> action)
     {
-        if (Content is not Frame frame || frame.Content is not ChartOfAccountsPage page)
+        if (GetActiveWorkspacePage() is not ChartOfAccountsPage page)
         {
             return;
         }
@@ -134,7 +164,7 @@ public sealed partial class MainWindow
 
     private async Task RefreshPeriodsAsync()
     {
-        if (Content is Frame { Content: PeriodsPage periodsPage })
+        if (GetActiveWorkspacePage() is PeriodsPage periodsPage)
         {
             SetStatus("● Memuat ulang daftar periode...");
             await periodsPage.ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
@@ -144,14 +174,16 @@ public sealed partial class MainWindow
 
     private async Task NewAsync()
     {
+        var xamlRoot = MainNavigation.XamlRoot ?? Content?.XamlRoot;
+
         // Di halaman Periods, tombol "Baru" membuka dialog Buka Periode Baru
-        if (Content is Frame { Content: PeriodsPage periodsPage } && Content.XamlRoot != null)
+        if (GetActiveWorkspacePage() is PeriodsPage periodsPage && xamlRoot is not null)
         {
             SetStatus("● Membuka form periode baru...");
 
             var dialog = new OpenNewPeriodDialog
             {
-                XamlRoot = Content.XamlRoot,
+                XamlRoot = xamlRoot,
                 OnSubmitAsync = async payload =>
                 {
                     await periodsPage.ViewModel.CreatePeriodCommand.ExecuteAsync(payload);
@@ -169,13 +201,14 @@ public sealed partial class MainWindow
     {
         SetStatus("● Menyinkronkan data...");
 
-        if (Content is Frame { Content: PeriodsPage periodsPage })
+        switch (GetActiveWorkspacePage())
         {
-            await periodsPage.ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
-        }
-        else if (Content is Frame { Content: ChartOfAccountsPage coaPage })
-        {
-            await coaPage.RefreshAsync();
+            case PeriodsPage periodsPage:
+                await periodsPage.ViewModel.FetchPeriodsCommand.ExecuteAsync(null);
+                break;
+            case ChartOfAccountsPage coaPage:
+                await coaPage.RefreshAsync();
+                break;
         }
 
         SetStatus($"● Sinkronisasi selesai | Versi: v{GitHubUpdateService.GetCurrentVersionString()}");
