@@ -1,18 +1,5 @@
-using System;
-using AumoDesktop.Features.Auth.Services;
-using AumoDesktop.Features.Auth.Views;
-using AumoDesktop.Features.Periods.Views;
-using AumoDesktop.Features.Shared.Http;
-using AumoDesktop.Services;
-using AumoDesktop.Services.Api;
-using AumoDesktop.Shell.Navigation;
-using AumoDesktop.Shell.Status;
-using AumoDesktop.Shell.Updates;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Serilog;
-using StatusBarView = AumoDesktop.Shell.Status.StatusBarView;
 
 namespace AumoDesktop;
 
@@ -20,13 +7,17 @@ public sealed partial class MainWindow
 {
     private Frame? ResolveWorkspaceFrame()
     {
-        // Hindari mengakses ContentFrame yang tidak tersedia secara publik.
-        if (MainNavigation?.Content is Frame fallbackFrame)
+        if (MainNavigation is null)
         {
-            return fallbackFrame;
+            return null;
         }
 
-        return WorkspaceFrame;
+        if (MainNavigation.CurrentFrame is { } currentFrame)
+        {
+            return currentFrame;
+        }
+
+        return MainNavigation.FindName("ContentFrame") as Frame;
     }
 
     private bool TryGetWorkspaceFrame(string caller, out Frame frame)
@@ -38,9 +29,9 @@ public sealed partial class MainWindow
             return false;
         }
 
-        if (WorkspaceFrame is not { } resolved)
+        if (ResolveWorkspaceFrame() is not { } resolved)
         {
-            Log.Warning("[{Context}] {Caller} gagal: WorkspaceFrame tidak ditemukan.", LogContext, caller);
+            Log.Warning("[{Context}] {Caller} gagal: ContentFrame di MainNavigation tidak ditemukan.", LogContext, caller);
             frame = null!;
             return false;
         }

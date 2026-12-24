@@ -1,3 +1,4 @@
+using System;
 using AumoDesktop.Features.ChartOfAccounts.Views;
 using AumoDesktop.Features.Periods.ViewModels;
 using AumoDesktop.Features.Periods.Views;
@@ -9,8 +10,6 @@ namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
-    // Hindari getter rekursif; gunakan ResolveWorkspaceFrame() sebagai satu sumber kebenaran
-    private Frame? WorkspaceFrame => MainNavigation?.Content as Frame;
 
     private void ShowHome()
     {

@@ -7,6 +7,7 @@ namespace AumoDesktop.Shell.Navigation;
 
 public sealed partial class AppNavigationView : UserControl
 {
+    public Frame? CurrentFrame => FindName("ContentFrame") as Frame;
     private const string LogContext = "AppNavigationView";
     private bool _isReady;
 
