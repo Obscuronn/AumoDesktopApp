@@ -1,11 +1,13 @@
 using System;
 using System.Threading.Tasks;
+using AumoDesktop;
 using AumoDesktop.Features.ChartOfAccounts.Views;
 using AumoDesktop.Features.Periods.Dialogs;
 using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Services;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Ribbon;
+using AumoDesktop.Shell.Routing;
 using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop;
@@ -102,6 +104,23 @@ public sealed partial class MainWindow
         TryGetWorkspaceFrame(nameof(GetActiveWorkspacePage), out Frame frame)
             ? frame.Content
             : null;
+
+    private bool NavigateTo(AppRoute route, string source)
+    {
+        if (!TryGetWorkspaceFrame(source, out Frame frame))
+        {
+            return false;
+        }
+
+        var pageType = route switch
+        {
+            AppRoute.Periods => typeof(PeriodsPage),
+            AppRoute.ChartOfAccounts => typeof(ChartOfAccountsPage),
+            _ => null
+        };
+
+        return pageType is not null && frame.Navigate(pageType);
+    }
 
     // Untuk Refresh/Add: buka rute COA dulu bila belum aktif.
     // Untuk Edit/Delete: tetap mensyaratkan baris terpilih di halaman COA yang sedang tampil.

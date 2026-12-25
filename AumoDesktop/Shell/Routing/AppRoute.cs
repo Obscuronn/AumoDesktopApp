@@ -5,7 +5,7 @@ using AumoDesktop.Features.Periods.Views;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDesktop.Shell.Navigation;
+namespace AumoDesktop.Shell.Routing;
 
 public enum AppRoute
 {

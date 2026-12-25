@@ -1,9 +1,13 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
+using AumoDesktop;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Shell;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Ribbon;
+using AumoDesktop.Shell.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
 
@@ -45,5 +49,25 @@ public sealed partial class MainWindow
         }
 
         NavigateByTag(tag, source: "NavigationRequested");
+    }
+
+    private void NavigateByTag(string tag, string source)
+    {
+        if (!TryGetWorkspaceFrame(source, out Frame frame) ||
+            !WorkspaceRoutes.TryParseTag(tag, out var route))
+        {
+            return;
+        }
+
+        Type? pageType = route.GetType()
+            .GetProperties()
+            .Select(property => property.GetValue(route))
+            .OfType<Type>()
+            .FirstOrDefault();
+
+        if (pageType is not null)
+        {
+            frame.Navigate(pageType);
+        }
     }
 }

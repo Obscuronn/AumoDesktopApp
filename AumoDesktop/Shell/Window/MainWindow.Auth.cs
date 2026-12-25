@@ -1,10 +1,15 @@
 using System;
-using System.Threading.Tasks;
 using AumoDesktop.Features.Auth.Services;
 using AumoDesktop.Features.Auth.Views;
+using AumoDesktop.Features.Periods.Views;
+using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
-using AumoDesktop.Shell.Navigation;
+using AumoDesktop.Shell.Ribbon;
+using AumoDesktop.Shell.Routing;
+using AumoDesktop.Shell.Status;
+using AumoDesktop.Shell.Updates;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Serilog;
 
@@ -106,8 +111,7 @@ public sealed partial class MainWindow
             {
                 try
                 {
-                    Log.Debug("[{Context}] EnterApp: menjalankan ShowHome dan SelectHome.", LogContext);
-                    ShowHome();
+                    Log.Debug("[{Context}] EnterApp: memilih tab Home.", LogContext);
                     MainNavigation?.Ribbon?.SelectHome();
 
                     string version = GitHubUpdateService.GetCurrentVersionString();
@@ -127,8 +131,7 @@ public sealed partial class MainWindow
             if (!enqueued)
             {
                 _isEnteringApp = false;
-                Log.Warning("[{Context}] DispatcherQueue.TryEnqueue gagal; menjalankan ShowHome langsung.", LogContext);
-                ShowHome();
+                Log.Warning("[{Context}] DispatcherQueue.TryEnqueue gagal; memilih tab Home langsung.", LogContext);
                 MainNavigation?.Ribbon?.SelectHome();
 
                 string version = GitHubUpdateService.GetCurrentVersionString();
