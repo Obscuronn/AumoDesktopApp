@@ -1,5 +1,6 @@
 using System;
 using AumoDesktop.Services;
+using AumoDesktop.Shell.Routing;
 using Microsoft.UI.Xaml;
 
 namespace AumoDesktop;

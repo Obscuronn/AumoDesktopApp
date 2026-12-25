@@ -1,3 +1,4 @@
+using AumoDesktop.Shell.Routing;
 using Microsoft.UI.Xaml.Controls;
 using Serilog;
 

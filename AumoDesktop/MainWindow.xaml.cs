@@ -15,11 +15,6 @@ using Serilog;
 
 namespace AumoDesktop;
 
-// Bagian lain dari kelas ini ada di folder Shell/Window:
-//   MainWindow.Auth.cs        -> login, masuk aplikasi, keluar
-//   MainWindow.Navigation.cs  -> perpindahan halaman & tab ribbon
-//   MainWindow.Commands.cs    -> aksi tombol ribbon
-//   MainWindow.Lifecycle.cs   -> event Loaded, Closed, & session expired
 public sealed partial class MainWindow : Window
 {
     private const string LogContext = "MainWindow";
@@ -32,8 +27,6 @@ public sealed partial class MainWindow : Window
     private readonly ApiService _api = App.Current.Services.GetRequiredService<ApiService>();
     private readonly ITokenStore _tokenStore = App.Current.Services.GetRequiredService<ITokenStore>();
     private readonly IAuthService _auth = App.Current.Services.GetRequiredService<IAuthService>();
-
-    // Halaman Periods dibuat lewat DI (konstruktor membutuhkan ViewModel), lalu disimpan agar tidak dimuat ulang.
     private PeriodsPage? _periodsPage;
     private LoginPage? _loginPage;
 

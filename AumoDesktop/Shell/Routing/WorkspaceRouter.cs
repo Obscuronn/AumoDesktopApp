@@ -22,11 +22,19 @@ public sealed partial class MainWindow
             }
 
             bool navigated = frame.Navigate(typeof(MainPage));
+            if (!navigated && def.ResolvePage is not null)
+            {
+                Page homePage = def.ResolvePage();
+                SetWorkspacePage(frame, homePage, reuseExisting: def.ReuseInstance);
+                navigated = frame.Content is MainPage;
+            }
+
             Log.Information(
-                "[{Context}] ShowHome ke MainPage (navigated={Navigated}, content={ContentType}).",
+                "[{Context}] ShowHome ke MainPage (navigated={Navigated}, content={ContentType}, isLoaded={IsLoaded}).",
                 LogContext,
                 navigated,
-                frame.Content?.GetType().Name ?? "null");
+                frame.Content?.GetType().Name ?? "null",
+                frame.IsLoaded);
 
             return navigated;
         }

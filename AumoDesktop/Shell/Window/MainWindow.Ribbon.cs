@@ -53,21 +53,32 @@ public sealed partial class MainWindow
 
     private void NavigateByTag(string tag, string source)
     {
-        if (!TryGetWorkspaceFrame(source, out Frame frame) ||
-            !WorkspaceRoutes.TryParseTag(tag, out var route))
+        if (!TryGetWorkspaceFrame(source, out Frame frame))
         {
             return;
         }
 
+        if (!WorkspaceRoutes.TryParseTag(tag, out var route))
+        {
+            Serilog.Log.Warning("[Routing] Tag tidak dikenali: {Tag} (source={Source})", tag, source);
+            return;
+        }
+
+        // Ganti reflection GetProperties() dengan properti eksplisit di route jika tersedia
         Type? pageType = route.GetType()
             .GetProperties()
             .Select(property => property.GetValue(route))
             .OfType<Type>()
             .FirstOrDefault();
 
-        if (pageType is not null)
+        if (pageType is null)
         {
-            frame.Navigate(pageType);
+            Serilog.Log.Warning("[Routing] PageType null untuk tag {Tag} (route={Route})", tag, route);
+            return;
         }
+
+        Serilog.Log.Debug("[Routing] Navigate {PageType} via {Source} (Frame={FrameName})",
+            pageType.Name, source, frame.Name);
+        frame.Navigate(pageType);
     }
 }
