@@ -7,10 +7,9 @@ using AumoDesktop.Features.Reports.FinancialStatements.Views;
 using AumoDesktop.Features.Reports.TrialBalances.Views;
 using AumoDesktop.Features.Reports.Worksheet;
 using AumoDesktop.Services;
+using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Ribbon;
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
 
 namespace AumoDesktop;
 
@@ -39,39 +38,57 @@ public sealed partial class MainWindow
             case RibbonCommand.CheckUpdate:
                 await _updates.CheckAndPromptAsync(Content?.XamlRoot, isManualCheck: true);
                 break;
+
+            // Periods: pastikan rute aktif dulu, lalu jalankan aksi
             case RibbonCommand.RefreshPeriods:
+                NavigateTo(AppRoute.Periods, source: "Ribbon.RefreshPeriods");
                 await RefreshPeriodsAsync();
                 break;
+
+            // COA: pastikan rute aktif dulu sebelum menjalankan aksi COA
             case RibbonCommand.RefreshCoa:
-                await RunCoaCommandAsync("● Memuat ulang daftar akun (COA)...", async page =>
-                {
-                    await page.RefreshAsync();
-                    SetStatus("● Daftar akun (COA) diperbarui.");
-                });
+                await RunCoaCommandAsync(
+                    "● Memuat ulang daftar akun (COA)...",
+                    ensureRoute: true,
+                    async page =>
+                    {
+                        await page.RefreshAsync();
+                        SetStatus("● Daftar akun (COA) diperbarui.");
+                    });
                 break;
             case RibbonCommand.ImportCoa:
+                NavigateTo(AppRoute.ChartOfAccounts, source: "Ribbon.ImportCoa");
                 SetStatus("● Impor COA belum tersedia.");
                 break;
             case RibbonCommand.AddCoa:
-                await RunCoaCommandAsync("● Membuka form tambah akun (COA)...", page => page.AddAccountAsync());
+                await RunCoaCommandAsync(
+                    "● Membuka form tambah akun (COA)...",
+                    ensureRoute: true,
+                    page => page.AddAccountAsync());
                 break;
             case RibbonCommand.EditCoa:
-                await RunCoaCommandAsync("● Membuka form ubah akun (COA)...", async page =>
-                {
-                    if (!await page.EditSelectedAsync())
+                await RunCoaCommandAsync(
+                    "● Membuka form ubah akun (COA)...",
+                    ensureRoute: false,
+                    async page =>
                     {
-                        SetStatus("● Pilih satu akun pada tabel terlebih dahulu.");
-                    }
-                });
+                        if (!await page.EditSelectedAsync())
+                        {
+                            SetStatus("● Pilih satu akun pada tabel terlebih dahulu.");
+                        }
+                    });
                 break;
             case RibbonCommand.DeleteCoa:
-                await RunCoaCommandAsync("● Menghapus akun (COA) terpilih...", async page =>
-                {
-                    if (!await page.DeleteSelectedAsync())
+                await RunCoaCommandAsync(
+                    "● Menghapus akun (COA) terpilih...",
+                    ensureRoute: false,
+                    async page =>
                     {
-                        SetStatus("● Pilih satu akun pada tabel terlebih dahulu.");
-                    }
-                });
+                        if (!await page.DeleteSelectedAsync())
+                        {
+                            SetStatus("● Pilih satu akun pada tabel terlebih dahulu.");
+                        }
+                    });
                 break;
 
             // Trial Balances (Neraca Saldo)
@@ -128,33 +145,30 @@ public sealed partial class MainWindow
         }
     }
 
-    // Ambil halaman aktif dari Frame di dalam AppNavigationView
-    private object? GetActiveWorkspacePage() => FindFrameContent(MainNavigation);
+    // Ambil halaman aktif langsung dari Frame di WorkspaceHost (tanpa scan VisualTreeHelper)
+    private object? GetActiveWorkspacePage() =>
+        TryGetWorkspaceFrame(nameof(GetActiveWorkspacePage), out Frame frame)
+            ? frame.Content
+            : null;
 
-    private static object? FindFrameContent(DependencyObject element)
+    // Untuk Refresh/Add: buka rute COA dulu bila belum aktif.
+    // Untuk Edit/Delete: tetap mensyaratkan baris terpilih di halaman COA yang sedang tampil.
+    private async Task RunCoaCommandAsync(
+        string statusText,
+        bool ensureRoute,
+        Func<ChartOfAccountsPage, Task> action)
     {
-        if (element is Frame frame)
+        if (ensureRoute && GetActiveWorkspacePage() is not ChartOfAccountsPage)
         {
-            return frame.Content;
-        }
-
-        for (var index = 0; index < VisualTreeHelper.GetChildrenCount(element); index++)
-        {
-            var content = FindFrameContent(VisualTreeHelper.GetChild(element, index));
-            if (content is not null)
+            if (!NavigateTo(AppRoute.ChartOfAccounts, source: "Ribbon.Coa"))
             {
-                return content;
+                return;
             }
         }
 
-        return null;
-    }
-
-    // Perintah COA hanya berlaku saat halaman Chart Of Accounts sedang tampil
-    private async Task RunCoaCommandAsync(string statusText, Func<ChartOfAccountsPage, Task> action)
-    {
         if (GetActiveWorkspacePage() is not ChartOfAccountsPage page)
         {
+            SetStatus("● Buka halaman Daftar Akun (COA) terlebih dahulu.");
             return;
         }
 

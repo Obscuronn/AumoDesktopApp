@@ -10,6 +10,29 @@ public sealed partial class MainWindow
 {
     private AppRoute? _currentRoute;
     private bool _isSyncingNavigationUi;
+    private bool _isWorkspaceNavigationWired;
+
+    private void WireWorkspaceNavigation()
+    {
+        if (_isWorkspaceNavigationWired || MainNavigation is null)
+        {
+            return;
+        }
+
+        MainNavigation.NavigationRequested += OnNavigationRequested;
+        _isWorkspaceNavigationWired = true;
+    }
+
+    private void DetachWorkspaceNavigation()
+    {
+        if (!_isWorkspaceNavigationWired || MainNavigation is null)
+        {
+            return;
+        }
+
+        MainNavigation.NavigationRequested -= OnNavigationRequested;
+        _isWorkspaceNavigationWired = false;
+    }
 
     private Frame? ResolveWorkspaceFrame()
     {
@@ -58,6 +81,8 @@ public sealed partial class MainWindow
 
     public bool NavigateTo(AppRoute route, string? source = null)
     {
+        WireWorkspaceNavigation();
+
         string caller = source ?? route.ToString();
         if (!TryGetWorkspaceFrame(caller, out Frame frame))
         {
@@ -137,7 +162,7 @@ public sealed partial class MainWindow
 
     private void SyncNavigationSelection(AppRoute route)
     {
-        if (_isSyncingNavigationUi)
+        if (_isSyncingNavigationUi || MainNavigation is null)
         {
             return;
         }
@@ -146,6 +171,7 @@ public sealed partial class MainWindow
         try
         {
             string tag = WorkspaceRoutes.Get(route).Tag;
+            // Panggil method seleksi item di MainNavigation bila sudah ada, misal SelectItemByTag(tag)
             _ = tag;
         }
         finally
