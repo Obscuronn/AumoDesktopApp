@@ -3,9 +3,6 @@ using System.Threading.Tasks;
 using AumoDesktop.Features.ChartOfAccounts.Views;
 using AumoDesktop.Features.Periods.Dialogs;
 using AumoDesktop.Features.Periods.Views;
-using AumoDesktop.Features.Reports.FinancialStatements.Views;
-using AumoDesktop.Features.Reports.TrialBalances.Views;
-using AumoDesktop.Features.Reports.Worksheet;
 using AumoDesktop.Services;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Ribbon;
@@ -89,51 +86,6 @@ public sealed partial class MainWindow
                             SetStatus("● Pilih satu akun pada tabel terlebih dahulu.");
                         }
                     });
-                break;
-
-            // Trial Balances (Neraca Saldo)
-            case RibbonCommand.UnadjustedTrialBalance:
-                await ShowReportPageAsync<UnadjustedTrialBalancePage>(
-                    "Unadjusted Trial Balance",
-                    p => p.ViewModel.LoadAsync());
-                break;
-            case RibbonCommand.AdjustedTrialBalance:
-                await ShowReportPageAsync<AdjustedTrialBalancePage>(
-                    "Adjusted Trial Balance",
-                    p => p.ViewModel.LoadAsync());
-                break;
-            case RibbonCommand.PostClosingTrialBalance:
-                await ShowReportPageAsync<PostClosingTrialBalancePage>(
-                    "Post-Closing Trial Balance",
-                    p => p.ViewModel.LoadAsync());
-                break;
-
-            case RibbonCommand.Worksheet:
-                await ShowReportPageAsync<WorksheetPage>(
-                    "Worksheet",
-                    p => p.ViewModel.LoadAsync());
-                break;
-
-            // Financial Statements (Laporan Keuangan)
-            case RibbonCommand.IncomeStatement:
-                await ShowReportPageAsync<IncomeStatementPage>(
-                    "Laporan Laba Rugi",
-                    p => p.ViewModel.LoadAsync());
-                break;
-            case RibbonCommand.RetainedEarnings:
-                await ShowReportPageAsync<RetainedEarningsPage>(
-                    "Laporan Laba Ditahan",
-                    p => p.ViewModel.LoadAsync());
-                break;
-            case RibbonCommand.CashFlow:
-                await ShowReportPageAsync<StatementOfCashFlowPage>(
-                    "Laporan Arus Kas",
-                    p => p.ViewModel.LoadAsync());
-                break;
-            case RibbonCommand.FinancialPosition:
-                await ShowReportPageAsync<StatementOfFinancialPositionPage>(
-                    "Laporan Posisi Keuangan (Neraca)",
-                    p => p.ViewModel.LoadAsync());
                 break;
 
             case RibbonCommand.Logout:
