@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 using AumoDesktop;
 using AumoDesktop.Services;
@@ -10,6 +9,7 @@ using AumoDesktop.Shell.Ribbon;
 using AumoDesktop.Shell.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
+using Serilog;
 
 namespace AumoDesktop;
 
@@ -35,50 +35,56 @@ public sealed partial class MainWindow
         var version = GitHubUpdateService.GetCurrentVersionString();
         SetStatus($"● Tab aktif: {e.Text} | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
 
-        if (!string.IsNullOrWhiteSpace(e.Tag) && WorkspaceRoutes.TryParseTag(e.Tag, out _))
-        {
-            NavigateByTag(e.Tag, source: "RibbonTabChanged");
-        }
+        NavigateByTag(e.Tag, nameof(OnRibbonTabChanged));
     }
 
     private void OnNavigationRequested(object? sender, string tag)
+    {
+        NavigateByTag(tag, nameof(OnNavigationRequested));
+    }
+
+    private void NavigateByTag(string? tag, string caller)
     {
         if (string.IsNullOrWhiteSpace(tag))
         {
             return;
         }
 
-        NavigateByTag(tag, source: "NavigationRequested");
+        if (!TryGetWorkspaceFrame(caller, out Frame frame))
+        {
+            return;
+        }
+
+        if (!WorkspaceRoutes.TryParseTag(tag, out AppRoute route))
+        {
+            Log.Warning("[{Context}] {Caller} mengabaikan tag tidak dikenal: {Tag}.", LogContext, caller, tag);
+            return;
+        }
+
+        if (!TryApplyWorkspaceRoute(route, frame, caller))
+        {
+            Log.Warning("[{Context}] {Caller} gagal menerapkan rute {Route} (tag={Tag}).", LogContext, caller, route, tag);
+        }
     }
 
-    private void NavigateByTag(string tag, string source)
+    private bool TryApplyWorkspaceRoute(AppRoute route, Frame frame, string caller)
     {
-        if (!TryGetWorkspaceFrame(source, out Frame frame))
+        var routeType = route.GetType();
+        var pageType = routeType.GetProperty("PageType")?.GetValue(route) as Type
+            ?? routeType.GetField("PageType")?.GetValue(route) as Type;
+
+        if (pageType is null || !typeof(Page).IsAssignableFrom(pageType))
         {
-            return;
+            Log.Warning("[{Context}] {Caller} tidak dapat menentukan tipe halaman untuk rute {Route}.", LogContext, caller, route);
+            return false;
         }
 
-        if (!WorkspaceRoutes.TryParseTag(tag, out var route))
+        if (App.Current.Services.GetRequiredService(pageType) is not Page page)
         {
-            Serilog.Log.Warning("[Routing] Tag tidak dikenali: {Tag} (source={Source})", tag, source);
-            return;
+            return false;
         }
 
-        // Ganti reflection GetProperties() dengan properti eksplisit di route jika tersedia
-        Type? pageType = route.GetType()
-            .GetProperties()
-            .Select(property => property.GetValue(route))
-            .OfType<Type>()
-            .FirstOrDefault();
-
-        if (pageType is null)
-        {
-            Serilog.Log.Warning("[Routing] PageType null untuk tag {Tag} (route={Route})", tag, route);
-            return;
-        }
-
-        Serilog.Log.Debug("[Routing] Navigate {PageType} via {Source} (Frame={FrameName})",
-            pageType.Name, source, frame.Name);
-        frame.Navigate(pageType);
+        SetWorkspacePage(frame, page, reuseExisting: false);
+        return true;
     }
 }

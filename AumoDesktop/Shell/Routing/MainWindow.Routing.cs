@@ -80,19 +80,30 @@ public sealed partial class MainWindow : Window
         return true;
     }
 
-    public bool NavigateByTag(string? tag, string? source = null)
+    public bool NavigateByTag(string tag, string source)
     {
-        if (!WorkspaceRoutes.TryParseTag(tag, out AppRoute route))
+        if (!TryGetWorkspaceFrame(source, out Frame frame))
         {
-            Log.Warning(
-                "[{Context}] {Caller} mengabaikan tag navigasi tidak dikenal: '{Tag}'.",
-                LogContext,
-                source ?? nameof(NavigateByTag),
-                tag ?? "<null>");
             return false;
         }
 
-        return NavigateTo(route, source);
+        if (!WorkspaceRoutes.TryParseTag(tag, out AppRoute route))
+        {
+            Log.Warning("[Routing] Tag tidak dikenali: {Tag} (source={Source})", tag, source);
+            return false;
+        }
+
+        // Sesuaikan dengan nama properti/method resmi di WorkspaceRoutes / RouteDefinition kamu:
+        // contoh: RouteDefinition def = WorkspaceRoutes.Get(route);
+        if (TryApplyWorkspaceRoute(route, frame, source))
+        {
+            _currentRoute = route;
+            SyncNavigationSelection(route);
+            return true;
+        }
+
+        Log.Warning("[Routing] Gagal menerapkan rute untuk tag {tag} (route={route})", tag, route);
+        return false;
     }
 
     private void SyncNavigationSelection(AppRoute route)
