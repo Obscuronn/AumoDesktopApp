@@ -1,10 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>AumoDesktop</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.33</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon Condition="Exists('Assets\AppIcon.ico')">Assets\AppIcon.ico</ApplicationIcon>
     <Platforms>x86;x64;ARM64</Platforms>
@@ -14,10 +13,12 @@
     <UseWinUI>true</UseWinUI>
 
     <!-- Unpackaged & Self-Contained (untuk Inno Setup) -->
-    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsPackageType>MSIX</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
-    <EnableMsixTooling>false</EnableMsixTooling>
+    <EnableMsixTooling>true</EnableMsixTooling>
     <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <OutputType>WinExe</OutputType>
+    <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
 
     <!-- Pengaturan Native AOT & CsWinRT -->
     <PublishAot>true</PublishAot>

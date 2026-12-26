@@ -17,6 +17,8 @@ jobs:
 
     env:
       Project_Path: AumoDesktop/AumoDesktop.csproj
+      Publish_Dir: publish
+      Installer_Dir: OutputInstaller
 
     steps:
       - name: Checkout
@@ -31,20 +33,17 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          # Format yy.M (contoh: 26.11 untuk November 2026)
           $now = (Get-Date).ToUniversalTime()
-          $yearMonth = $now.ToString("yy") + "." + $now.Month
+          $yearMonth = "{0}.{1}" -f $now.ToString("yy"), $now.Month
 
-          # Cari tag rilis terakhir khusus yang berakhiran .PC (abaikan rilis Android)
           $latestTag = ""
           try {
-            $tags = gh release list --repo "${{ github.repository }}" --limit 20 --json tagName -q '.[].tagName' 2>$null
+            $tags = gh release list --repo "${{ github.repository }}" --limit 30 --json tagName -q '.[].tagName' 2>$null
             $latestTag = $tags | Where-Object { $_ -like "*.PC" } | Select-Object -First 1
           } catch {
             $latestTag = ""
           }
 
-          # Bersihkan awalan 'v' dan akhiran '.PC' untuk mengambil angka yy.M.N
           $cleanVersion = if ($latestTag) { $latestTag -replace '^v', '' -replace '\.PC$', '' } else { "" }
 
           if (-not [string]::IsNullOrWhiteSpace($cleanVersion)) {
@@ -56,20 +55,16 @@ jobs:
             $latestBuild = 0
           }
 
-          if ($yearMonth -eq $latestYearMonth) {
-            $newBuild = $latestBuild + 1
-          } else {
-            $newBuild = 1
-          }
+          $newBuild = if ($yearMonth -eq $latestYearMonth) { $latestBuild + 1 } else { 1 }
 
-          $numericVersion = "$yearMonth.$newBuild"          # Contoh: 26.11.1
-          $appVersion = "$numericVersion.PC"                # Contoh: 26.11.1.PC
-          $semverVersion = "$numericVersion-PC"             # Contoh: 26.11.1-PC (valid untuk NuGet/MSBuild)
-          $assemblyVersion = "$numericVersion.0"            # Contoh: 26.11.1.0 (wajib 4 angka untuk Windows)
+          $numericVersion  = "$yearMonth.$newBuild"   # contoh: 26.12.1
+          $appVersion      = "$numericVersion.PC"     # contoh: 26.12.1.PC
+          $semverVersion   = "$numericVersion-PC"     # contoh: 26.12.1-PC
+          $assemblyVersion = "$numericVersion.0"      # contoh: 26.12.1.0
 
           Write-Host "Rilis PC terakhir: $(if ($latestTag) { $latestTag } else { '<tidak ada>' }) -> versi baru: v$appVersion"
-          "app_version=$appVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-          "semver_version=$semverVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "app_version=$appVersion"           | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "semver_version=$semverVersion"     | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "assembly_version=$assemblyVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Setup .NET 10
@@ -90,40 +85,37 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          $clientId = $env:GOOGLE_CLIENT_ID_SECRET
-          if ([string]::IsNullOrWhiteSpace($clientId)) {
-            $clientId = $env:GOOGLE_CLIENT_ID_VAR
+          $clientId = if (-not [string]::IsNullOrWhiteSpace($env:GOOGLE_CLIENT_ID_SECRET)) {
+            $env:GOOGLE_CLIENT_ID_SECRET
+          } else {
+            $env:GOOGLE_CLIENT_ID_VAR
           }
+
           if ([string]::IsNullOrWhiteSpace($clientId)) {
-            throw "GOOGLE_CLIENT_ID belum diisi. Isi di Settings > Secrets and variables > Actions, nama GOOGLE_CLIENT_ID."
+            throw "GOOGLE_CLIENT_ID belum diisi di Secrets maupun Variables."
           }
 
           $projectDir = Split-Path $env:Project_Path -Parent
-          if ([string]::IsNullOrWhiteSpace($projectDir)) {
-            $projectDir = "."
-          }
-          $path = Join-Path $projectDir "appsettings.json"
+          if ([string]::IsNullOrWhiteSpace($projectDir)) { $projectDir = "." }
+          $appSettingsPath = Join-Path $projectDir "appsettings.json"
 
-          if (Test-Path $path) {
-            $raw = Get-Content $path -Raw
+          if (Test-Path $appSettingsPath) {
+            $raw = Get-Content $appSettingsPath -Raw
             if ($raw -match "__GOOGLE_CLIENT_ID__") {
               $raw = $raw -replace "__GOOGLE_CLIENT_ID__", $clientId
-              Set-Content $path $raw -Encoding UTF8
+              Set-Content $appSettingsPath $raw -Encoding UTF8
             } else {
               $json = $raw | ConvertFrom-Json
               if (-not $json.Google) {
                 $json | Add-Member -MemberType NoteProperty -Name Google -Value ([pscustomobject]@{})
               }
               $json.Google.ClientId = $clientId
-              $json | ConvertTo-Json -Depth 10 | Set-Content $path -Encoding UTF8
+              $json | ConvertTo-Json -Depth 10 | Set-Content $appSettingsPath -Encoding UTF8
             }
           } else {
-            $json = [pscustomobject]@{
-              Google = [pscustomobject]@{
-                ClientId = $clientId
-              }
-            }
-            $json | ConvertTo-Json -Depth 10 | Set-Content $path -Encoding UTF8
+            @{ Google = @{ ClientId = $clientId } } |
+              ConvertTo-Json -Depth 5 |
+              Set-Content $appSettingsPath -Encoding UTF8
           }
 
           Write-Host "appsettings.json berhasil di-inject Google Client ID."
@@ -133,19 +125,19 @@ jobs:
         shell: pwsh
         env:
           Configuration: ${{ matrix.configuration }}
+          Publish_Dir_Abs: ${{ github.workspace }}/${{ env.Publish_Dir }}
         run: |
           $ErrorActionPreference = "Stop"
 
-          $publishDir = Join-Path (Split-Path $PWD.Path -Parent) "publish"
-          if (Test-Path $publishDir) {
-            Remove-Item $publishDir -Recurse -Force
+          if (Test-Path $env:Publish_Dir_Abs) {
+            Remove-Item $env:Publish_Dir_Abs -Recurse -Force
           }
 
           dotnet publish "AumoDesktop.csproj" `
             -c $env:Configuration `
             -r win-x64 `
             -p:Platform=x64 `
-            -o "$publishDir" `
+            -o "$env:Publish_Dir_Abs" `
             -p:Version=${{ steps.version.outputs.semver_version }} `
             -p:InformationalVersion=${{ steps.version.outputs.app_version }} `
             -p:AssemblyVersion=${{ steps.version.outputs.assembly_version }} `
@@ -153,35 +145,32 @@ jobs:
 
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
-          # Pastikan appsettings.json ikut tersalin ke folder publish
           if (Test-Path "./appsettings.json") {
-            Copy-Item "./appsettings.json" (Join-Path $publishDir "appsettings.json") -Force
+            Copy-Item "./appsettings.json" (Join-Path $env:Publish_Dir_Abs "appsettings.json") -Force
           }
 
-          # Salin *.pri (AumoDesktop.pri / resources.pri) sebagai resources.pri ke folder publish jika belum ada
-          if (-not (Test-Path (Join-Path $publishDir "resources.pri"))) {
+          if (-not (Test-Path (Join-Path $env:Publish_Dir_Abs "resources.pri"))) {
             $priFile = Get-ChildItem -Path "bin", "obj" -Filter "*.pri" -Recurse -ErrorAction SilentlyContinue |
-                       Where-Object { $_.Name -eq "resources.pri" -or $_.Name -eq "AumoDesktop.pri" } |
+                       Where-Object { $_.Name -in @("resources.pri", "AumoDesktop.pri") } |
                        Sort-Object Length -Descending |
                        Select-Object -First 1
             if ($priFile) {
-              Write-Host "Menyalin $($priFile.FullName) -> $publishDir\resources.pri"
-              Copy-Item $priFile.FullName (Join-Path $publishDir "resources.pri") -Force
+              Copy-Item $priFile.FullName (Join-Path $env:Publish_Dir_Abs "resources.pri") -Force
             }
           }
 
-          # Salin semua compiled XAML (*.xbf) dari folder output build ke publish jika belum ada
-          $xbfRoot = Get-ChildItem -Path "bin" -Filter "App.xbf" -Recurse -ErrorAction SilentlyContinue |
-                     Select-Object -First 1 -ExpandProperty DirectoryName
-          if (-not $xbfRoot) {
-            $xbfRoot = Get-ChildItem -Path "obj" -Filter "App.xbf" -Recurse -ErrorAction SilentlyContinue |
-                       Select-Object -First 1 -ExpandProperty DirectoryName
+          if (-not (Test-Path (Join-Path $env:Publish_Dir_Abs "resources.pri"))) {
+            throw "FATAL: resources.pri tidak ditemukan di publish, bin, maupun obj."
           }
+
+          $xbfRoot = @("bin", "obj") |
+            ForEach-Object { Get-ChildItem -Path $_ -Filter "App.xbf" -Recurse -ErrorAction SilentlyContinue } |
+            Select-Object -First 1 -ExpandProperty DirectoryName
+
           if ($xbfRoot) {
-            Write-Host "Menyalin compiled XAML (.xbf) dari $xbfRoot ke $publishDir"
             Get-ChildItem -Path $xbfRoot -Filter "*.xbf" -Recurse | ForEach-Object {
               $relPath = $_.FullName.Substring($xbfRoot.Length).TrimStart('\', '/')
-              $destFile = Join-Path $publishDir $relPath
+              $destFile = Join-Path $env:Publish_Dir_Abs $relPath
               $destParent = Split-Path $destFile -Parent
               if (-not (Test-Path $destParent)) {
                 New-Item -ItemType Directory -Path $destParent -Force | Out-Null
@@ -190,45 +179,7 @@ jobs:
             }
           }
 
-          # Gagalkan CI jika resources.pri tetap belum ada agar tidak merilis installer yang crash
-          if (-not (Test-Path (Join-Path $publishDir "resources.pri"))) {
-            Write-Host "Daftar *.pri yang ditemukan di AumoDesktop/bin dan AumoDesktop/obj:"
-            Get-ChildItem -Path "bin", "obj" -Filter "*.pri" -Recurse -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.FullName }
-            throw "FATAL: File .pri tidak ditemukan di bin maupun obj!"
-          }
-
-          Write-Host "=== Isi folder publish ==="
-          Get-ChildItem -Path $publishDir | Select-Object Name, Length
-
-      - name: Sign Application Executable
-        env:
-          CERT_BASE64: ${{ secrets.CERT_BASE64 }}
-          CERT_PASSWORD: ${{ secrets.CERT_PASSWORD }}
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          if ([string]::IsNullOrWhiteSpace($env:CERT_BASE64)) {
-            Write-Host "CERT_BASE64 kosong, melewati penandatanganan AumoDesktop.exe."
-            exit 0
-          }
-
-          $pfxPath = "$env:TEMP\codesign.pfx"
-
-          try {
-            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:CERT_BASE64))
-
-            $signtool = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin" -Filter "signtool.exe" -Recurse |
-                        Where-Object { $_.FullName -like "*\x64\*" } |
-                        Sort-Object FullName -Descending |
-                        Select-Object -First 1 -ExpandProperty FullName
-
-            if (-not $signtool) { throw "signtool.exe tidak ditemukan." }
-
-            & $signtool sign /f $pfxPath /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "./publish/AumoDesktop.exe"
-            if ($LASTEXITCODE -ne 0) { exit 1 }
-          } finally {
-            if (Test-Path $pfxPath) { Remove-Item $pfxPath -Force }
-          }
+          Get-ChildItem -Path $env:Publish_Dir_Abs | Select-Object Name, Length
 
       - name: Install Inno Setup
         shell: pwsh
@@ -238,7 +189,9 @@ jobs:
           if (-not (Test-Path $iscc)) {
             choco install innosetup -y --no-progress
           }
-          if (-not (Test-Path $iscc)) { throw "ISCC.exe tidak ditemukan setelah instalasi Inno Setup." }
+          if (-not (Test-Path $iscc)) {
+            throw "ISCC.exe tidak ditemukan setelah instalasi Inno Setup."
+          }
 
       - name: Build Installer (Inno Setup)
         shell: pwsh
@@ -261,13 +214,12 @@ jobs:
             throw "File .iss tidak ditemukan di repositori."
           }
 
-          Write-Host "Mengompilasi skrip Inno Setup: $issPath"
           & $iscc "/DMyAppVersion=$env:APP_VERSION" "/DMyAppNumericVersion=$env:ASSEMBLY_VERSION" $issPath
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
-          Get-ChildItem ./OutputInstaller
+          Get-ChildItem "./${{ env.Installer_Dir }}"
 
-      - name: Sign Installer
+      - name: Sign Executable & Installer
         env:
           CERT_BASE64: ${{ secrets.CERT_BASE64 }}
           CERT_PASSWORD: ${{ secrets.CERT_PASSWORD }}
@@ -275,12 +227,11 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           if ([string]::IsNullOrWhiteSpace($env:CERT_BASE64)) {
-            Write-Host "CERT_BASE64 kosong, melewati penandatanganan Installer."
+            Write-Host "CERT_BASE64 kosong, melewati penandatanganan."
             exit 0
           }
 
-          $pfxPath = "$env:TEMP\codesign.pfx"
-
+          $pfxPath = Join-Path $env:TEMP "codesign.pfx"
           try {
             [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:CERT_BASE64))
 
@@ -291,11 +242,19 @@ jobs:
 
             if (-not $signtool) { throw "signtool.exe tidak ditemukan." }
 
-            $installer = Get-ChildItem ./OutputInstaller -Filter "Setup_*.exe" | Select-Object -First 1
-            if (-not $installer) { throw "File Setup_*.exe tidak ditemukan di ./OutputInstaller." }
+            $targets = @()
+            $appExe = Join-Path "${{ github.workspace }}/${{ env.Publish_Dir }}" "AumoDesktop.exe"
+            if (Test-Path $appExe) { $targets += $appExe }
 
-            & $signtool sign /f $pfxPath /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $installer.FullName
-            if ($LASTEXITCODE -ne 0) { exit 1 }
+            $installer = Get-ChildItem "./${{ env.Installer_Dir }}" -Filter "Setup_*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $installer) { throw "File Setup_*.exe tidak ditemukan." }
+            $targets += $installer.FullName
+
+            foreach ($file in $targets) {
+              Write-Host "Signing: $file"
+              & $signtool sign /f $pfxPath /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $file
+              if ($LASTEXITCODE -ne 0) { exit 1 }
+            }
           } finally {
             if (Test-Path $pfxPath) { Remove-Item $pfxPath -Force }
           }
@@ -304,7 +263,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AumoDesktop-Installer-win-x64-v${{ steps.version.outputs.app_version }}
-          path: ./OutputInstaller/Setup_*.exe
+          path: OutputInstaller/Setup_*.exe
           retention-days: 7
 
       - name: Create GitHub Release
@@ -314,15 +273,30 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.app_version }}
         run: |
           $ErrorActionPreference = "Stop"
-          $installer = (Get-ChildItem ./OutputInstaller -Filter "Setup_*.exe" | Select-Object -First 1).FullName
+          $installerObj = Get-ChildItem "./${{ env.Installer_Dir }}" -Filter "Setup_*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $installerObj) {
+            throw "Setup_*.exe tidak ditemukan untuk release."
+          }
 
-          # Sertakan codesign.cer jika tersedia di root repo
-          $assets = @($installer)
+          $tag = "v$env:APP_VERSION"
+          $assets = @($installerObj.FullName)
           if (Test-Path "./codesign.cer") {
             $assets += "./codesign.cer"
           }
 
-          gh release create "v$env:APP_VERSION" @assets `
-            --repo "${{ github.repository }}" `
-            --title "AumoDesktop v$env:APP_VERSION (Installer)" `
-            --generate-notes
+          $exists = $false
+          try {
+            gh release view $tag --repo "${{ github.repository }}" *> $null
+            if ($LASTEXITCODE -eq 0) { $exists = $true }
+          } catch {
+            $exists = $false
+          }
+
+          if ($exists) {
+            gh release upload $tag @assets --repo "${{ github.repository }}" --clobber
+          } else {
+            gh release create $tag @assets `
+              --repo "${{ github.repository }}" `
+              --title "AumoDesktop $tag (Installer)" `
+              --generate-notes
+          }
