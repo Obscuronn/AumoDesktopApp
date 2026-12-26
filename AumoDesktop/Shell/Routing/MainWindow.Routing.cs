@@ -6,18 +6,18 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Serilog;
 
-namespace AumoDesktop.Shell.Routing;
+namespace AumoDesktop;
 
 public sealed partial class MainWindow : Window
 {
-    private const string LogContext = nameof(MainWindow);
+    private const string AppLogContext = nameof(MainWindow);
     private AppRoute? _currentRoute;
 
-    private void ShowHome() => NavigateTo(AppRoute.Home, nameof(ShowHome));
+    private void ShowHome() => NavigateTo(AppRoute.Home);
 
-    private void ShowPeriods() => NavigateTo(AppRoute.Periods, nameof(ShowPeriods));
+    private void ShowPeriods() => NavigateTo(AppRoute.Periods);
 
-    private void ShowCoa() => NavigateTo(AppRoute.ChartOfAccounts, nameof(ShowCoa));
+    private void ShowCoa() => NavigateTo(AppRoute.ChartOfAccounts);
 
     internal void WireWorkspaceNavigation()
     {
@@ -27,7 +27,7 @@ public sealed partial class MainWindow : Window
     {
     }
 
-    private bool TryGetWorkspaceFrame(string caller, out Frame frame)
+    private bool TryGetAppWorkspaceFrame(string caller, out Frame frame)
     {
         if (Content is DependencyObject content && TryFindWorkspaceFrame(content, out frame))
         {

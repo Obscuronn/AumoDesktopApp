@@ -105,23 +105,6 @@ public sealed partial class MainWindow
             ? frame.Content
             : null;
 
-    private bool NavigateTo(AppRoute route, string source)
-    {
-        if (!TryGetWorkspaceFrame(source, out Frame frame))
-        {
-            return false;
-        }
-
-        var pageType = route switch
-        {
-            AppRoute.Periods => typeof(PeriodsPage),
-            AppRoute.ChartOfAccounts => typeof(ChartOfAccountsPage),
-            _ => null
-        };
-
-        return pageType is not null && frame.Navigate(pageType);
-    }
-
     // Untuk Refresh/Add: buka rute COA dulu bila belum aktif.
     // Untuk Edit/Delete: tetap mensyaratkan baris terpilih di halaman COA yang sedang tampil.
     private async Task RunCoaCommandAsync(

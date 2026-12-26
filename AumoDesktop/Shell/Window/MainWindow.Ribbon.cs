@@ -43,48 +43,4 @@ public sealed partial class MainWindow
         NavigateByTag(tag, nameof(OnNavigationRequested));
     }
 
-    private void NavigateByTag(string? tag, string caller)
-    {
-        if (string.IsNullOrWhiteSpace(tag))
-        {
-            return;
-        }
-
-        if (!TryGetWorkspaceFrame(caller, out Frame frame))
-        {
-            return;
-        }
-
-        if (!WorkspaceRoutes.TryParseTag(tag, out AppRoute route))
-        {
-            Log.Warning("[{Context}] {Caller} mengabaikan tag tidak dikenal: {Tag}.", LogContext, caller, tag);
-            return;
-        }
-
-        if (!TryApplyWorkspaceRoute(route, frame, caller))
-        {
-            Log.Warning("[{Context}] {Caller} gagal menerapkan rute {Route} (tag={Tag}).", LogContext, caller, route, tag);
-        }
-    }
-
-    private bool TryApplyWorkspaceRoute(AppRoute route, Frame frame, string caller)
-    {
-        var routeType = route.GetType();
-        var pageType = routeType.GetProperty("PageType")?.GetValue(route) as Type
-            ?? routeType.GetField("PageType")?.GetValue(route) as Type;
-
-        if (pageType is null || !typeof(Page).IsAssignableFrom(pageType))
-        {
-            Log.Warning("[{Context}] {Caller} tidak dapat menentukan tipe halaman untuk rute {Route}.", LogContext, caller, route);
-            return false;
-        }
-
-        if (App.Current.Services.GetRequiredService(pageType) is not Page page)
-        {
-            return false;
-        }
-
-        SetWorkspacePage(frame, page, reuseExisting: false);
-        return true;
-    }
 }

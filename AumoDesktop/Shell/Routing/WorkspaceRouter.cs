@@ -1,11 +1,12 @@
 using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Shell.Navigation;
+using AumoDesktop.Shell.Routing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Serilog;
 
-namespace AumoDesktop.Shell.Routing;
+namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
@@ -25,7 +26,7 @@ public sealed partial class MainWindow
             if (!navigated && def.ResolvePage is not null)
             {
                 Page homePage = def.ResolvePage();
-                SetWorkspacePage(frame, homePage, reuseExisting: def.ReuseInstance);
+                SetAppWorkspacePage(frame, homePage, reuseExisting: def.ReuseInstance);
                 navigated = frame.Content is MainPage;
             }
 
@@ -55,7 +56,7 @@ public sealed partial class MainWindow
             return false;
         }
 
-        SetWorkspacePage(frame, page, reuseExisting: def.ReuseInstance);
+        SetAppWorkspacePage(frame, page, reuseExisting: def.ReuseInstance);
 
         Log.Information(
             "[{Context}] {Caller} -> {Route} (content={ContentType}, reused={Reuse}).",
@@ -68,7 +69,7 @@ public sealed partial class MainWindow
         return true;
     }
 
-    private static void SetWorkspacePage(Frame frame, Page page, bool reuseExisting)
+    private static void SetAppWorkspacePage(Frame frame, Page page, bool reuseExisting)
     {
         if (reuseExisting && frame.Content is Page currentPage && currentPage.GetType() == page.GetType())
         {
