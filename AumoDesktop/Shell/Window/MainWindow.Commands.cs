@@ -31,8 +31,8 @@ public sealed partial class MainWindow
             case RibbonCommand.Save:
                 await SaveAsync();
                 break;
-            case RibbonCommand.Sync:
-                await SyncAsync();
+            case RibbonCommand.Ping:
+                await PingAsync();
                 break;
             case RibbonCommand.CheckUpdate:
                 await _updates.CheckAndPromptAsync(Content?.XamlRoot, isManualCheck: true);
@@ -165,9 +165,9 @@ public sealed partial class MainWindow
         SetStatus("● Membuat entri baru...");
     }
 
-    private async Task SyncAsync()
+    private async Task PingAsync()
     {
-        SetStatus("● Menyinkronkan data...");
+        SetStatus("● Menghubungi backend...");
 
         switch (GetActiveWorkspacePage())
         {
@@ -179,7 +179,7 @@ public sealed partial class MainWindow
                 break;
         }
 
-        SetStatus($"● Sinkronisasi selesai | Versi: v{GitHubUpdateService.GetCurrentVersionString()}");
+        SetStatus($"● Terhubung | Versi: v{GitHubUpdateService.GetCurrentVersionString()}");
     }
 
     private async Task SaveAsync()

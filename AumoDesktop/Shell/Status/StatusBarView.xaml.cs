@@ -77,7 +77,7 @@ public sealed partial class StatusBarView : UserControl
             case BackendState.Connecting:
                 ApplyAppearance(
                     Color.FromArgb(255, 245, 158, 11), // Amber 500
-                    "\uE895",                        // Sync
+                    "\uE895",                        // Ping
                     label ?? "Menghubungkan");
                 break;
 

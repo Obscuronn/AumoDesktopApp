@@ -41,9 +41,9 @@
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0"
                         Orientation="Horizontal">
-                <local:RibbonButton Glyph="&#xE72C;"
-                                    Label="Sync Backend"
-                                    CommandId="sync"
+                <local:RibbonButton Glyph="&#xE774;"
+                                    Label="Ping"
+                                    CommandId="ping"
                                     Click="OnButtonClick"/>
             </StackPanel>
             <TextBlock Grid.Row="1"
