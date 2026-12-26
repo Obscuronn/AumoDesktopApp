@@ -45,11 +45,15 @@ public sealed partial class MainWindow
             return false;
         }
 
-        Page page = route switch
+        Page? page = def.ReuseInstance && frame.Content is Page currentPage
+            ? currentPage
+            : def.ResolvePage();
+
+        if (page is null)
         {
-            AppRoute.Periods => frame.Content as PeriodsPage ?? (PeriodsPage)def.ResolvePage(),
-            _ => def.ResolvePage()
-        };
+            Log.Warning("[{Context}] {Caller} gagal: ResolvePage mengembalikan null untuk {Route}.", LogContext, caller, route);
+            return false;
+        }
 
         SetWorkspacePage(frame, page, reuseExisting: def.ReuseInstance);
 

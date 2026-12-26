@@ -1,4 +1,6 @@
 using System;
+using AumoDesktop.Shell.Navigation;
+using AumoDesktop.Shell.Routing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
