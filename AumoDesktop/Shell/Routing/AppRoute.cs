@@ -41,7 +41,7 @@ public static class WorkspaceRoutes
             PageType: typeof(PeriodsPage),
             ResolvePage: static () => new PeriodsPage(
                 App.Current.Services.GetRequiredService<PeriodsPageViewModel>()),
-            ReuseInstance: true),
+            ReuseInstance: false),
 
         AppRoute.ChartOfAccounts => new(
             AppRoute.ChartOfAccounts,
