@@ -35,7 +35,10 @@ public sealed partial class MainWindow
         var version = GitHubUpdateService.GetCurrentVersionString();
         SetStatus($"● Tab aktif: {e.Text} | Versi: v{version} | Server: {ApiConfig.BaseUrl}");
 
-        NavigateByTag(e.Tag, nameof(OnRibbonTabChanged));
+        if (!string.IsNullOrEmpty(e.Tag))
+        {
+            NavigateByTag(e.Tag, nameof(OnRibbonTabChanged));
+        }
     }
 
     private void OnNavigationRequested(object? sender, string tag)

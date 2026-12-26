@@ -3,10 +3,7 @@ using System;
 
 namespace AumoDesktop.Services.Api;
 /// <summary>
-/// Konfigurasi endpoint API Aumo dengan urutan prioritas:
-/// 1. Environment Variable: AUMO_API_URL
-/// 2. AppLocalSettings: ApiBaseUrl
-/// 3. Default: https://aumo.onrender.com
+
 /// </summary>
 public static class ApiConfig
 {

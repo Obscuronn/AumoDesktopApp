@@ -19,7 +19,7 @@ public partial class ApiService
         CancellationToken ct = default)
         => CheckServerHealthCoreAsync(healthEndpoint, Math.Max(1, maxAttempts), onAttempt, ct);
 
-    private async Task<bool> CheckServerHealthCoreAsync(
+    internal async Task<bool> CheckServerHealthCoreAsync(
         string healthEndpoint,
         int maxAttempts,
         Action<int, int, string>? onAttempt,
@@ -68,8 +68,7 @@ public partial class ApiService
                 }
             }
 
-            // Backoff bertahap: 5s, 10s, 15s, 20s, 25s (maks 30s)
-            var delaySeconds = Math.Min(30, attempt * 5);
+            var delaySeconds = Math.Min(120, attempt * 4);
             await Task.Delay(TimeSpan.FromSeconds(delaySeconds), ct);
         }
 
