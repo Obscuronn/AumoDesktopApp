@@ -1,0 +1,53 @@
+using AumoDesktop.Services;
+using AumoDesktop.Services.Update;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+
+namespace AumoDesktop.Shell.Updates;
+
+public sealed partial class UpdateWizardDialog
+{
+    private async void OnPrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
+    {
+        if (_update is null || _progressBar.Visibility == Visibility.Visible) return;
+        args.Cancel = true;
+
+        if (_ackCheck.Visibility == Visibility.Visible && _ackCheck.IsChecked != true)
+        {
+            _bodyText.Text = "Centang konfirmasi terlebih dahulu sebelum melanjutkan unduhan.";
+            return;
+        }
+
+        SetStep(UpdateWizardStep.Downloading, $"Mengunduh {_update.FileName}{FormatUpdateSize(_update)}...");
+        CloseButtonText = "Batalkan";
+        var progress = new Progress<UpdateDownloadProgress>(ApplyDownloadProgress);
+
+        try
+        {
+            _setStatus($"● Mengunduh {_update.VersionTag}...");
+            await GitHubUpdateService.DownloadAndInstallAsync(_update, progress, _cts.Token);
+            _isCompleted = true;
+            SetStep(UpdateWizardStep.Installing, "Unduhan selesai. Menjalankan installer dan menutup aplikasi...");
+            await Task.Delay(800);
+            Hide();
+        }
+        catch (OperationCanceledException)
+        {
+            CloseButtonText = "Tutup";
+            _setStatus("● Unduhan dibatalkan.");
+        }
+        catch (Exception ex)
+        {
+            CloseButtonText = "Tutup";
+            SetStep(UpdateWizardStep.Error, $"Gagal memperbarui:\n{ex.Message}");
+            _setStatus("● Gagal memperbarui.");
+        }
+    }
+
+    private void ApplyDownloadProgress(UpdateDownloadProgress p)
+    {
+        _progressBar.IsIndeterminate = p.Percent is null;
+        if (p.Percent is not null) _progressBar.Value = p.Percent.Value;
+        _progressText.Text = p.ToDisplayText();
+    }
+}
