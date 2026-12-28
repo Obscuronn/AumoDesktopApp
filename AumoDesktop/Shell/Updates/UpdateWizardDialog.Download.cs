@@ -43,7 +43,11 @@ public sealed partial class UpdateWizardDialog
         catch (Exception ex)
         {
             CloseButtonText = "Tutup";
-            SetStep(UpdateWizardStep.Error, $"Gagal memperbarui:\n{ex.Message}");
+            System.Diagnostics.Debug.WriteLine(ex.ToString());
+            var detail = ex.InnerException is not null
+                ? $"{ex.Message} ({ex.InnerException.Message})"
+                : ex.Message;
+            SetStep(UpdateWizardStep.Error, $"Gagal memperbarui:\n{detail}");
             _setStatus("● Gagal memperbarui.");
         }
     }

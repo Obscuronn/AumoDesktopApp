@@ -1,5 +1,6 @@
 using System;
 using AumoDesktop.Features.ChartOfAccounts.Views;
+using AumoDesktop.Features.JournalEntry.Views;
 using AumoDesktop.Features.Periods.ViewModels;
 using AumoDesktop.Features.Periods.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,7 +12,8 @@ public enum AppRoute
 {
     Home,
     Periods,
-    ChartOfAccounts
+    ChartOfAccounts,
+    JournalEntry
 }
 
 public sealed record RouteDefinition(
@@ -51,6 +53,14 @@ public static class WorkspaceRoutes
             ResolvePage: static () => App.Current.Services.GetRequiredService<ChartOfAccountsPage>(),
             ReuseInstance: false),
 
+        AppRoute.JournalEntry => new(
+            AppRoute.JournalEntry,
+            Tag: "journal-entry",
+            UseFrameNavigate: false,
+            PageType: typeof(JournalEntryPage),
+            ResolvePage: static () => App.Current.Services.GetRequiredService<JournalEntryPage>(),
+            ReuseInstance: false),
+
         _ => throw new ArgumentOutOfRangeException(nameof(route), route, null)
     };
 
@@ -66,6 +76,9 @@ public static class WorkspaceRoutes
                 return true;
             case "coa" or "chart-of-accounts" or "chartofaccounts":
                 route = AppRoute.ChartOfAccounts;
+                return true;
+            case "journal" or "journal-entry" or "journalentry":
+                route = AppRoute.JournalEntry;
                 return true;
             default:
                 route = default;
