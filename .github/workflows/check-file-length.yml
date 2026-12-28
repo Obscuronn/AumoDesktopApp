@@ -32,6 +32,7 @@ jobs:
               dist/*|*/dist/*|\
               build/*|*/build/*|\
               .git/*|\
+              .github/*|\
               *.md|\
               *.designer.cs|*.g.cs|*.g.i.cs|\
               package-lock.json|*/package-lock.json|\
