@@ -9,7 +9,11 @@ public sealed partial class UpdateWizardDialog
 {
     private async void OnPrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
     {
-        if (_update is null || _progressBar.Visibility == Visibility.Visible) return;
+        if (_update is null || _progressBar.Visibility == Visibility.Visible)
+        {
+            return;
+        }
+
         args.Cancel = true;
 
         if (_ackCheck.Visibility == Visibility.Visible && _ackCheck.IsChecked != true)
@@ -47,7 +51,11 @@ public sealed partial class UpdateWizardDialog
     private void ApplyDownloadProgress(UpdateDownloadProgress p)
     {
         _progressBar.IsIndeterminate = p.Percent is null;
-        if (p.Percent is not null) _progressBar.Value = p.Percent.Value;
+        if (p.Percent is not null)
+        {
+            _progressBar.Value = p.Percent.Value;
+        }
+
         _progressText.Text = p.ToDisplayText();
     }
 }

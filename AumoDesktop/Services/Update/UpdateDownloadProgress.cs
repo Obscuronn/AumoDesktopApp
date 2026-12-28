@@ -9,8 +9,16 @@ public readonly record struct UpdateDownloadProgress(long BytesReceived, long? T
     {
         const double mb = 1024 * 1024;
         const double kb = 1024;
-        if (bytes >= mb) return $"{bytes / mb:F1} MB";
-        if (bytes >= kb) return $"{bytes / kb:F0} KB";
+        if (bytes >= mb)
+        {
+            return $"{bytes / mb:F1} MB";
+        }
+
+        if (bytes >= kb)
+        {
+            return $"{bytes / kb:F0} KB";
+        }
+
         return $"{bytes} B";
     }
 

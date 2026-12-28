@@ -15,7 +15,11 @@ public sealed partial class UpdateWizardDialog
         try { _update = await GitHubUpdateService.CheckForUpdateAsync(); }
         catch (Exception ex)
         {
-            if (!isManualCheck) return;
+            if (!isManualCheck)
+            {
+                return;
+            }
+
             SetStep(UpdateWizardStep.Error, $"Gagal mengecek pembaruan:\n{ex.Message}");
             _setStatus("● Gagal mengecek pembaruan.");
             await dialogTask!;
@@ -25,7 +29,11 @@ public sealed partial class UpdateWizardDialog
         if (_update is null)
         {
             _setStatus($"● Aplikasi sudah versi terbaru (v{_currentVersion}).");
-            if (!isManualCheck) return;
+            if (!isManualCheck)
+            {
+                return;
+            }
+
             SetStep(UpdateWizardStep.UpToDate, $"Anda sudah menggunakan versi terbaru (v{_currentVersion}).");
             await dialogTask!;
             return;
