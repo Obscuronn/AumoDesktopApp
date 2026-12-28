@@ -1,4 +1,6 @@
 using System;
+using AumoDesktop.Services.Github;
+using AumoDesktop.Services.Update;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 

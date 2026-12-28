@@ -20,6 +20,8 @@ using AumoDesktop.Features.Reports.Worksheet;
 using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Services.Github;
+using AumoDesktop.Services.Update;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AumoDesktop.Extensions;

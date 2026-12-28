@@ -1,4 +1,5 @@
 using AumoDesktop.Services;
+using AumoDesktop.Services.Github;
 using AumoDesktop.Services.Update;
 using Microsoft.UI.Xaml.Controls;
 
@@ -19,7 +20,6 @@ public sealed partial class UpdateWizardDialog
             {
                 return;
             }
-
             SetStep(UpdateWizardStep.Error, $"Gagal mengecek pembaruan:\n{ex.Message}");
             _setStatus("● Gagal mengecek pembaruan.");
             await dialogTask!;
@@ -33,7 +33,6 @@ public sealed partial class UpdateWizardDialog
             {
                 return;
             }
-
             SetStep(UpdateWizardStep.UpToDate, $"Anda sudah menggunakan versi terbaru (v{_currentVersion}).");
             await dialogTask!;
             return;

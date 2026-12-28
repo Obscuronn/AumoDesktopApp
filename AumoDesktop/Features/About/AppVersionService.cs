@@ -5,7 +5,7 @@ namespace AumoDesktop.Features.About;
 
 public sealed class AppVersionService
 {
-    public const string FallbackVersion = "6.1.1";
+    public const string FallbackVersion = "6.1.1 (Benahi ini)";
 
     public string GetCurrentVersion()
     {

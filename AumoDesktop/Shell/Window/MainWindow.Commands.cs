@@ -5,6 +5,8 @@ using AumoDesktop.Features.ChartOfAccounts.Views;
 using AumoDesktop.Features.Periods.Dialogs;
 using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Services;
+using AumoDesktop.Services.Github;
+using AumoDesktop.Services.Update;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Ribbon;
 using AumoDesktop.Shell.Routing;

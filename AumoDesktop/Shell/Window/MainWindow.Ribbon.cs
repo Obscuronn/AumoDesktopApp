@@ -3,6 +3,8 @@ using System.Threading.Tasks;
 using AumoDesktop;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Services.Github;
+using AumoDesktop.Services.Update;
 using AumoDesktop.Shell;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Ribbon;
