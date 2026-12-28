@@ -48,4 +48,53 @@ public sealed partial class MainWindow
         NavigateByTag(tag, nameof(OnNavigationRequested));
     }
 
+    private async void OnRibbonCommand(object? sender, object command)
+    {
+        var commandKey = command as string ?? command?.ToString();
+        if (string.IsNullOrWhiteSpace(commandKey))
+        {
+            return;
+        }
+
+        switch (commandKey)
+        {
+            case RibbonCommand.New:
+                await NewAsync();
+                break;
+            case RibbonCommand.Save:
+                await SaveAsync();
+                break;
+            case RibbonCommand.Ping:
+                await PingAsync();
+                break;
+            case RibbonCommand.CheckUpdate:
+                if (_updates is not null)
+                {
+                    await _updates.CheckAndPromptAsync(Content?.XamlRoot, isManualCheck: true);
+                }
+                break;
+            case RibbonCommand.RefreshPeriods:
+                NavigateTo(AppRoute.Periods, source: "Ribbon.RefreshPeriods");
+                await RefreshPeriodsAsync();
+                break;
+            case RibbonCommand.RefreshCoa:
+            case RibbonCommand.ImportCoa:
+            case RibbonCommand.AddCoa:
+            case RibbonCommand.EditCoa:
+            case RibbonCommand.DeleteCoa:
+                await HandleCoaRibbonCommandAsync(commandKey);
+                break;
+            case RibbonCommand.Logout:
+                await LogoutAsync();
+                break;
+            case RibbonCommand.ComingSoon:
+                SetStatus("● Fitur ini belum tersedia.");
+                break;
+        }
+    }
+
+    private object? GetActiveWorkspacePage() =>
+        TryGetWorkspaceFrame(nameof(GetActiveWorkspacePage), out Frame frame)
+            ? frame.Content
+            : null;
 }
