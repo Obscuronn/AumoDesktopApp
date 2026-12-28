@@ -31,7 +31,10 @@ public partial class GitHubUpdateService
                 return null;
             }
 
-            if (ParseCalVer(latestPcRelease.TagName) <= ParseCalVer(GetCurrentVersionString())) return null;
+            if (ParseCalVer(latestPcRelease.TagName) <= ParseCalVer(GetCurrentVersionString()))
+            {
+                return null;
+            }
 
             var portableAsset = latestPcRelease.Assets.FirstOrDefault(a =>
                 a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) &&
