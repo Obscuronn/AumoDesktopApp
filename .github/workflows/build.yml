@@ -181,6 +181,39 @@ jobs:
 
           Get-ChildItem -Path $env:Publish_Dir_Abs | Select-Object Name, Length
 
+      - name: Sign AumoDesktop.exe (before packaging)
+        env:
+          CERT_BASE64: ${{ secrets.CERT_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.CERT_PASSWORD }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ([string]::IsNullOrWhiteSpace($env:CERT_BASE64)) {
+            Write-Host "CERT_BASE64 kosong, melewati penandatanganan EXE."
+            exit 0
+          }
+
+          $pfxPath = Join-Path $env:TEMP "codesign.pfx"
+          try {
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:CERT_BASE64))
+
+            $signtool = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin" -Filter "signtool.exe" -Recurse |
+                        Where-Object { $_.FullName -like "*\x64\*" } |
+                        Sort-Object FullName -Descending |
+                        Select-Object -First 1 -ExpandProperty FullName
+
+            if (-not $signtool) { throw "signtool.exe tidak ditemukan." }
+
+            $appExe = Join-Path "${{ github.workspace }}/${{ env.Publish_Dir }}" "AumoDesktop.exe"
+            if (Test-Path $appExe) {
+              Write-Host "Signing: $appExe"
+              & $signtool sign /f $pfxPath /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $appExe
+              if ($LASTEXITCODE -ne 0) { exit 1 }
+            }
+          } finally {
+            if (Test-Path $pfxPath) { Remove-Item $pfxPath -Force }
+          }
+
       - name: Install Inno Setup
         shell: pwsh
         run: |
@@ -198,6 +231,8 @@ jobs:
         env:
           APP_VERSION: ${{ steps.version.outputs.app_version }}
           ASSEMBLY_VERSION: ${{ steps.version.outputs.assembly_version }}
+          PUBLISH_DIR_ABS: ${{ github.workspace }}/${{ env.Publish_Dir }}
+          INSTALLER_DIR_ABS: ${{ github.workspace }}/${{ env.Installer_Dir }}
         run: |
           $ErrorActionPreference = "Stop"
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -214,12 +249,19 @@ jobs:
             throw "File .iss tidak ditemukan di repositori."
           }
 
-          & $iscc "/DMyAppVersion=$env:APP_VERSION" "/DMyAppNumericVersion=$env:ASSEMBLY_VERSION" $issPath
+          New-Item -ItemType Directory -Path $env:INSTALLER_DIR_ABS -Force | Out-Null
+
+          & $iscc `
+            "/DMyAppVersion=$env:APP_VERSION" `
+            "/DMyAppNumericVersion=$env:ASSEMBLY_VERSION" `
+            "/DPublishDir=$env:PUBLISH_DIR_ABS" `
+            "/DOutputDir=$env:INSTALLER_DIR_ABS" `
+            $issPath
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
-          Get-ChildItem "./${{ env.Installer_Dir }}"
+          Get-ChildItem $env:INSTALLER_DIR_ABS
 
-      - name: Sign Executable & Installer
+      - name: Sign Installer
         env:
           CERT_BASE64: ${{ secrets.CERT_BASE64 }}
           CERT_PASSWORD: ${{ secrets.CERT_PASSWORD }}
@@ -227,7 +269,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           if ([string]::IsNullOrWhiteSpace($env:CERT_BASE64)) {
-            Write-Host "CERT_BASE64 kosong, melewati penandatanganan."
+            Write-Host "CERT_BASE64 kosong, melewati penandatanganan installer."
             exit 0
           }
 
@@ -242,19 +284,12 @@ jobs:
 
             if (-not $signtool) { throw "signtool.exe tidak ditemukan." }
 
-            $targets = @()
-            $appExe = Join-Path "${{ github.workspace }}/${{ env.Publish_Dir }}" "AumoDesktop.exe"
-            if (Test-Path $appExe) { $targets += $appExe }
-
             $installer = Get-ChildItem "./${{ env.Installer_Dir }}" -Filter "Setup_*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
             if (-not $installer) { throw "File Setup_*.exe tidak ditemukan." }
-            $targets += $installer.FullName
 
-            foreach ($file in $targets) {
-              Write-Host "Signing: $file"
-              & $signtool sign /f $pfxPath /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $file
-              if ($LASTEXITCODE -ne 0) { exit 1 }
-            }
+            Write-Host "Signing: $($installer.FullName)"
+            & $signtool sign /f $pfxPath /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $installer.FullName
+            if ($LASTEXITCODE -ne 0) { exit 1 }
           } finally {
             if (Test-Path $pfxPath) { Remove-Item $pfxPath -Force }
           }

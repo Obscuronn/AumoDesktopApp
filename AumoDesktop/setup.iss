@@ -1,12 +1,17 @@
 ; --- KONFIGURASI DASAR (MERUJUK KE AumoDesktop.csproj) ---
 #define MyAppName "Aumo Desktop"
 
-; Bungkus dengan #ifndef agar parameter /DMyAppVersion dari GitHub Actions tidak tertimpa
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.0.PC"
 #endif
 #ifndef MyAppNumericVersion
   #define MyAppNumericVersion "1.0.0.0"
+#endif
+#ifndef PublishDir
+  #define PublishDir "..\publish"
+#endif
+#ifndef OutputDir
+  #define OutputDir "..\OutputInstaller"
 #endif
 
 #define MyAppPublisher "B&RC"
@@ -15,7 +20,6 @@
 #define TargetRID "win-x64"
 
 [Setup]
-; Gunakan GUID unik yang tetap untuk aplikasi ini
 AppId={{8A9B2C1D-4E5F-6A7B-8C9D-0E1F2A3B4C5D}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
@@ -26,41 +30,43 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 
-; Konfigurasi Output Installer (mengacu ke root repositori agar selaras dengan workflow)
-OutputDir=..\OutputInstaller
+OutputDir={#OutputDir}
 OutputBaseFilename=Setup_AumoDesktop_v{#MyAppVersion}_{#TargetRID}
 SetupIconFile=Assets\AppIcon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
-; Dukungan Auto-Update Silent (menutup & membuka ulang aplikasi otomatis saat update)
+; --- KUSTOMISASI VISUAL WIZARD (opsional: aktifkan jika file gambar sudah ada) ---
+; WizardImageFile=Assets\Installer\wizard-large.bmp
+; WizardSmallImageFile=Assets\Installer\wizard-small.bmp
+; WizardImageStretch=yes
+
 CloseApplications=yes
 CloseApplicationsFilter={#MyAppExeName}
 RestartApplications=no
 
-; Kompresi (Gunakan normal/fast jika ukuran single-file sudah terkompresi oleh .NET)
 Compression=lzma2/normal
 SolidCompression=yes
 WizardStyle=modern
 
-; Arsitektur 64-bit (Wajib agar tidak masuk ke Program Files (x86) dan mendukung WinUI 3)
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 
-; Minimum Windows 10 versi 1809 (Build 17763) sesuai TargetPlatformMinVersion di csproj
 MinVersion=10.0.17763
-
-; WAJIB ADMIN: Memaksa UAC prompt untuk instalasi sertifikat ke LocalMachine Root
 PrivilegesRequired=admin
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
+[CustomMessages]
+InstallCertStatus=Memasang sertifikat keamanan aplikasi...
+LaunchAppDesc=Jalankan {#MyAppName}
+
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "codesign.cer"; DestDir: "{tmp}"; Flags: deleteafterinstall
+Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "codesign.cer"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: FileExists(ExpandConstant('{src}\codesign.cer'))
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -68,22 +74,16 @@ Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-; 1. Instal sertifikat ke Trusted Root Certification Authorities (Local Machine)
-Filename: "certutil.exe"; Parameters: "-addstore -f ""Root"" ""{tmp}\codesign.cer"""; StatusMsg: "Memasang sertifikat keamanan aplikasi..."; Flags: runhidden waituntilterminated
-
-; 2. Jalankan aplikasi setelah selesai install (baik instalasi normal maupun silent update)
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait runasoriginaluser
+Filename: "certutil.exe"; Parameters: "-addstore -f ""Root"" ""{tmp}\codesign.cer"""; StatusMsg: "{cm:InstallCertStatus}"; Flags: runhidden waituntilterminated; Check: FileExists(ExpandConstant('{tmp}\codesign.cer'))
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchAppDesc}"; Flags: nowait runasoriginaluser
 
 [UninstallRun]
-; Cabut sertifikat berdasarkan Thumbprint saat aplikasi di-uninstall
 Filename: "certutil.exe"; Parameters: "-delstore ""Root"" ""{#CertThumbprint}"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveAppCert"
 
 [UninstallDelete]
-; Bersihkan sisa file log/cache di direktori instalasi jika ada
 Type: filesandordirs; Name: "{app}"
 
 [Code]
-// Peringatan eksplisit sebelum wizard dimulai jika belum berjalan sebagai Admin
 function InitializeSetup(): Boolean;
 begin
   if not IsAdmin then
