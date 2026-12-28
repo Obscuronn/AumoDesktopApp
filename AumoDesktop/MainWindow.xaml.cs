@@ -36,6 +36,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         Log.Information("[{LogContext}] Initializing MainWindow", LogContext);
+        AppSentry.LogInfo("Initializing MainWindow");
 
         InitializeComponent();
         if (MainNavigation.Ribbon is not null)
@@ -81,6 +82,7 @@ public sealed partial class MainWindow : Window
 
         _tokenStore.SessionExpired += TokenStore_SessionExpired;
         Closed += MainWindow_Closed;
+        Closed += (_, _) => AppSentry.Shutdown();
 
         // Event Loaded pada Content menjamin XamlRoot sudah siap
         if (Content is FrameworkElement rootElement)
@@ -91,6 +93,7 @@ public sealed partial class MainWindow : Window
         else
         {
             Log.Warning("[{LogContext}] MainWindow.Content is null or not FrameworkElement; Loaded hook skipped", LogContext);
+            AppSentry.CaptureMessage("MainWindow.Content is null or not FrameworkElement", Sentry.SentryLevel.Warning);
         }
     }
 
@@ -112,6 +115,7 @@ public sealed partial class MainWindow : Window
                     pageType.FullName,
                     navVisibility,
                     ribbonVisibility);
+                AppSentry.LogError("NavigateWorkspace returned false for {0}", pageType.Name);
             }
             else
             {
@@ -121,6 +125,8 @@ public sealed partial class MainWindow : Window
                     pageType.FullName,
                     navVisibility,
                     ribbonVisibility);
+                AppSentry.SetRoute(pageType.Name);
+                AppSentry.LogInfo($"Navigated workspace to {pageType.Name}");
             }
 
             return navigated;
@@ -134,6 +140,9 @@ public sealed partial class MainWindow : Window
                 pageType.FullName,
                 navVisibility,
                 ribbonVisibility);
+            AppSentry.SetRoute(pageType.Name);
+            AppSentry.CaptureException(ex);
+            AppSentry.LogError("NavigateWorkspace threw for {0}", pageType.Name);
             throw;
         }
     }

@@ -21,6 +21,7 @@ public partial class App : Application
 
     public App()
     {
+        AppSentry.Init();
         AppLogger.Init();
         RegisterGlobalExceptionHandlers();
 
