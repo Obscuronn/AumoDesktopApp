@@ -16,13 +16,9 @@
                                     Label="Baru"
                                     CommandId="new"
                                     Click="OnButtonClick"/>
-                <local:RibbonButton Glyph="&#xE74E;"
-                                    Label="Simpan"
-                                    CommandId="save"
-                                    Click="OnButtonClick"/>
             </StackPanel>
             <TextBlock Grid.Row="1"
-                       Text="Berkas"
+                       Text="Journal"
                        FontSize="11"
                        HorizontalAlignment="Center"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>

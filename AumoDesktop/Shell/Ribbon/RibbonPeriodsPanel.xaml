@@ -12,17 +12,11 @@
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0"
-                    Orientation="Horizontal">
+                        Orientation="Horizontal">
                 <local:RibbonButton
                     Glyph="&#xE787;"
                     Label="Buka Periode"
                     CommandId="periods.new"
-                    RouteTag="periods"
-                    Click="OnButtonClick"/>
-                <local:RibbonButton
-                    Glyph="&#xE72C;"
-                    Label="Muat Ulang"
-                    CommandId="periods.refresh"
                     RouteTag="periods"
                     Click="OnButtonClick"/>
             </StackPanel>
