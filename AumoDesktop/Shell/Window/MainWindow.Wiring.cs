@@ -1,0 +1,81 @@
+using System;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Github;
+using AumoDesktop.Shell.Ribbon;
+using AumoDesktop.Shell.Updates;
+using Microsoft.UI.Xaml;
+
+namespace AumoDesktop;
+
+public sealed partial class MainWindow
+{
+    private void InitializeWindow()
+    {
+        Log.Information("[{LogContext}] Initializing MainWindow", LogContext);
+        AppSentry.LogInfo("Initializing MainWindow");
+
+        InitializeComponent();
+        HideInitialNavigation();
+        WireNavigationEvents();
+
+        _updates = new UpdateCoordinator(SetStatus);
+        GitHubUpdateService.CleanupOldExecutable();
+
+        _tokenStore.SessionExpired += TokenStore_SessionExpired;
+        Closed += MainWindow_Closed;
+        Closed += (_, _) => AppSentry.Shutdown();
+
+        WireRootLoaded();
+    }
+
+    private void HideInitialNavigation()
+    {
+        if (MainNavigation.Ribbon is not null)
+        {
+            MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
+        }
+
+        MainNavigation.Visibility = Visibility.Collapsed;
+        Log.Debug(
+            "[{LogContext}] Initial visibility set: Ribbon={RibbonVisibility}, MainNavigation={NavVisibility}",
+            LogContext, MainNavigation.Ribbon?.Visibility, MainNavigation.Visibility);
+    }
+
+    private void WireNavigationEvents()
+    {
+        MainNavigation.RibbonCommandInvoked -= OnRibbonCommand;
+        MainNavigation.RibbonCommandInvoked += OnRibbonCommand;
+
+        _ribbonTabChangedHandler ??= (sender, args) =>
+        {
+            if (args is RibbonTabChangedEventArgs tabArgs)
+            {
+                OnRibbonTabChanged(sender, tabArgs);
+                return;
+            }
+
+            Log.Warning(
+                "[{LogContext}] Ignored RibbonTabChanged with unexpected args type: {ArgsType}",
+                LogContext, args?.GetType().FullName ?? "null");
+        };
+
+        MainNavigation.RibbonTabChanged -= _ribbonTabChangedHandler;
+        MainNavigation.RibbonTabChanged += _ribbonTabChangedHandler;
+
+        MainNavigation.NavigationRequested -= OnNavigationRequested;
+        MainNavigation.NavigationRequested += OnNavigationRequested;
+    }
+
+    private void WireRootLoaded()
+    {
+        if (Content is FrameworkElement rootElement)
+        {
+            rootElement.Loaded += RootElement_Loaded;
+            Log.Debug("[{LogContext}] Subscribed to Content.Loaded ({RootType})", LogContext, rootElement.GetType().Name);
+            return;
+        }
+
+        Log.Warning("[{LogContext}] MainWindow.Content is null or not FrameworkElement; Loaded hook skipped", LogContext);
+        AppSentry.CaptureMessage("MainWindow.Content is null or not FrameworkElement", Sentry.SentryLevel.Warning);
+    }
+}

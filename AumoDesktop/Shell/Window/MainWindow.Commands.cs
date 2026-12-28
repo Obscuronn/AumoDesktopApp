@@ -37,7 +37,10 @@ public sealed partial class MainWindow
                 await PingAsync();
                 break;
             case RibbonCommand.CheckUpdate:
-                await _updates.CheckAndPromptAsync(Content?.XamlRoot, isManualCheck: true);
+                if (_updates is not null)
+                {
+                    await _updates.CheckAndPromptAsync(Content?.XamlRoot, isManualCheck: true);
+                }
                 break;
 
             // Periods: pastikan rute aktif dulu, lalu jalankan aksi
