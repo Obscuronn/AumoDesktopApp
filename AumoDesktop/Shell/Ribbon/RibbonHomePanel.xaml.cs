@@ -1,4 +1,4 @@
-
+using System;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -15,9 +15,9 @@ public sealed partial class RibbonHomePanel : UserControl
 
     private void OnButtonClick(object sender, RoutedEventArgs e)
     {
-        if (sender is RibbonButton button)
+        if (sender is RibbonButton { CommandId: { Length: > 0 } commandId })
         {
-            CommandInvoked?.Invoke(this, button.CommandId);
+            CommandInvoked?.Invoke(this, commandId);
         }
     }
 }

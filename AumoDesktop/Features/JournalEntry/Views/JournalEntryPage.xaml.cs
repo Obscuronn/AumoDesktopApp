@@ -56,6 +56,17 @@ public sealed partial class JournalEntryPage : Page, INotifyPropertyChanged
         }
     }
 
+    public async Task StartNewEntryAsync()
+    {
+        EntryId = null;
+        EntryStatus = "DRAFT";
+        ErrorMessage = null;
+        IsSubmitting = false;
+
+        await ViewModel.InitializeAsync(entryId: null);
+        ErrorMessage = ViewModel.DetailError ?? ViewModel.AccountsError;
+    }
+
     public bool IsSubmitting
     {
         get => _isSubmitting;

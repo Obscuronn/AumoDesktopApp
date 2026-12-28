@@ -4,6 +4,8 @@ using AumoDesktop.Features.Auth.Views;
 using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services.Api;
+using AumoDesktop.Services.Github;
+using AumoDesktop.Services.Update;
 using AumoDesktop.Shell.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;

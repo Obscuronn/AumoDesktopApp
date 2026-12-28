@@ -59,7 +59,7 @@ public sealed partial class MainWindow
         switch (commandKey)
         {
             case RibbonCommand.New:
-                await NewAsync();
+                await ((dynamic)this).NewAsync();
                 break;
             case RibbonCommand.Save:
                 await SaveAsync();
