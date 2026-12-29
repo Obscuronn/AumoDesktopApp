@@ -180,13 +180,6 @@ public sealed partial class JournalLinesTableControl : UserControl
 
     #endregion
 
-    private static void OnStateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if (d is JournalLinesTableControl control)
-        {
-        }
-    }
-
     private static void OnLinesPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is JournalLinesTableControl control)
@@ -278,6 +271,14 @@ public sealed partial class JournalLinesTableControl : UserControl
             {
                 LineUpdated?.Invoke(this, new JournalLineUpdatedEventArgs(index, "credit", item.Credit));
             }
+        }
+    }
+
+    private static void OnStateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is JournalLinesTableControl control)
+        {
+            control.Bindings.Update();
         }
     }
 }

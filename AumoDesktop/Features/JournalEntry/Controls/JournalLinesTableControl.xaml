@@ -122,8 +122,8 @@
                                         HorizontalAlignment="Stretch"
                                         x:SuppressXamlTrimWarnings="True"
                                         DisplayMemberPath="DisplayLabel"
-                                        IsEnabled="{Binding IsEditable, ElementName=RootControl}"
-                                        ItemsSource="{Binding Accounts, ElementName=RootControl}"
+                                        IsEnabled="{x:Bind IsEditable, ElementName=RootControl, Mode=OneWay}"
+                                        ItemsSource="{x:Bind Accounts, ElementName=RootControl, Mode=OneWay}"
                                         PlaceholderText="Pilih Akun"
                                         SelectedValue="{x:Bind AccountId, Mode=TwoWay}"
                                         SelectedValuePath="Id"
@@ -135,7 +135,7 @@
                                         HorizontalAlignment="Stretch"
                                         x:SuppressXamlTrimWarnings="True"
                                         FontFamily="Consolas, Cascadia Mono, Segoe UI"
-                                        IsEnabled="{Binding IsEditable, ElementName=RootControl}"
+                                        IsEnabled="{x:Bind IsEditable, ElementName=RootControl, Mode=OneWay}"
                                         Minimum="0"
                                         SpinButtonPlacementMode="Hidden"
                                         Value="{x:Bind DebitValue, Mode=TwoWay}"
@@ -154,7 +154,7 @@
                                         HorizontalAlignment="Stretch"
                                         x:SuppressXamlTrimWarnings="True"
                                         FontFamily="Consolas, Cascadia Mono, Segoe UI"
-                                        IsEnabled="{Binding IsEditable, ElementName=RootControl}"
+                                        IsEnabled="{x:Bind IsEditable, ElementName=RootControl, Mode=OneWay}"
                                         Minimum="0"
                                         SpinButtonPlacementMode="Hidden"
                                         Value="{x:Bind CreditValue, Mode=TwoWay}"
@@ -180,7 +180,7 @@
                                         BorderThickness="0"
                                         Click="RemoveLineButton_Click"
                                         ToolTipService.ToolTip="Hapus baris"
-                                        Visibility="{Binding IsEditable, ElementName=RootControl}">
+                                        Visibility="{x:Bind IsEditable, ElementName=RootControl, Mode=OneWay}">
                                         <FontIcon
                                             FontSize="14"
                                             Foreground="{ThemeResource SystemFillColorCriticalBrush}"

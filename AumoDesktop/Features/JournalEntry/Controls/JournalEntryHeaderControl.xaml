@@ -7,7 +7,7 @@
     mc:Ignorable="d">
 
     <Grid ColumnSpacing="16"
-            RowSpacing="16">
+          RowSpacing="16">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
@@ -29,11 +29,11 @@
             SelectedValue="{x:Bind JournalType, Mode=TwoWay}"
             SelectedValuePath="Tag">
             <ComboBoxItem Content="Jurnal Umum (General Journal)"
-                    Tag="GENERAL"/>
+                          Tag="GENERAL"/>
             <ComboBoxItem Content="Jurnal Penyesuaian (Adjusting)"
-                    Tag="ADJUSTMENT"/>
-            <ComboBoxItem Content="Jurnal Penutup (Closing)"
-                    Tag="CLOSING"/>
+                          Tag="ADJUSTMENT"/>
+            <ComboBoxItem Content="Jurnal Pembenaran (Correcting)"
+                          Tag="CORRECTING"/>
         </ComboBox>
 
         <!-- Tanggal Transaksi -->
