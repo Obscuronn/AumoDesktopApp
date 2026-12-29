@@ -2,6 +2,7 @@ using AumoDesktop.Features.Auth.ViewModels;
 using AumoDesktop.Features.ChartOfAccounts;
 using AumoDesktop.Features.ChartOfAccounts.Services;
 using AumoDesktop.Features.ChartOfAccounts.Views;
+using AumoDesktop.Features.JournalEntry.Models;
 using AumoDesktop.Features.JournalEntry.Services;
 using AumoDesktop.Features.JournalEntry.ViewModels;
 using AumoDesktop.Features.JournalEntry.Views;
