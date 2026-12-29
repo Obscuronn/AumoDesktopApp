@@ -112,4 +112,57 @@ public sealed partial class JournalLinesTableControl
             }
         }
     }
+
+    private void LinesRepeater_ElementPrepared(ItemsRepeater sender, ItemsRepeaterElementPreparedEventArgs args)
+    {
+        if (args.Element is not FrameworkElement root)
+        {
+            return;
+        }
+
+        ApplyRowState(root);
+    }
+
+    private void ApplyRowState(FrameworkElement root)
+    {
+        bool editable = IsEditable;
+        Visibility actionVisibility = editable ? Visibility.Visible : Visibility.Collapsed;
+
+        foreach (var combo in FindDescendants<ComboBox>(root))
+        {
+            combo.ItemsSource = Accounts;
+            combo.IsEnabled = editable;
+        }
+
+        foreach (var numberBox in FindDescendants<NumberBox>(root))
+        {
+            numberBox.IsEnabled = editable;
+        }
+
+        foreach (var button in FindDescendants<Button>(root))
+        {
+            if (button.Tag as string == "RemoveButton")
+            {
+                button.Visibility = actionVisibility;
+            }
+        }
+    }
+
+    private static IEnumerable<T> FindDescendants<T>(DependencyObject parent) where T : DependencyObject
+    {
+        int count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(parent);
+        for (int i = 0; i < count; i++)
+        {
+            DependencyObject child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(parent, i);
+            if (child is T match)
+            {
+                yield return match;
+            }
+
+            foreach (T nested in FindDescendants<T>(child))
+            {
+                yield return nested;
+            }
+        }
+    }
 }
