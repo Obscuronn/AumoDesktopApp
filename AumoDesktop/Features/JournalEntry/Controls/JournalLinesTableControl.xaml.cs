@@ -27,10 +27,15 @@ public sealed partial class JournalLinesTableControl
 
     private static void OnLinesPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is not JournalLinesTableControl control) return;
+        if (d is not JournalLinesTableControl control)
+        {
+            return;
+        }
 
         if (e.OldValue is ObservableCollection<JournalLineRowItem> oldCol)
+        {
             oldCol.CollectionChanged -= control.Lines_CollectionChanged;
+        }
 
         if (e.NewValue is ObservableCollection<JournalLineRowItem> newCol)
         {
@@ -49,14 +54,24 @@ public sealed partial class JournalLinesTableControl
 
     private void RefreshRowNumbers()
     {
-        if (Lines is null) return;
-        for (int i = 0; i < Lines.Count; i++) Lines[i].RowNumber = i + 1;
+        if (Lines is null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < Lines.Count; i++)
+        {
+            Lines[i].RowNumber = i + 1;
+        }
     }
 
     private void AddLineButton_Click(object sender, RoutedEventArgs e)
     {
         AddLineClicked?.Invoke(this, e);
-        if (AddLineCommand?.CanExecute(null) == true) AddLineCommand.Execute(null);
+        if (AddLineCommand?.CanExecute(null) == true)
+        {
+            AddLineCommand.Execute(null);
+        }
     }
 
     private void RemoveLineButton_Click(object sender, RoutedEventArgs e)
@@ -64,9 +79,16 @@ public sealed partial class JournalLinesTableControl
         if (sender is FrameworkElement { DataContext: JournalLineRowItem item } && Lines is not null)
         {
             var index = Lines.IndexOf(item);
-            if (index < 0) return;
+            if (index < 0)
+            {
+                return;
+            }
+
             RemoveLineClicked?.Invoke(this, index);
-            if (RemoveLineCommand?.CanExecute(index) == true) RemoveLineCommand.Execute(index);
+            if (RemoveLineCommand?.CanExecute(index) == true)
+            {
+                RemoveLineCommand.Execute(index);
+            }
         }
     }
 
@@ -84,7 +106,10 @@ public sealed partial class JournalLinesTableControl
         if (sender is FrameworkElement { DataContext: JournalLineRowItem item } && Lines is not null)
         {
             var index = Lines.IndexOf(item);
-            if (index >= 0) LineUpdated?.Invoke(this, new JournalLineUpdatedEventArgs(index, field, value));
+            if (index >= 0)
+            {
+                LineUpdated?.Invoke(this, new JournalLineUpdatedEventArgs(index, field, value));
+            }
         }
     }
 }
