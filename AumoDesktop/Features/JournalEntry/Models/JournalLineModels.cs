@@ -2,7 +2,7 @@ using System;
 using AumoDesktop.Features.JournalEntry.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AumoDesktop.Features.JournalEntry.Controls.Models;
+namespace AumoDesktop.Features.JournalEntry.Models;
 
 public sealed class AccountOption
 {

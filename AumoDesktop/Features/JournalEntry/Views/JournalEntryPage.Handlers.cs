@@ -1,5 +1,6 @@
 using System;
 using AumoDesktop.Features.JournalEntry.Controls;
+using AumoDesktop.Features.JournalEntry.Models;
 using AumoDesktop.Services;
 using Microsoft.UI.Xaml;
 
