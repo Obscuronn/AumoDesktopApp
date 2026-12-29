@@ -17,21 +17,6 @@ namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
-    private async Task ShowReportPageAsync<TPage>(string statusTitle, Func<TPage, Task> loadAction)
-        where TPage : Page
-    {
-        if (!TryGetWorkspaceFrame(nameof(ShowReportPageAsync), out Frame frame))
-        {
-            return;
-        }
-
-        var page = App.Current.Services.GetRequiredService<TPage>();
-        SetWorkspacePage(frame, page, reuseExisting: false);
-        SetStatus($"● Membuka {statusTitle}...");
-        await loadAction(page);
-        SetStatus($"● {statusTitle} dimuat.");
-    }
-
     internal void OnRibbonTabChanged(object? sender, RibbonTabChangedEventArgs e)
     {
         var version = GitHubUpdateService.GetCurrentVersionString();
@@ -59,7 +44,7 @@ public sealed partial class MainWindow
         switch (commandKey)
         {
             case RibbonCommand.New:
-                await ((dynamic)this).NewAsync();
+                await NewAsync();
                 break;
             case RibbonCommand.Save:
                 await SaveAsync();

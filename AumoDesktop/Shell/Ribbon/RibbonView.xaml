@@ -21,8 +21,7 @@
                                 Grid.Column="0"
                                 VerticalAlignment="Center"
                                 SelectionChanged="RibbonTabs_SelectionChanged">
-                                <SelectorBarItem x:Name="HomeTab"
-                                                 Text="Beranda"
+                                <SelectorBarItem Text="Beranda"
                                                  Tag="home"
                                                  IsSelected="True"/>
                                 <SelectorBarItem Text="Periods"
