@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="AumoDesktop.Tests/AumoDesktop.Tests.csproj" />
-  <Project Path="AumoDesktop/AumoDesktop.csproj" />
+  <Project Path="AumoDesktop/AumoDesktop.csproj">
+    <Platform Solution="Debug|*" Project="x64" />
+  </Project>
 </Solution>

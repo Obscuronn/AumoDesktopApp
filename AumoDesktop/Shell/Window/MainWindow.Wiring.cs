@@ -1,8 +1,8 @@
 using System;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Github;
+using AumoDesktop.Services.Updates;
 using AumoDesktop.Shell.Ribbon;
-using AumoDesktop.Shell.Updates;
 using Microsoft.UI.Xaml;
 
 namespace AumoDesktop;

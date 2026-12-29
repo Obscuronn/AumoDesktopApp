@@ -1,4 +1,4 @@
-namespace AumoDesktop.Services.Update;
+namespace AumoDesktop.Services.Updates;
 
 public readonly record struct UpdateDownloadProgress(long BytesReceived, long? TotalBytes)
 {

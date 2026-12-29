@@ -1,10 +1,10 @@
 using System;
 using AumoDesktop.Services.Github;
-using AumoDesktop.Services.Update;
+using AumoDesktop.Services.Updates;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDesktop.Shell.Updates;
+namespace AumoDesktop.Services.Updates;
 
 public sealed partial class UpdateWizardDialog : ContentDialog, IDisposable
 {

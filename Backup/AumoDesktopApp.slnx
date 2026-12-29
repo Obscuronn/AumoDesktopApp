@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AumoDesktop.Tests/AumoDesktop.Tests.csproj" />
+  <Project Path="AumoDesktop/AumoDesktop.csproj" />
+</Solution>

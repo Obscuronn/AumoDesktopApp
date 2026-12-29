@@ -1,10 +1,10 @@
 using AumoDesktop.Services;
 using AumoDesktop.Services.Github;
-using AumoDesktop.Services.Update;
+using AumoDesktop.Services.Updates;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDesktop.Shell.Updates;
+namespace AumoDesktop.Services.Updates;
 
 public sealed partial class UpdateWizardDialog
 {
@@ -24,7 +24,7 @@ public sealed partial class UpdateWizardDialog
 
         SetStep(UpdateWizardStep.Downloading, $"Mengunduh {_update.FileName}{FormatUpdateSize(_update)}...");
         CloseButtonText = "Batalkan";
-        var progress = new Progress<AumoDesktop.Services.Update.UpdateDownloadProgress>(ApplyDownloadProgress);
+        var progress = new Progress<AumoDesktop.Services.Updates.UpdateDownloadProgress>(ApplyDownloadProgress);
 
         try
         {
@@ -52,7 +52,7 @@ public sealed partial class UpdateWizardDialog
         }
     }
 
-    private void ApplyDownloadProgress(AumoDesktop.Services.Update.UpdateDownloadProgress p)
+    private void ApplyDownloadProgress(AumoDesktop.Services.Updates.UpdateDownloadProgress p)
     {
         _progressBar.IsIndeterminate = p.Percent is null;
         if (p.Percent is not null)

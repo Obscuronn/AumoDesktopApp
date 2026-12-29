@@ -1,4 +1,4 @@
-namespace AumoDesktop.Shell.Updates;
+namespace AumoDesktop.Services.Updates;
 
 internal enum UpdateWizardStep
 {

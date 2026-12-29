@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Features.JournalEntry.Messages;
@@ -10,17 +9,7 @@ using CommunityToolkit.Mvvm.Messaging;
 
 namespace AumoDesktop.Features.JournalEntry.Services;
 
-public interface IJournalEntryService
-{
-    Task<JournalEntryDetailDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
-    Task<JournalEntryDetailDto?> CreateAsync(CreateJournalEntryRequest body, CancellationToken cancellationToken = default);
-    Task<JournalEntryDetailDto?> EditAsync(int id, UpdateJournalEntryRequest body, CancellationToken cancellationToken = default);
-    Task DeleteAsync(int id, CancellationToken cancellationToken = default);
-    Task<List<string>> SearchDescriptionsAsync(SearchDescriptionsParams? parameters = null, CancellationToken cancellationToken = default);
-    Task<string> GetNextTransactionNumberAsync(NextTransactionNumberParams? parameters = null, CancellationToken cancellationToken = default);
-}
-
-public class JournalEntryService : IJournalEntryService
+public partial class JournalEntryService : IJournalEntryService
 {
     private readonly ApiService _apiService;
     private readonly IMessenger _messenger;
@@ -80,43 +69,6 @@ public class JournalEntryService : IJournalEntryService
 
         // Invalidate cache / beritahu halaman Reports & Dashboard
         _messenger.Send(new JournalEntryChangedMessage(id));
-    }
-
-    public async Task<List<string>> SearchDescriptionsAsync(SearchDescriptionsParams? parameters = null, CancellationToken cancellationToken = default)
-    {
-        var query = string.IsNullOrWhiteSpace(parameters?.Q)
-            ? string.Empty
-            : $"?Q={Uri.EscapeDataString(parameters.Q)}";
-
-        var response = await _apiService.GetAsync<List<string>>(
-            $"api/v1/journal-entry/search-descriptions{query}",
-            cancellationToken);
-
-        EnsureSuccess(response);
-        return response.Data ?? [];
-    }
-
-    public async Task<string> GetNextTransactionNumberAsync(NextTransactionNumberParams? parameters = null, CancellationToken cancellationToken = default)
-    {
-        var queryParams = new List<string>();
-        if (!string.IsNullOrWhiteSpace(parameters?.JournalType))
-        {
-            queryParams.Add($"JournalType={Uri.EscapeDataString(parameters.JournalType)}");
-        }
-
-        if (!string.IsNullOrWhiteSpace(parameters?.EntryDate))
-        {
-            queryParams.Add($"EntryDate={Uri.EscapeDataString(parameters.EntryDate)}");
-        }
-
-        var queryString = queryParams.Count > 0 ? "?" + string.Join("&", queryParams) : string.Empty;
-
-        var response = await _apiService.GetAsync<string>(
-            $"api/v1/journal-entry/next-transaction-number{queryString}",
-            cancellationToken);
-
-        EnsureSuccess(response);
-        return response.Data ?? string.Empty;
     }
 
     private static void EnsureSuccess<T>(ApiResponse<T> response)
