@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using AumoDesktop.Features.JournalEntry.Controls;
+using AumoDesktop.Features.JournalEntry.Models;
 using AumoDesktop.Features.JournalEntry.Services;
 using AumoDesktop.Services.Api;
 using CommunityToolkit.Mvvm.ComponentModel;
