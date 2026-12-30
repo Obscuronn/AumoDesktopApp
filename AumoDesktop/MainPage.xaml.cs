@@ -14,7 +14,6 @@ public sealed partial class MainPage : Page
 
     public MainPage()
     {
-        MainNavigation = null!;
         Logger.Debug("[MainPage] Ctor start");
         InitializeComponent();
         Loaded += OnLoaded;

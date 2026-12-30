@@ -1,4 +1,3 @@
-
 using System;
 
 namespace AumoDesktop.Services.Api;

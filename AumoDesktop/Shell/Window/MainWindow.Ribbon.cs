@@ -49,9 +49,6 @@ public sealed partial class MainWindow
             case RibbonCommand.Save:
                 await SaveAsync();
                 break;
-            case RibbonCommand.Ping:
-                await PingAsync();
-                break;
             case RibbonCommand.CheckUpdate:
                 if (_updates is not null)
                 {

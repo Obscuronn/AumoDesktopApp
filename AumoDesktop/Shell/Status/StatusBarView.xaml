@@ -67,13 +67,6 @@
                         FontWeight="Medium"
                         Foreground="{ThemeResource TextFillColorPrimaryBrush}"
                         Text="API"/>
-                    <TextBlock
-                        x:Name="BackendRouteText"
-                        MaxWidth="220"
-                        FontSize="11"
-                        TextTrimming="CharacterEllipsis"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="/"/>
                 </StackPanel>
             </Border>
 
