@@ -9,7 +9,7 @@ using Windows.UI;
 
 namespace AumoDesktop.Features.About;
 
-public sealed partial class AboutReleaseStatusCard : UserControl
+public partial class AboutReleaseStatusCard : UserControl
 {
     private static readonly SolidColorBrush ErrorBrush =
         new(Color.FromArgb(255, 251, 113, 133)); // rose-400

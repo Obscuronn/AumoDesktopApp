@@ -3,7 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace AumoDesktop.Features.About;
 
-public sealed partial class AboutModalHeader : UserControl
+public partial class AboutModalHeader : UserControl
 {
     public event RoutedEventHandler? CloseRequested;
 
