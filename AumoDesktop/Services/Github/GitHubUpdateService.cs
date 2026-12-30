@@ -2,7 +2,6 @@ using System.IO;
 using System.Net.Http;
 using System.Reflection;
 using AumoDesktop.Services.Updates;
-using AumoDesktop.Services.Updates;
 
 namespace AumoDesktop.Services.Github;
 
