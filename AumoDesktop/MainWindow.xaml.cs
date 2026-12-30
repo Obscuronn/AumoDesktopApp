@@ -27,4 +27,5 @@ public sealed partial class MainWindow : Window
     private PeriodsPage? _periodsPage;
     private LoginPage? _loginPage;
 
+    public MainWindow() => InitializeWindow();
 }
