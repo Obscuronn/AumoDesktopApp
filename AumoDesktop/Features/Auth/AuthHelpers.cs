@@ -1,5 +1,6 @@
 using System.Text.Json;
 using AumoDesktop.Features.Auth.Models;
+using AumoDesktop.Features.Home.Views;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 
@@ -58,7 +59,7 @@ public static class AuthHelpers
 
     private static readonly Dictionary<string, Type> RegisteredRoutes = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["/"] = typeof(MainPage),
+        ["/"] = typeof(HomePage),
     };
 
     public static Type ResolvePostLoginPage(string? redirectPath = null)
@@ -73,7 +74,7 @@ public static class AuthHelpers
 
         return RegisteredRoutes.TryGetValue("/home", out var homePage)
             ? homePage
-            : typeof(MainPage);
+            : typeof(HomePage);
     }
 
     public static bool HasHomeRoute() => RegisteredRoutes.ContainsKey("/home");

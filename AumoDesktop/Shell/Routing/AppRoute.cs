@@ -32,7 +32,7 @@ public static class WorkspaceRoutes
             AppRoute.Home,
             Tag: "home",
             UseFrameNavigate: true,
-            PageType: typeof(MainPage),
+            PageType: typeof(HomePage),
             ResolvePage: null,
             ReuseInstance: true),
 

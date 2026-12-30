@@ -1,5 +1,6 @@
 using System;
 using AumoDesktop.Extensions;
+using AumoDesktop.Features.Home.Views;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Api;
 using AumoDesktop.Shell.Navigation;
@@ -39,11 +40,11 @@ public partial class App : Application
 
         SetTheme(GetSavedTheme());
         RootFrame = mainWindow.Content as Frame;
-        RootFrame?.Navigate(typeof(MainPage));
+        RootFrame?.Navigate(typeof(HomePage));
 
         mainWindow.Activate();
 
         // Bangunkan server sejak aplikasi dibuka (cold start), tanpa menunggu hasilnya
-        _ = Services.GetRequiredService<ApiService>().CheckServerHealthAsync("api/v1/health");
+        _ = Services.GetRequiredService<ApiService>().CheckServerHealthAsync("/health");
     }
 }

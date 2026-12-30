@@ -1,4 +1,5 @@
 using System;
+using AumoDesktop.Features.Home.Views;
 using AumoDesktop.Features.Periods.Views;
 using AumoDesktop.Shell.Navigation;
 using AumoDesktop.Shell.Routing;
@@ -14,7 +15,7 @@ public sealed partial class MainWindow
 
         if (route == AppRoute.Home)
         {
-            if (frame.Content is MainPage)
+            if (frame.Content is HomePage)
             {
                 LogHomeAlreadyActive(LogContext);
                 return true;
@@ -24,7 +25,7 @@ public sealed partial class MainWindow
 
             try
             {
-                navigated = frame.Navigate(typeof(MainPage));
+                navigated = frame.Navigate(typeof(HomePage));
             }
             catch (Exception ex)
             {
@@ -37,7 +38,7 @@ public sealed partial class MainWindow
                 {
                     Page homePage = def.ResolvePage();
                     SetAppWorkspacePage(frame, homePage, reuseExisting: def.ReuseInstance);
-                    navigated = frame.Content is MainPage;
+                    navigated = frame.Content is HomePage;
                 }
                 catch (Exception ex)
                 {
@@ -68,13 +69,11 @@ public sealed partial class MainWindow
             LogNavigationFailed(LogContext, caller, route, ex);
             return false;
         }
-
         if (page is null)
         {
             LogPageReturnedNull(LogContext, caller, route);
             return false;
         }
-
         try
         {
             SetAppWorkspacePage(frame, page, reuseExisting: def.ReuseInstance);
@@ -84,7 +83,6 @@ public sealed partial class MainWindow
             LogNavigationFailed(LogContext, caller, route, ex);
             return false;
         }
-
         LogRouteApplied(LogContext, caller, route, frame, def.ReuseInstance);
         return true;
     }
