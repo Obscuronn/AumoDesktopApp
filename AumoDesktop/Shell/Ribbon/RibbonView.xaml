@@ -30,8 +30,6 @@
                                                  Tag="coa"/>
                                 <SelectorBarItem Text="Laporan"
                                                  Tag="report"/>
-                                <SelectorBarItem Text="Pengaturan"
-                                                 Tag="settings"/>
                         </SelectorBar>
 
                         <Button
@@ -61,9 +59,6 @@
                                 <local:RibbonReportsPanel x:Name="RibbonReport"
                                                           Visibility="Collapsed"
                                                           CommandInvoked="OnPanelCommand"/>
-                                <local:RibbonSettingsPanel x:Name="RibbonSettings"
-                                                           Visibility="Collapsed"
-                                                           CommandInvoked="OnPanelCommand"/>
                         </Grid>
                 </Border>
         </StackPanel>

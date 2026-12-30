@@ -14,6 +14,7 @@ public sealed partial class MainPage : Page
 
     public MainPage()
     {
+        MainNavigation = null!;
         Logger.Debug("[MainPage] Ctor start");
         InitializeComponent();
         Loaded += OnLoaded;
@@ -24,4 +25,5 @@ public sealed partial class MainPage : Page
     {
         Logger.Information("[MainPage] Loaded into visual tree (Frame={FrameName})", Frame?.Name ?? "<null>");
     }
+
 }

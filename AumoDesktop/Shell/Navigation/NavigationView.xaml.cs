@@ -1,5 +1,4 @@
 using System;
-using AumoDesktop;
 using AumoDesktop.Shell.Ribbon;
 using Microsoft.UI.Xaml.Controls;
 using Serilog;

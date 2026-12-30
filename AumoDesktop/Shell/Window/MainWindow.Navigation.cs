@@ -10,6 +10,13 @@ public sealed partial class MainWindow
     /// <summary>Menavigasi area konten di dalam MainNavigation (NavigationView).</summary>
     internal bool NavigateWorkspace(Type pageType, object? parameter = null)
     {
+        if (MainNavigation is null)
+        {
+            Log.Warning("[{LogContext}] NavigateWorkspace could not run because MainNavigation is not initialized for {PageType}", LogContext, pageType.FullName);
+            AppSentry.LogError("NavigateWorkspace could not run because MainNavigation is not initialized for {0}", pageType.Name);
+            return false;
+        }
+
         var navVisibility = MainNavigation.Visibility;
         var ribbonVisibility = MainNavigation.Ribbon?.Visibility;
 
@@ -60,13 +67,13 @@ public sealed partial class MainWindow
     private void SetStatus(string text)
     {
         if (Content is FrameworkElement rootElement &&
-            rootElement.FindName(nameof(AppStatusBar)) is StatusBarView statusBarView)
+            rootElement.FindName(nameof(StatusBarView)) is StatusBarView statusBarView)
         {
             statusBarView.SetStatus(text);
         }
         else
         {
-            Log.Debug("[{LogContext}] AppStatusBar not found when setting status: {StatusText}", LogContext, text);
+            Log.Debug("[{LogContext}] StatusBarView not found when setting status: {StatusText}", LogContext, text);
         }
     }
 }

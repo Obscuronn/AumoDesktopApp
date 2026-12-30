@@ -30,6 +30,12 @@ public sealed partial class MainWindow
 
     private void HideInitialNavigation()
     {
+        if (MainNavigation is null)
+        {
+            Log.Warning("[{LogContext}] MainNavigation is null; initial visibility setup skipped", LogContext);
+            return;
+        }
+
         if (MainNavigation.Ribbon is not null)
         {
             MainNavigation.Ribbon.Visibility = Visibility.Collapsed;
@@ -43,8 +49,13 @@ public sealed partial class MainWindow
 
     private void WireNavigationEvents()
     {
-        MainNavigation.RibbonCommandInvoked -= OnRibbonCommand;
-        MainNavigation.RibbonCommandInvoked += OnRibbonCommand;
+        WireRibbonCommandEvent();
+
+        if (MainNavigation is null)
+        {
+            Log.Warning("[{LogContext}] MainNavigation is null; navigation events skipped", LogContext);
+            return;
+        }
 
         _ribbonTabChangedHandler ??= (sender, args) =>
         {
@@ -62,8 +73,20 @@ public sealed partial class MainWindow
         MainNavigation.RibbonTabChanged -= _ribbonTabChangedHandler;
         MainNavigation.RibbonTabChanged += _ribbonTabChangedHandler;
 
-        MainNavigation.NavigationRequested -= OnNavigationRequested;
-        MainNavigation.NavigationRequested += OnNavigationRequested;
+        EventHandler navigationRequestedHandler = OnNavigationRequested;
+
+        MainNavigation.NavigationRequested -= navigationRequestedHandler;
+        MainNavigation.NavigationRequested += navigationRequestedHandler;
+    }
+
+    private void OnNavigationRequested(object? sender, EventArgs e)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void WireRibbonCommandEvent()
+    {
+        throw new NotImplementedException();
     }
 
     private void WireRootLoaded()

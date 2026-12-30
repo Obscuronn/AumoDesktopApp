@@ -41,7 +41,6 @@ public sealed partial class RibbonView : UserControl
         RibbonPeriods.Visibility = tag == "periods" ? Visibility.Visible : Visibility.Collapsed;
         RibbonCoa.Visibility = tag == "coa" ? Visibility.Visible : Visibility.Collapsed;
         RibbonReport.Visibility = tag == "report" ? Visibility.Visible : Visibility.Collapsed;
-        RibbonSettings.Visibility = tag == "settings" ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void RibbonTabs_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)

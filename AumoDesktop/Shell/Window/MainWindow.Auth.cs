@@ -20,6 +20,8 @@ public sealed partial class MainWindow
 {
     private bool _isEnteringApp;
 
+    public dynamic? MainNavigation { get; private set; }
+
     private void ShowLogin(string? errorMessage = null)
     {
         bool hasError = !string.IsNullOrWhiteSpace(errorMessage);

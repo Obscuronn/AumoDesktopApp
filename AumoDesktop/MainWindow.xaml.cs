@@ -6,7 +6,6 @@ using AumoDesktop.Features.Shared.Http;
 using AumoDesktop.Services.Api;
 using AumoDesktop.Services.Github;
 using AumoDesktop.Services.Updates;
-using AumoDesktop.Services.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Serilog;
@@ -28,5 +27,4 @@ public sealed partial class MainWindow : Window
     private PeriodsPage? _periodsPage;
     private LoginPage? _loginPage;
 
-    public MainWindow() => InitializeWindow();
 }
