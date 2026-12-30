@@ -6,4 +6,18 @@
     Title="AumoDesktop">
 
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"/>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="28"/>
+    </Grid.RowDefinitions>
+
+    <!-- 1. NAVIGATIONVIEW (Ribbon + area konten Frame di dalamnya) -->
+    <navigation:AppNavigationView
+        x:Name="MainNavigation"
+        Grid.Row="0"/>
+
+    <!-- 2. STATUS BAR -->
+    <status:StatusBarView
+        x:Name="AppStatusBar"
+        Grid.Row="1"/>
 </Window>
