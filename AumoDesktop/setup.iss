@@ -46,7 +46,9 @@ RestartApplications=no
 
 Compression=lzma2/normal
 SolidCompression=yes
-WizardStyle=modern
+
+; Dark mode bawaan Inno Setup 7 (gunakan "modern dynamic" untuk ikut tema Windows)
+WizardStyle=modern dark
 
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -66,7 +68,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "codesign.cer"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: FileExists(ExpandConstant('{src}\codesign.cer'))
+#if FileExists("codesign.cer")
+Source: "codesign.cer"; DestDir: "{tmp}"; Flags: deleteafterinstall
+#endif
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -74,7 +78,9 @@ Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "certutil.exe"; Parameters: "-addstore -f ""Root"" ""{tmp}\codesign.cer"""; StatusMsg: "{cm:InstallCertStatus}"; Flags: runhidden waituntilterminated; Check: FileExists(ExpandConstant('{tmp}\codesign.cer'))
+#if FileExists("codesign.cer")
+Filename: "certutil.exe"; Parameters: "-addstore -f ""Root"" ""{tmp}\codesign.cer"""; StatusMsg: "{cm:InstallCertStatus}"; Flags: runhidden waituntilterminated
+#endif
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchAppDesc}"; Flags: nowait runasoriginaluser
 
 [UninstallRun]
@@ -86,14 +92,5 @@ Type: filesandordirs; Name: "{app}"
 [Code]
 function InitializeSetup(): Boolean;
 begin
-  if not IsAdmin then
-  begin
-    if not WizardSilent then
-      MsgBox('Instalasi ini membutuhkan hak akses Administrator untuk memasang aplikasi dan sertifikat keamanan sistem.' + #13#10 + #13#10 + 'Silakan tutup, lalu klik kanan pada file Setup dan pilih "Run as administrator".', mbCriticalError, MB_OK);
-    Result := False;
-  end
-  else
-  begin
-    Result := True;
-  end;
+  Result := True;
 end;
