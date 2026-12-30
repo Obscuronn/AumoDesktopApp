@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NamaProyekAnda (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "NamaProyekAnda (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
