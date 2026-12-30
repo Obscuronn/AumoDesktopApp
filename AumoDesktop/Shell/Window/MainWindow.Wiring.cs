@@ -1,4 +1,5 @@
 using System;
+using AumoDesktop;
 using AumoDesktop.Services;
 using AumoDesktop.Services.Github;
 using AumoDesktop.Services.Updates;
@@ -9,6 +10,8 @@ namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
+    private EventHandler<string>? _navigationRequestedHandler;
+
     private void InitializeWindow()
     {
         Log.Information("[{LogContext}] Initializing MainWindow", LogContext);
@@ -46,8 +49,6 @@ public sealed partial class MainWindow
             "[{LogContext}] Initial visibility set: Ribbon={RibbonVisibility}, MainNavigation={NavVisibility}",
             LogContext, MainNavigation.Ribbon?.Visibility, MainNavigation.Visibility);
     }
-
-    private EventHandler? _navigationRequestedHandler;
 
     private void WireNavigationEvents()
     {
@@ -90,11 +91,6 @@ public sealed partial class MainWindow
         {
             Log.Warning(ex, "[{LogContext}] WireRibbonCommandEvent not implemented yet; skipped", LogContext);
         }
-    }
-
-    private void OnNavigationRequested(object? sender, EventArgs e)
-    {
-        throw new NotImplementedException();
     }
 
     private void WireRibbonCommandEvent()
