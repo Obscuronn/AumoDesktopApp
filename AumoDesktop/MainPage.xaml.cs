@@ -18,6 +18,7 @@ public sealed partial class MainPage : Page
         InitializeComponent();
         Loaded += OnLoaded;
         Logger.Debug("[MainPage] Ctor finished");
+        ContentFrame.Navigate(typeof(HomePage));
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
